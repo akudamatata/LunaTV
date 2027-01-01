@@ -813,46 +813,26 @@ function HomeClient({ initialConfig }: {
 
   return (
     <PageLayout>
-      {/* 🔥 Cinematic loading overlay - doesn't unmount content */}
-      {showCinematicLoading && (
-        <div className="fixed inset-0 z-50">
-          <CinematicLoadingFallback />
-        </div>
-      )}
-
-      <div className='overflow-visible -mt-6 md:mt-0 pb-32 md:pb-safe-bottom'>
-        {/* 欢迎横幅 - 现代化精简设计 */}
-        <div className='mb-6 relative overflow-hidden rounded-xl bg-linear-to-r from-blue-500/90 via-purple-500/90 to-pink-500/90 backdrop-blur-sm shadow-xl border border-white/20'>
-          <div className='relative p-4 sm:p-5'>
-            {/* 动态渐变背景 */}
-            <div className='absolute inset-0 bg-linear-to-br from-white/5 via-transparent to-black/5'></div>
-
-            <div className='relative z-10 flex items-center justify-between gap-4'>
-              <div className='flex-1 min-w-0'>
-                <h2 className='text-lg sm:text-xl font-bold text-white mb-1 flex items-center gap-2 flex-wrap'>
-                  <span>
-                    {greeting}
-                    {username && '，'}
-                  </span>
-                  {username && (
-                    <span className='text-yellow-300 font-semibold'>
-                      {username}
-                    </span>
-                  )}
-                  <span className='inline-block animate-wave origin-bottom-right'>👋</span>
-                </h2>
-                <p className='text-sm text-white/90'>
-                  发现更多精彩影视内容 ✨
-                </p>
-              </div>
-
-              {/* 装饰图标 - 更小更精致 */}
-              <div className='hidden md:flex items-center justify-center shrink-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20'>
-                <Film className='w-6 h-6 text-white' />
-              </div>
-            </div>
+      <div className='overflow-visible -mt-4 md:mt-0 pb-32 md:pb-safe-bottom'>
+        {/* 顶部非阻塞轻量加载指示条，绝不遮挡导航栏 */}
+        {showCinematicLoading && (
+          <div className='mb-4 h-0.5 w-full overflow-hidden rounded-full bg-gray-200/70 dark:bg-white/10'>
+            <div className='h-full w-1/3 rounded-full bg-gray-900/70 dark:bg-white/70 animate-pulse' />
           </div>
-        </div>
+        )}
+
+        {/* 简洁问候标题 */}
+        <header className='mb-6 flex items-baseline justify-between gap-4 px-1'>
+          <div className='min-w-0'>
+            <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
+              {greeting}
+              {username ? `，${username}` : ''}
+            </h1>
+            <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>
+              继续观看或浏览今日片单
+            </p>
+          </div>
+        </header>
 
         {/* 顶部 Tab 切换 - AI 按钮已移至右上角导航栏 */}
         <div className='mb-8 flex items-center justify-center'>

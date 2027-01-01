@@ -178,9 +178,12 @@ function ShortDramaCard({
       }
     };
 
-    // 只有当前集数为1（默认值）时才尝试获取真实集数
-    if (drama.episode_count === 1) {
-      fetchEpisodeCount();
+    // 仅使用接口已返回的集数，不再在首页挂载时对每张卡片并发调用 /api/shortdrama/parse
+    if (drama.episode_count && drama.episode_count > 1) {
+      setRealEpisodeCount(drama.episode_count);
+      setShowEpisodeCount(true);
+    } else {
+      setShowEpisodeCount(false);
     }
   }, [drama.id, drama.episode_count, drama.name]);
 

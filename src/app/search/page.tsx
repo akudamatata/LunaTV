@@ -1072,26 +1072,25 @@ function SearchPageClient() {
           <div className='max-w-3xl mx-auto mb-6 px-3 sm:px-0'>
             {/* 移动端：可滚动横向布局；桌面端：居中排列 */}
             <div className='overflow-x-auto scrollbar-hide -mx-3 px-3 sm:mx-0 sm:px-0'>
-              <div className='inline-flex sm:flex items-center justify-start sm:justify-center min-w-full sm:min-w-0 bg-gradient-to-r from-gray-100 via-white to-gray-100 dark:from-gray-800/95 dark:via-gray-750/95 dark:to-gray-800/95 rounded-2xl p-2 gap-2 sm:gap-2.5 shadow-xl border-2 border-gray-200/70 dark:border-gray-600/70 backdrop-blur-md'>
+              <div className='inline-flex items-center justify-center bg-gray-100/90 dark:bg-white/[0.06] rounded-full p-1 gap-1 border border-gray-200/70 dark:border-white/10 backdrop-blur-md'>
                 <button
                   type='button'
                   onClick={() => {
                     setSearchType('video');
                     setTmdbActorResults(null);
                     setTmdbActorError(null);
-                    // 如果有搜索词且当前显示结果，触发影视搜索
                     const currentQuery = searchQuery.trim() || searchParams?.get('q');
                     if (currentQuery && showResults) {
                       router.push(`/search?q=${encodeURIComponent(currentQuery)}`);
                     }
                   }}
-                  className={`flex-shrink-0 px-4 sm:px-6 py-3 text-sm sm:text-base font-bold rounded-xl transition-all duration-300 whitespace-nowrap min-w-[110px] sm:min-w-0 ${
+                  className={`flex-shrink-0 px-4 sm:px-5 py-2 text-sm font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 whitespace-nowrap ${
                     searchType === 'video'
-                      ? 'bg-gradient-to-br from-green-400 via-green-500 to-emerald-600 text-white shadow-lg shadow-green-500/50 scale-105 ring-2 ring-green-400/60 dark:ring-green-500/80'
-                      : 'bg-gray-200/60 dark:bg-gray-700/80 text-gray-800 dark:text-gray-100 border-2 border-gray-300/50 dark:border-gray-600/50 shadow-md hover:bg-gray-300/80 dark:hover:bg-gray-600/90 hover:scale-105 hover:shadow-lg active:scale-100'
+                      ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
-                  🎬 影视资源
+                  影视
                 </button>
                 <button
                   type='button'
@@ -1105,34 +1104,32 @@ function SearchPageClient() {
                       setAcgTriggerSearch(prev => !prev);
                     }
                   }}
-                  className={`flex-shrink-0 px-4 sm:px-6 py-3 text-sm sm:text-base font-bold rounded-xl transition-all duration-300 whitespace-nowrap min-w-[110px] sm:min-w-0 ${
+                  className={`flex-shrink-0 px-4 sm:px-5 py-2 text-sm font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 whitespace-nowrap ${
                     searchType === 'acg'
-                      ? 'bg-gradient-to-br from-purple-400 via-purple-500 to-indigo-600 text-white shadow-lg shadow-purple-500/50 scale-105 ring-2 ring-purple-400/60 dark:ring-purple-500/80'
-                      : 'bg-gray-200/60 dark:bg-gray-700/80 text-gray-800 dark:text-gray-100 border-2 border-gray-300/50 dark:border-gray-600/50 shadow-md hover:bg-gray-300/80 dark:hover:bg-gray-600/90 hover:scale-105 hover:shadow-lg active:scale-100'
+                      ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
-                  🎌 动漫磁力
+                  动漫磁力
                 </button>
                 <button
                   type='button'
                   onClick={() => {
                     setSearchType('tmdb-actor');
-                    // 清除之前的搜索状态
                     setTmdbActorError(null);
                     setTmdbActorResults(null);
-                    // 如果当前有搜索词，立即触发TMDB演员搜索
                     const currentQuery = searchQuery.trim() || searchParams?.get('q');
                     if (currentQuery && showResults) {
                       handleTmdbActorSearch(currentQuery, tmdbActorType, tmdbFilterState);
                     }
                   }}
-                  className={`flex-shrink-0 px-4 sm:px-6 py-3 text-sm sm:text-base font-bold rounded-xl transition-all duration-300 whitespace-nowrap min-w-[110px] sm:min-w-0 ${
+                  className={`flex-shrink-0 px-4 sm:px-5 py-2 text-sm font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 whitespace-nowrap ${
                     searchType === 'tmdb-actor'
-                      ? 'bg-gradient-to-br from-purple-400 via-purple-500 to-violet-600 text-white shadow-lg shadow-purple-500/50 scale-105 ring-2 ring-purple-400/60 dark:ring-purple-500/80'
-                      : 'bg-gray-200/60 dark:bg-gray-700/80 text-gray-800 dark:text-gray-100 border-2 border-gray-300/50 dark:border-gray-600/50 shadow-md hover:bg-gray-300/80 dark:hover:bg-gray-600/90 hover:scale-105 hover:shadow-lg active:scale-100'
+                      ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
-                  🎬 TMDB演员
+                  演员
                 </button>
               </div>
             </div>
@@ -1140,19 +1137,17 @@ function SearchPageClient() {
 
           <form onSubmit={handleSearch} className='max-w-2xl mx-auto'>
             <div className='relative group'>
-              {/* 搜索图标 - 增强动画 */}
-              <Search className='absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 dark:text-gray-500 transition-all duration-300 group-focus-within:text-green-500 dark:group-focus-within:text-green-400 group-focus-within:scale-110' />
+              <Search className='absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500 transition-colors duration-200 group-focus-within:text-gray-700 dark:group-focus-within:text-gray-200' />
 
-              {/* 搜索框 - 美化版 */}
               <input
                 id='searchInput'
                 type='text'
                 value={searchQuery}
                 onChange={handleInputChange}
                 onFocus={handleInputFocus}
-                placeholder={searchType === 'video' ? '🎬 搜索电影、电视剧...' : searchType === 'acg' ? '🎌 搜索动漫磁力资源...' : '🎭 搜索演员姓名...'}
+                placeholder={searchType === 'video' ? '搜索电影、电视剧' : searchType === 'acg' ? '搜索动漫磁力资源' : '搜索演员姓名'}
                 autoComplete="off"
-                className='w-full h-14 rounded-xl bg-white/90 py-4 pl-12 pr-14 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-400 focus:bg-white border-2 border-gray-200/80 shadow-lg hover:shadow-xl focus:shadow-2xl focus:border-green-400 transition-all duration-300 dark:bg-gray-800/90 dark:text-gray-300 dark:placeholder-gray-500 dark:focus:bg-gray-800 dark:border-gray-700 dark:focus:border-green-500 backdrop-blur-sm'
+                className='w-full h-12 rounded-2xl bg-gray-100/80 py-3 pl-11 pr-12 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-900/15 focus:bg-white border border-gray-200/80 transition-[background-color,border-color,box-shadow] duration-200 dark:bg-white/[0.06] dark:text-gray-100 dark:placeholder-gray-500 dark:focus:bg-white/[0.09] dark:border-white/10 dark:focus:ring-white/20 backdrop-blur-md'
               />
 
               {/* 清除按钮 - 美化版 */}
