@@ -35,12 +35,42 @@ export async function GET(request: NextRequest) {
   const pickLogo = (logos: any[]) => {
     if (!logos?.length) return null;
     const sorted = logos.slice().sort(
-      (a, b) => (b.vote_average || 0) - (a.vote_average || 0) || (b.vote_count || 0) - (a.vote_count || 0)
+      (a, b) =>
+        (b.vote_average || 0) - (a.vote_average || 0) ||
+        (b.vote_count || 0) - (a.vote_count || 0) ||
+        (b.width || 0) - (a.width || 0)
     );
     const logo = sorted.find((l: any) => l.iso_639_1 === 'zh') ||
       sorted.find((l: any) => l.iso_639_1 === 'en') ||
       sorted[0];
     return logo?.file_path ? applyCorsProxy(`https://image.tmdb.org/t/p/w500${logo.file_path}`, config) : null;
+  };
+
+  // Emby/Selene 同款纯净剧照筛选：优先无文字 (iso_639_1 === null) + 标准 16:9 + 高评分高赞高分辨率
+  const pickBackdrop = (backdrops: any[], fallbackPath?: string | null) => {
+    if (backdrops?.length) {
+      const widescreen = backdrops.filter((b: any) => {
+        const ratio = Number(b.aspect_ratio) || 0;
+        return ratio >= 1.7 && ratio <= 1.85;
+      });
+      const pool = widescreen.length > 0 ? widescreen : backdrops;
+      const sorted = pool.slice().sort((a: any, b: any) => {
+        const aClean = a.iso_639_1 === null ? 1 : 0;
+        const bClean = b.iso_639_1 === null ? 1 : 0;
+        if (bClean !== aClean) return bClean - aClean;
+        const voteDiff = (b.vote_average || 0) - (a.vote_average || 0);
+        if (voteDiff !== 0) return voteDiff;
+        const countDiff = (b.vote_count || 0) - (a.vote_count || 0);
+        if (countDiff !== 0) return countDiff;
+        return (b.width || 0) - (a.width || 0);
+      });
+      const best = sorted[0];
+      if (best?.file_path) {
+        const size = (best.width || 0) >= 1920 ? 'original' : 'w1280';
+        return applyCorsProxy(`https://image.tmdb.org/t/p/${size}${best.file_path}`, config);
+      }
+    }
+    return fallbackPath ? applyCorsProxy(`https://image.tmdb.org/t/p/w1280${fallbackPath}`, config) : null;
   };
 
   const trySearch = async (query: string, type: 'movie' | 'tv') => {
@@ -51,15 +81,28 @@ export async function GET(request: NextRequest) {
       );
       if (!res.ok) return null;
       const data = await res.json();
-      const hit = data.results?.[0];
-      if (!hit) return null;
+      const results: any[] = data.results || [];
+      if (results.length === 0) return null;
+
+      // 传了年份时优先匹配 ±1 年的作品，避免同名片抓错剧照
+      let hit = results[0];
+      const targetYear = year ? parseInt(year, 10) : NaN;
+      if (!Number.isNaN(targetYear)) {
+        const matched = results.find((item: any) => {
+          const itemYearStr = (type === 'movie' ? item.release_date : item.first_air_date)?.slice(0, 4);
+          const itemYear = itemYearStr ? parseInt(itemYearStr, 10) : NaN;
+          return !Number.isNaN(itemYear) && Math.abs(itemYear - targetYear) <= 1;
+        });
+        if (matched) hit = matched;
+      }
 
       const imagesRes = await fetch(
-        applyCorsProxy(`${base}/${type}/${hit.id}/images?api_key=${apiKey}`, config),
+        applyCorsProxy(`${base}/${type}/${hit.id}/images?api_key=${apiKey}&include_image_language=null,zh,en`, config),
         { signal: AbortSignal.timeout(6000) }
       );
       const images = imagesRes.ok ? await imagesRes.json() : null;
       const logoUrl = pickLogo(images?.logos || []);
+      const backdropUrl = pickBackdrop(images?.backdrops || [], hit.backdrop_path);
 
       // TV 类型额外拿季数
       let numberOfSeasons: number | null = null;
@@ -77,7 +120,7 @@ export async function GET(request: NextRequest) {
       }
 
       return {
-        backdrop: hit.backdrop_path ? applyCorsProxy(`https://image.tmdb.org/t/p/w1280${hit.backdrop_path}`, config) : null,
+        backdrop: backdropUrl,
         poster: hit.poster_path ? applyCorsProxy(`https://image.tmdb.org/t/p/w500${hit.poster_path}`, config) : null,
         logo: logoUrl,
         title: (type === 'movie' ? hit.title : hit.name) || null,

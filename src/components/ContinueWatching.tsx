@@ -109,11 +109,11 @@ function ContinueWatching({ className }: ContinueWatchingProps) {
 
   return (
     <section className={`mb-8 ${className || ''}`}>
-      <div className='mb-4 flex items-center justify-between'>
-        <SectionTitle title="继续观看" icon={Clock} iconColor="text-green-500" />
+      <div className='mb-3.5 flex items-center justify-between'>
+        <SectionTitle title="继续观看" icon={Clock} />
         {!loading && playRecords.length > 0 && (
           <button
-            className='flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 hover:text-white hover:bg-red-600 dark:text-red-400 dark:hover:text-white dark:hover:bg-red-500 border border-red-300 dark:border-red-700 hover:border-red-600 dark:hover:border-red-500 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md'
+            className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-gray-500 dark:text-white/45 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] rounded-full transition-colors duration-200'
             onClick={() => {
               // 根据用户设置决定是否显示确认对话框
               if (requireClearConfirmation) {
@@ -123,7 +123,7 @@ function ContinueWatching({ className }: ContinueWatchingProps) {
               }
             }}
           >
-            <Trash2 className='w-4 h-4' />
+            <Trash2 className='w-3.5 h-3.5' strokeWidth={1.7} />
             <span>清空</span>
           </button>
         )}

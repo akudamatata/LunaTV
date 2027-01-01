@@ -1333,7 +1333,7 @@ function HomeClient({ initialConfig }: {
               {state.homePageConfig.showUpcomingReleases && upcomingReleases.length > 0 && (
                 <section className='mb-8'>
                   <div className='mb-4 flex items-center justify-between'>
-                    <SectionTitle title="即将上映" icon={Calendar} iconColor="text-orange-500" />
+                    <SectionTitle title="即将上映" icon={Calendar} />
                     <Link
                       href='/release-calendar'
                       className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
@@ -1353,18 +1353,18 @@ function HomeClient({ initialConfig }: {
                       <button
                         key={key}
                         onClick={() => setUpcomingFilter(key as 'all' | 'movie' | 'tv')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
                           upcomingFilter === key
-                            ? 'bg-orange-500 text-white shadow-md'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                            ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
+                            : 'bg-black/[0.05] dark:bg-white/[0.06] text-gray-600 dark:text-white/65 hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-gray-900 dark:hover:text-white'
                         }`}
                       >
                         {label}
                         {count > 0 && (
-                          <span className={`ml-1.5 text-xs ${
+                          <span className={`ml-1.5 text-xs tabular-nums ${
                             upcomingFilter === key
-                              ? 'text-white/80'
-                              : 'text-gray-500 dark:text-gray-400'
+                              ? 'text-white/65 dark:text-gray-950/60'
+                              : 'text-gray-400 dark:text-white/40'
                           }`}>
                             ({count})
                           </span>
@@ -1431,7 +1431,7 @@ function HomeClient({ initialConfig }: {
               {state.homePageConfig.showHotMovies && (
               <section className='mb-8'>
                 <div className='mb-4 flex items-center justify-between'>
-                  <SectionTitle title="热门电影" icon={Film} iconColor="text-red-500" />
+                  <SectionTitle title="热门电影" icon={Film} />
                   <Link
                     href='/douban?type=movie'
                     className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
@@ -1474,7 +1474,7 @@ function HomeClient({ initialConfig }: {
               {state.homePageConfig.showHotTvShows && (
               <section className='mb-8'>
                 <div className='mb-4 flex items-center justify-between'>
-                  <SectionTitle title="热门剧集" icon={Tv} iconColor="text-blue-500" />
+                  <SectionTitle title="热门剧集" icon={Tv} />
                   <Link
                     href='/douban?type=tv'
                     className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
@@ -1517,7 +1517,7 @@ function HomeClient({ initialConfig }: {
               {state.homePageConfig.showNewAnime && (
               <section className='mb-8'>
                 <div className='mb-4 flex items-center justify-between'>
-                  <SectionTitle title="新番放送" icon={Calendar} iconColor="text-purple-500" />
+                  <SectionTitle title="新番放送" icon={Calendar} />
                   <Link
                     href='/douban?type=anime'
                     className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
@@ -1567,7 +1567,7 @@ function HomeClient({ initialConfig }: {
               {state.homePageConfig.showHotVariety && (
               <section className='mb-8'>
                 <div className='mb-4 flex items-center justify-between'>
-                  <SectionTitle title="热门综艺" icon={Sparkles} iconColor="text-pink-500" />
+                  <SectionTitle title="热门综艺" icon={Sparkles} />
                   <Link
                     href='/douban?type=show'
                     className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
@@ -1610,7 +1610,7 @@ function HomeClient({ initialConfig }: {
               {state.homePageConfig.showHotShortDramas && (
               <section className='mb-8'>
                 <div className='mb-4 flex items-center justify-between'>
-                  <SectionTitle title="热门短剧" icon={Play} iconColor="text-orange-500" />
+                  <SectionTitle title="热门短剧" icon={Play} />
                   <Link
                     href='/shortdrama'
                     className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'

@@ -349,8 +349,8 @@ function ShortDramaCard({
 
             {/* 评分 - 只在评分大于0时显示 */}
             {Number(drama.vote_average) > 0 && (
-              <div className="flex items-center rounded-lg bg-linear-to-br from-yellow-400 to-orange-500 px-2 py-1 text-[10px] font-bold text-white shadow-lg backdrop-blur-sm ring-2 ring-white/30 transition-all duration-300 group-hover:scale-105">
-                <Star className="h-3 w-3 mr-0.5 fill-current" />
+              <div className="flex items-center rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-medium text-white/95 backdrop-blur-md border border-white/10">
+                <Star className="h-3 w-3 mr-0.5 text-amber-400 fill-amber-400" />
                 {drama.vote_average.toFixed(1)}
               </div>
             )}
@@ -390,9 +390,9 @@ function ShortDramaCard({
                 }}
                 className='
                   flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg
-                  bg-black/60 backdrop-blur-md
-                  hover:bg-black/80 hover:scale-105 hover:shadow-[0_0_12px_rgba(168,85,247,0.4)]
-                  transition-all duration-300 ease-out
+                  bg-black/65 backdrop-blur-md
+                  hover:bg-black/80 hover:scale-[1.03]
+                  transition-all duration-200 ease-out
                   border border-white/10'
                 aria-label='AI问片'
                 style={{
@@ -401,7 +401,7 @@ function ShortDramaCard({
                   WebkitTouchCallout: 'none',
                 } as React.CSSProperties}
               >
-                <Sparkles size={14} className='text-purple-400' />
+                <Sparkles size={14} className='text-white/80' />
                 <span className='text-xs font-medium whitespace-nowrap text-white'>AI问片</span>
               </button>
             </div>
@@ -410,28 +410,28 @@ function ShortDramaCard({
 
         {/* 信息区域 */}
         <div className="mt-2 space-y-1.5">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-white line-clamp-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-blue-600 group-hover:to-purple-600 dark:group-hover:from-blue-400 dark:group-hover:to-purple-400 transition-all duration-300">
+          <h3 className="text-sm font-medium text-gray-900 dark:text-white/95 line-clamp-2 group-hover:text-gray-600 dark:group-hover:text-white transition-colors duration-200">
             {drama.name}
           </h3>
 
           {/* 演员信息 */}
           {drama.author && (
             <div className="flex items-center gap-1.5 text-xs">
-              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200/50 dark:border-blue-700/50">
-                <svg className="w-3 h-3 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08]">
+                <svg className="w-3 h-3 text-gray-500 dark:text-white/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                 </svg>
-                <span className="text-blue-700 dark:text-blue-300 font-medium line-clamp-1">{drama.author}</span>
+                <span className="text-gray-600 dark:text-white/65 font-normal line-clamp-1">{drama.author}</span>
               </div>
             </div>
           )}
 
           <div className="flex items-center gap-1.5 text-xs">
-            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-linear-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200/50 dark:border-green-700/50">
-              <svg className="w-3 h-3 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08]">
+              <svg className="w-3 h-3 text-gray-500 dark:text-white/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
               </svg>
-              <span className="text-green-700 dark:text-green-300 font-medium">{formatUpdateTime(drama.update_time)}</span>
+              <span className="text-gray-500 dark:text-white/55 font-normal tabular-nums">{formatUpdateTime(drama.update_time)}</span>
             </div>
           </div>
 

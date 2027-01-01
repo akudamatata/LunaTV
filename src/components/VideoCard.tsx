@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any,react-hooks/exhaustive-deps,@typescript-eslint/no-empty-function */
 
-import { ExternalLink, Heart, Link, PlayCircleIcon, Radio, Star, Trash2, Sparkles, Bell, BellRing } from 'lucide-react';
+import { Calendar, ExternalLink, Heart, Link, PlayCircleIcon, Radio, Star, Trash2, Sparkles, Bell, BellRing } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, {
@@ -691,7 +691,7 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
       actions.push({
         id: 'upcoming-notice',
         label: '该影片尚未上映，敬请期待',
-        icon: <span className="text-lg">📅</span>,
+        icon: <Calendar size={18} strokeWidth={1.75} />,
         onClick: () => {}, // 不执行任何操作
         disabled: true,
         color: 'default' as const,
@@ -1020,23 +1020,23 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
               }}
             >
               {isNavigating ? (
-                // 🔥 加载状态 - 提供即时反馈
-                <div className='flex flex-col items-center gap-2 bg-black/60 backdrop-blur-md px-6 py-4 rounded-xl'>
-                  <div className='w-10 h-10 border-4 border-green-500/30 border-t-green-500 rounded-full animate-spin' />
-                  <span className='text-white font-bold text-sm whitespace-nowrap'>加载中...</span>
+                // 加载状态
+                <div className='flex flex-col items-center gap-2 bg-black/65 backdrop-blur-md px-5 py-3.5 rounded-xl border border-white/10'>
+                  <div className='w-7 h-7 border-2 border-white/25 border-t-white rounded-full animate-spin' />
+                  <span className='text-white/90 font-medium text-xs whitespace-nowrap'>加载中...</span>
                 </div>
               ) : isUpcoming ? (
                 // 即将上映 - 显示敬请期待
-                <div className='flex flex-col items-center gap-2 bg-black/60 backdrop-blur-md px-6 py-4 rounded-xl'>
-                  <span className='text-3xl'>📅</span>
-                  <span className='text-white font-bold text-sm whitespace-nowrap'>敬请期待</span>
+                <div className='flex flex-col items-center gap-1.5 bg-black/65 backdrop-blur-md px-5 py-3.5 rounded-xl border border-white/10'>
+                  <Calendar className='w-6 h-6 text-white/80' strokeWidth={1.6} />
+                  <span className='text-white/90 font-medium text-xs whitespace-nowrap'>敬请期待</span>
                 </div>
               ) : (
                 // 正常内容 - 显示播放按钮
                 <PlayCircleIcon
-                  size={50}
-                  strokeWidth={1.5}
-                  className='text-white fill-transparent transition-all duration-300 ease-out hover:text-green-500 hover:scale-[1.15] drop-shadow-[0_0_8px_rgba(34,197,94,0.6)]'
+                  size={48}
+                  strokeWidth={1.4}
+                  className='text-white/95 fill-transparent transition-transform duration-200 ease-out hover:scale-110'
                   style={{
                     WebkitUserSelect: 'none',
                     userSelect: 'none',
@@ -1204,12 +1204,12 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
             >
               {currentEpisode ? (
                 <>
-                  {/* 左侧：当前集 - 品牌色背景（红色） */}
-                  <span className='flex items-center bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white'>
+                  {/* 左侧：当前集 - 玻璃态语义角标 */}
+                  <span className='flex items-center bg-black/70 backdrop-blur-md px-1.5 py-0.5 text-[10px] font-semibold text-white tabular-nums border-r border-white/10'>
                     EP {String(currentEpisode).padStart(2, '0')}
                   </span>
-                  {/* 右侧：总集数 - 半透明黑背景 */}
-                  <span className='flex items-center bg-black/70 backdrop-blur-sm px-1.5 py-0.5 text-[10px] font-medium text-white/60'>
+                  {/* 右侧：总集数 */}
+                  <span className='flex items-center bg-black/55 backdrop-blur-md px-1.5 py-0.5 text-[10px] font-normal text-white/65 tabular-nums'>
                     / {actualEpisodes}
                   </span>
                 </>
@@ -1534,7 +1534,7 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
         {/* 进度条 */}
         {config.showProgress && progress !== undefined && (
           <div
-            className='mt-1 h-1 w-full bg-gray-200 rounded-full overflow-hidden'
+            className='mt-1.5 h-[2px] w-full bg-black/10 dark:bg-white/15 rounded-full overflow-hidden'
             style={{
               WebkitUserSelect: 'none',
               userSelect: 'none',
@@ -1546,7 +1546,7 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
             }}
           >
             <div
-              className='h-full bg-green-500 transition-all duration-500 ease-out'
+              className='h-full bg-gray-900 dark:bg-white/90 transition-all duration-500 ease-out'
               style={{
                 width: `${progress}%`,
                 WebkitUserSelect: 'none',

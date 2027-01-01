@@ -270,7 +270,7 @@ export default function ModernNav({
         />
         {/* 抽屉本体 */}
         <aside
-          className={`absolute top-0 bottom-0 left-0 w-64 bg-white dark:bg-[#141518] border-r border-gray-200/70 dark:border-white/[0.08] flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute top-0 bottom-0 left-0 w-64 bg-white/88 dark:bg-[#0f1014]/82 backdrop-blur-2xl border-r border-black/[0.06] dark:border-white/[0.08] flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             drawerOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -301,7 +301,7 @@ export default function ModernNav({
                 value={drawerQuery}
                 onChange={(e) => setDrawerQuery(e.target.value)}
                 placeholder='搜索'
-                className='w-full h-9 pl-9 pr-3 rounded-lg bg-gray-100 dark:bg-white/[0.07] text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 border border-transparent focus:border-gray-300 dark:focus:border-white/20 focus:outline-none transition-colors'
+                className='w-full h-9 pl-9 pr-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 border border-transparent focus:border-black/15 dark:focus:border-white/20 focus:outline-none transition-colors'
               />
             </div>
           </form>
@@ -312,13 +312,13 @@ export default function ModernNav({
               <FastLink
                 href='/'
                 onClick={() => setDrawerOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                   pathname === '/'
-                    ? 'bg-emerald-500 text-white'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.07]'
+                    ? 'bg-black/[0.07] dark:bg-white/[0.12] text-gray-900 dark:text-white'
+                    : 'text-gray-600 dark:text-white/65 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                <Home className='w-[18px] h-[18px]' strokeWidth={1.85} />
+                <Home className='w-[18px] h-[18px]' strokeWidth={1.65} />
                 <span>首页</span>
               </FastLink>
             </div>
@@ -340,13 +340,13 @@ export default function ModernNav({
                         setActive(item.href);
                         setDrawerOpen(false);
                       }}
-                      className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      className={`flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                         activeItem
-                          ? 'bg-gray-900/[0.08] dark:bg-white/[0.12] text-gray-900 dark:text-white'
-                          : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.07] hover:text-gray-900 dark:hover:text-white'
+                          ? 'bg-black/[0.07] dark:bg-white/[0.12] text-gray-900 dark:text-white'
+                          : 'text-gray-600 dark:text-white/65 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-gray-900 dark:hover:text-white'
                       }`}
                     >
-                      <Icon className='w-[18px] h-[18px] shrink-0' strokeWidth={1.8} />
+                      <Icon className='w-[18px] h-[18px] shrink-0' strokeWidth={1.65} />
                       <span>{item.label}</span>
                     </FastLink>
                   );
@@ -395,7 +395,7 @@ export default function ModernNav({
                     <div
                       className={`flex items-center justify-center w-10 h-10 rounded-xl ${
                         activeItem
-                          ? 'bg-emerald-500 text-white'
+                          ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
                           : 'bg-gray-100 dark:bg-white/[0.08] text-gray-600 dark:text-gray-300'
                       }`}
                     >

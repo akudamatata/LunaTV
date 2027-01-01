@@ -195,14 +195,14 @@ export default function ShortDramaPage() {
 
   return (
     <PageLayout activePath='/shortdrama'>
-      <div className='min-h-screen -mt-6 md:mt-0 pb-40 md:pb-safe-bottom'>
+      <div className='min-h-screen pt-6 sm:pt-8 md:pt-10 pb-40 md:pb-safe-bottom'>
         <div className=''>
           {/* 页面标题 */}
           <div className='mb-6'>
-            <h1 className='text-2xl font-bold text-gray-900 dark:text-white'>
+            <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
               短剧频道
             </h1>
-            <p className='mt-1 text-sm text-gray-600 dark:text-gray-400'>
+            <p className='mt-1.5 text-sm text-gray-500 dark:text-white/50'>
               精彩短剧，一刷到底
             </p>
           </div>
@@ -210,11 +210,11 @@ export default function ShortDramaPage() {
           {/* 搜索栏 */}
           <div className='mb-6'>
             <div className='relative group'>
-              <Search className='absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 dark:text-gray-500 transition-all duration-300 group-focus-within:text-purple-500 dark:group-focus-within:text-purple-400 group-focus-within:scale-110' />
+              <Search className='absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-white/40 transition-colors group-focus-within:text-gray-700 dark:group-focus-within:text-white/80' />
               <input
                 type='text'
                 placeholder='搜索短剧名称...'
-                className='w-full rounded-xl border border-gray-200 bg-white/80 pl-11 pr-4 py-3 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent focus:bg-white shadow-sm hover:shadow-md focus:shadow-lg dark:bg-gray-800/80 dark:text-white dark:placeholder-gray-500 dark:border-gray-700 dark:focus:bg-gray-800 dark:focus:ring-purple-500 transition-all duration-300'
+                className='w-full rounded-xl border border-black/[0.08] bg-black/[0.03] pl-10 pr-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-black/20 dark:bg-white/[0.05] dark:text-white dark:placeholder-white/35 dark:border-white/[0.08] dark:focus:border-white/25 transition-colors duration-200'
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
               />
@@ -224,43 +224,28 @@ export default function ShortDramaPage() {
           {/* 分类筛选 */}
           {categories.length > 0 && (
             <div className='mb-6'>
-              <div className='flex items-center space-x-2.5 mb-4'>
-                <div className='w-9 h-9 rounded-xl bg-linear-to-br from-purple-500 via-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/30'>
-                  <Filter className='h-4 w-4 text-white' />
-                </div>
-                <span className='text-base font-bold text-gray-900 dark:text-gray-100'>
+              <div className='flex items-center gap-2 mb-3.5'>
+                <Filter className='h-4 w-4 text-gray-500 dark:text-white/50' strokeWidth={1.75} />
+                <span className='text-sm font-medium text-gray-900 dark:text-white/90'>
                   分类筛选
                 </span>
                 <div className='flex-1'></div>
-                <span className='text-xs px-2.5 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 font-medium'>
+                <span className='text-xs px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-gray-500 dark:text-white/50 tabular-nums'>
                   {categories.length} 个分类
                 </span>
               </div>
-              <div className='flex flex-wrap gap-2.5'>
-                {categories.map((category, index) => (
+              <div className='flex flex-wrap gap-2'>
+                {categories.map((category) => (
                   <button
                     key={category.type_id}
                     onClick={() => setSelectedCategory(category.type_id)}
-                    className={`group relative overflow-hidden rounded-xl px-5 py-2.5 text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
+                    className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
                       selectedCategory === category.type_id
-                        ? 'bg-linear-to-r from-purple-500 via-purple-600 to-pink-500 text-white shadow-lg shadow-purple-500/40'
-                        : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-2 border-gray-200 dark:border-gray-700 hover:border-purple-300 dark:hover:border-purple-600 hover:shadow-md'
+                        ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
+                        : 'bg-black/[0.04] dark:bg-white/[0.06] text-gray-600 dark:text-white/65 border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-gray-900 dark:hover:text-white'
                     }`}
-                    style={{
-                      animation: `fadeInUp 0.3s ease-out ${index * 0.03}s both`,
-                    }}
                   >
-                    {/* 激活状态的光泽效果 */}
-                    {selectedCategory === category.type_id && (
-                      <div className='absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700'></div>
-                    )}
-
-                    {/* 未激活状态的悬停背景 */}
-                    {selectedCategory !== category.type_id && (
-                      <div className='absolute inset-0 bg-linear-to-r from-purple-50 via-pink-50 to-purple-50 dark:from-purple-900/20 dark:via-pink-900/20 dark:to-purple-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-                    )}
-
-                    <span className='relative z-10'>{category.type_name}</span>
+                    <span>{category.type_name}</span>
                   </button>
                 ))}
               </div>
@@ -269,9 +254,9 @@ export default function ShortDramaPage() {
 
           {/* 虚拟化开关 */}
           <div className='flex justify-end mb-4'>
-            <label className='flex items-center gap-3 cursor-pointer select-none group'>
-              <span className='text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors'>
-                ⚡ 虚拟滑动
+            <label className='flex items-center gap-2.5 cursor-pointer select-none group'>
+              <span className='text-xs font-medium text-gray-500 dark:text-white/50 group-hover:text-gray-900 dark:group-hover:text-white/80 transition-colors'>
+                虚拟滑动
               </span>
               <div className='relative'>
                 <input
@@ -280,13 +265,8 @@ export default function ShortDramaPage() {
                   checked={useVirtualization}
                   onChange={toggleVirtualization}
                 />
-                <div className='w-11 h-6 bg-linear-to-r from-gray-200 to-gray-300 rounded-full peer-checked:from-purple-400 peer-checked:to-pink-500 transition-all duration-300 dark:from-gray-600 dark:to-gray-700 dark:peer-checked:from-purple-500 dark:peer-checked:to-pink-600 shadow-inner'></div>
-                <div className='absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5 shadow-lg peer-checked:shadow-purple-300 dark:peer-checked:shadow-purple-500/50 peer-checked:scale-105'></div>
-                <div className='absolute top-1.5 left-1.5 w-3 h-3 flex items-center justify-center pointer-events-none transition-all duration-300 peer-checked:translate-x-5'>
-                  <span className='text-[10px] peer-checked:text-white text-gray-500'>
-                    {useVirtualization ? '✨' : '○'}
-                  </span>
-                </div>
+                <div className='w-9 h-5 bg-black/15 rounded-full peer-checked:bg-gray-900 transition-colors duration-200 dark:bg-white/15 dark:peer-checked:bg-white'></div>
+                <div className='absolute top-0.5 left-0.5 w-4 h-4 bg-white dark:bg-gray-950 rounded-full transition-transform duration-200 peer-checked:translate-x-4 shadow-sm'></div>
               </div>
             </label>
           </div>
@@ -331,9 +311,9 @@ export default function ShortDramaPage() {
           {(isLoading || isFetchingNextPage) && (
             <div className='mt-8'>
               <div className='flex justify-center mb-6'>
-                <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl border border-purple-200/50 dark:border-purple-700/50 shadow-md'>
-                  <div className='animate-spin rounded-full h-5 w-5 border-2 border-purple-300 border-t-purple-600 dark:border-purple-700 dark:border-t-purple-400'></div>
-                  <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>
+                <div className='flex items-center gap-2.5 px-5 py-2.5 bg-black/[0.04] dark:bg-white/[0.06] rounded-full border border-black/[0.06] dark:border-white/[0.08]'>
+                  <div className='animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-900 dark:border-white/20 dark:border-t-white'></div>
+                  <span className='text-sm text-gray-600 dark:text-white/70'>
                     加载更多短剧...
                   </span>
                 </div>
@@ -366,7 +346,7 @@ export default function ShortDramaPage() {
               <button
                 onClick={() => fetchNextPage()}
                 disabled={isFetchingNextPage}
-                className='px-5 py-2 rounded-lg text-sm font-medium bg-linear-to-r from-purple-500 to-pink-500 text-white shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300'
+                className='px-5 py-2 rounded-full text-sm font-medium bg-gray-900 text-white dark:bg-white dark:text-gray-950 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity'
               >
                 {isFetchingNextPage ? '加载中...' : '加载更多'}
               </button>
@@ -375,45 +355,10 @@ export default function ShortDramaPage() {
 
           {/* 无更多数据提示 */}
           {!isLoading && !hasNextPage && filteredDramas.length > 0 && (
-            <div className='flex justify-center mt-12 py-8'>
-              <div className='relative px-8 py-5 rounded-2xl bg-linear-to-r from-purple-50 via-pink-50 to-rose-50 dark:from-purple-900/20 dark:via-pink-900/20 dark:to-rose-900/20 border border-purple-200/50 dark:border-purple-700/50 shadow-lg backdrop-blur-sm overflow-hidden'>
-                {/* 装饰性背景 */}
-                <div className='absolute inset-0 bg-linear-to-br from-purple-100/20 to-pink-100/20 dark:from-purple-800/10 dark:to-pink-800/10'></div>
-
-                {/* 内容 */}
-                <div className='relative flex flex-col items-center gap-2'>
-                  {/* 完成图标 */}
-                  <div className='relative'>
-                    <div className='w-12 h-12 rounded-full bg-linear-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg'>
-                      <svg
-                        className='w-7 h-7 text-white'
-                        fill='none'
-                        stroke='currentColor'
-                        viewBox='0 0 24 24'
-                      >
-                        <path
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='2.5'
-                          d='M5 13l4 4L19 7'
-                        ></path>
-                      </svg>
-                    </div>
-                    {/* 光圈效果 */}
-                    <div className='absolute inset-0 rounded-full bg-purple-400/30 animate-ping'></div>
-                  </div>
-
-                  {/* 文字 */}
-                  <div className='text-center'>
-                    <p className='text-base font-semibold text-gray-800 dark:text-gray-200 mb-1'>
-                      已经到底了～
-                    </p>
-                    <p className='text-xs text-gray-600 dark:text-gray-400'>
-                      共 {filteredDramas.length} 部短剧
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className='flex justify-center mt-10 py-6'>
+              <p className='text-xs text-gray-400 dark:text-white/40 tabular-nums'>
+                已显示全部 {filteredDramas.length} 部短剧
+              </p>
             </div>
           )}
 
@@ -464,7 +409,7 @@ export default function ShortDramaPage() {
                   {/* 按钮 */}
                   <button
                     onClick={() => handleSearch('')}
-                    className='mt-2 px-6 py-2.5 bg-linear-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white rounded-lg font-medium shadow-md hover:shadow-lg transition-all duration-300 hover:scale-105'
+                    className='mt-2 px-5 py-2 bg-gray-900 text-white dark:bg-white dark:text-gray-950 rounded-full text-sm font-medium hover:opacity-90 transition-opacity'
                   >
                     清除搜索条件
                   </button>
@@ -481,14 +426,14 @@ export default function ShortDramaPage() {
       {/* 返回顶部悬浮按钮 */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-20 md:bottom-6 right-6 z-500 w-12 h-12 bg-purple-500/90 hover:bg-purple-500 text-white rounded-full shadow-lg backdrop-blur-sm transition-all duration-300 ease-in-out flex items-center justify-center group ${
+        className={`fixed bottom-20 md:bottom-6 right-6 z-500 w-10 h-10 bg-black/70 dark:bg-white/15 hover:bg-black/85 dark:hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/15 transition-all duration-200 flex items-center justify-center ${
           showBackToTop
             ? 'opacity-100 translate-y-0 pointer-events-auto'
-            : 'opacity-0 translate-y-4 pointer-events-none'
+            : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
         aria-label='返回顶部'
       >
-        <ChevronUp className='w-6 h-6 transition-transform group-hover:scale-110' />
+        <ChevronUp className='w-5 h-5' />
       </button>
     </PageLayout>
   );

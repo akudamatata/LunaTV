@@ -230,7 +230,7 @@ export default function ReleaseCalendarPage() {
 
   return (
     <PageLayout activePath="/release-calendar">
-      <div className="min-h-screen relative overflow-hidden p-6">
+      <div className="min-h-screen relative overflow-hidden px-4 sm:px-6 pt-8 sm:pt-10 pb-6">
         {/* Aurora Mesh Gradient Background */}
         <div className="absolute inset-0 -z-10">
           {/* Light mode: Aurora mesh gradient */}

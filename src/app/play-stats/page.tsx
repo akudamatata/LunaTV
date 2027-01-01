@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ChevronUp } from 'lucide-react';
+import { Award, ChevronDown, ChevronUp, Globe, Monitor, Smartphone, Tablet } from 'lucide-react';
 
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
 import { PlayRecord, ReleaseCalendarItem } from '@/lib/types';
@@ -19,16 +19,16 @@ import {
   useInvalidatePlayStats,
 } from '@/hooks/usePlayStatsQueries';
 
-// 用户等级系统
+// 用户等级系统（克制中性样式，无 emoji）
 const USER_LEVELS = [
-  { level: 1, name: "新星观众", icon: "🌟", minLogins: 1, maxLogins: 9, description: "刚刚开启观影之旅", gradient: "from-slate-400 to-slate-600" },
-  { level: 2, name: "常客影迷", icon: "🎬", minLogins: 10, maxLogins: 49, description: "热爱电影的观众", gradient: "from-blue-400 to-blue-600" },
-  { level: 3, name: "资深观众", icon: "📺", minLogins: 50, maxLogins: 199, description: "对剧集有独特品味", gradient: "from-emerald-400 to-emerald-600" },
-  { level: 4, name: "影院达人", icon: "🎭", minLogins: 200, maxLogins: 499, description: "深度电影爱好者", gradient: "from-violet-400 to-violet-600" },
-  { level: 5, name: "观影专家", icon: "🏆", minLogins: 500, maxLogins: 999, description: "拥有丰富观影经验", gradient: "from-amber-400 to-amber-600" },
-  { level: 6, name: "传奇影神", icon: "👑", minLogins: 1000, maxLogins: 2999, description: "影视界的传奇人物", gradient: "from-red-400 via-red-500 to-red-600" },
-  { level: 7, name: "殿堂影帝", icon: "💎", minLogins: 3000, maxLogins: 9999, description: "影视殿堂的至尊", gradient: "from-pink-400 via-pink-500 to-pink-600" },
-  { level: 8, name: "永恒之光", icon: "✨", minLogins: 10000, maxLogins: Infinity, description: "永恒闪耀的观影之光", gradient: "from-indigo-400 via-purple-500 to-pink-500" }
+  { level: 1, name: "新星观众", icon: "", minLogins: 1, maxLogins: 9, description: "刚刚开启观影之旅", gradient: "from-zinc-500 to-zinc-600" },
+  { level: 2, name: "常客影迷", icon: "", minLogins: 10, maxLogins: 49, description: "热爱电影的观众", gradient: "from-zinc-500 to-zinc-700" },
+  { level: 3, name: "资深观众", icon: "", minLogins: 50, maxLogins: 199, description: "对剧集有独特品味", gradient: "from-zinc-400 to-zinc-600" },
+  { level: 4, name: "影院达人", icon: "", minLogins: 200, maxLogins: 499, description: "深度电影爱好者", gradient: "from-zinc-300 to-zinc-500" },
+  { level: 5, name: "观影专家", icon: "", minLogins: 500, maxLogins: 999, description: "拥有丰富观影经验", gradient: "from-zinc-200 to-zinc-400" },
+  { level: 6, name: "传奇影神", icon: "", minLogins: 1000, maxLogins: 2999, description: "影视界的传奇人物", gradient: "from-zinc-100 to-zinc-300" },
+  { level: 7, name: "殿堂影帝", icon: "", minLogins: 3000, maxLogins: 9999, description: "影视殿堂的至尊", gradient: "from-white to-zinc-300" },
+  { level: 8, name: "永恒之光", icon: "", minLogins: 10000, maxLogins: Infinity, description: "永恒闪耀的观影之光", gradient: "from-white to-zinc-200" }
 ];
 
 function calculateUserLevel(loginCount: number) {
@@ -37,11 +37,11 @@ function calculateUserLevel(loginCount: number) {
     return {
       level: 0,
       name: "待激活",
-      icon: "💤",
+      icon: "",
       minLogins: 0,
       maxLogins: 0,
       description: "尚未开始观影之旅",
-      gradient: "from-gray-400 to-gray-500"
+      gradient: "from-zinc-500 to-zinc-600"
     };
   }
 
@@ -506,7 +506,7 @@ const PlayStatsPage: React.FC = () => {
   if (isAdmin && statsData && userStats) {
     return (
       <PageLayout activePath="/play-stats">
-        <div className='max-w-7xl mx-auto px-4 py-8 pb-40 md:pb-safe-bottom'>
+        <div className='max-w-7xl mx-auto px-4 pt-8 sm:pt-10 pb-40 md:pb-safe-bottom'>
           {/* 页面标题和描述 */}
           <header className='mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4'>
             <div>
@@ -600,362 +600,385 @@ const PlayStatsPage: React.FC = () => {
 
           {/* Tab 内容 */}
           {activeTab === 'admin' ? (
-            /* 全站统计内容 */
-            <>
-              {/* 全站统计概览 */}
-              <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-7 gap-4 mb-8'>
-                <div className='p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800'>
-                  <div className='text-2xl font-bold text-blue-800 dark:text-blue-300'>
-                    {statsData.totalUsers}
-                  </div>
-                  <div className='text-sm text-blue-600 dark:text-blue-400'>
-                    总用户数
-                  </div>
-                </div>
-                <div className='p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800'>
-                  <div className='text-2xl font-bold text-green-800 dark:text-green-300'>
-                    {formatTime(statsData.totalWatchTime)}
-                  </div>
-                  <div className='text-sm text-green-600 dark:text-green-400'>
-                    总观看时长
-                  </div>
-                </div>
-                <div className='p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg border border-purple-200 dark:border-purple-800'>
-                  <div className='text-2xl font-bold text-purple-800 dark:text-purple-300'>
-                    {statsData.totalPlays}
-                  </div>
-                  <div className='text-sm text-purple-600 dark:text-purple-400'>
-                    总播放次数
-                  </div>
-                </div>
-                <div className='p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg border border-orange-200 dark:border-orange-800'>
-                  <div className='text-2xl font-bold text-orange-800 dark:text-orange-300'>
-                    {formatTime(statsData.avgWatchTimePerUser)}
-                  </div>
-                  <div className='text-sm text-orange-600 dark:text-orange-400'>
-                    人均观看时长
-                  </div>
-                </div>
-                <div className='p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-200 dark:border-indigo-800'>
-                  <div className='text-2xl font-bold text-indigo-800 dark:text-indigo-300'>
-                    {Math.round(statsData.avgPlaysPerUser)}
-                  </div>
-                  <div className='text-sm text-indigo-600 dark:text-indigo-400'>
-                    人均播放次数
-                  </div>
-                </div>
-                <div className='p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800'>
-                  <div className='text-2xl font-bold text-red-800 dark:text-red-300'>
-                    {statsData.registrationStats.todayNewUsers}
-                  </div>
-                  <div className='text-sm text-red-600 dark:text-red-400'>
-                    今日新增用户
-                  </div>
-                </div>
-                <div className='p-4 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg border border-cyan-200 dark:border-cyan-800'>
-                  <div className='text-2xl font-bold text-cyan-800 dark:text-cyan-300'>
-                    {statsData.activeUsers.daily}
-                  </div>
-                  <div className='text-sm text-cyan-600 dark:text-cyan-400'>
-                    日活跃用户
-                  </div>
-                </div>
-              </div>
+            /* 全站统计内容（Apple Health / Settings 风格） */
+            (() => {
+              const maxDailyWatch = Math.max(
+                1,
+                ...statsData.dailyStats.map((d) => d.watchTime || 0)
+              );
+              const maxDailyNewUsers = Math.max(
+                1,
+                ...statsData.registrationStats.registrationTrend.map((d) => d.newUsers || 0)
+              );
+              const maxActive = Math.max(
+                1,
+                statsData.activeUsers.monthly || 0,
+                statsData.activeUsers.weekly || 0,
+                statsData.activeUsers.daily || 0
+              );
+              const totalSourceCount = Math.max(
+                1,
+                statsData.topSources.reduce((acc, s) => acc + (s.count || 0), 0)
+              );
+              const maxSourceCount = Math.max(
+                1,
+                ...statsData.topSources.map((s) => s.count || 0)
+              );
 
-              {/* 图表区域 */}
-              <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8'>
-                {/* 近7天播放趋势 */}
-                <div className='p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
-                  <h3 className='text-lg font-semibold text-gray-900 dark:text-white mb-4'>
-                    近7天播放趋势
-                  </h3>
+              return (
+                <div className='space-y-6'>
+                  {/* 主次层级 KPI 概览 */}
                   <div className='space-y-3'>
-                    {statsData.dailyStats.map((stat) => (
-                      <div key={stat.date} className='flex items-center justify-between'>
-                        <span className='text-sm text-gray-600 dark:text-gray-400'>
-                          {formatDate(stat.date)}
-                        </span>
-                        <div className='flex items-center space-x-4 text-sm'>
-                          <span className='text-green-600 dark:text-green-400'>
-                            {formatTime(stat.watchTime)}
+                    <div className='grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4'>
+                      {[
+                        { label: '总观看时长', value: formatTime(statsData.totalWatchTime) },
+                        { label: '总播放次数', value: statsData.totalPlays.toLocaleString() },
+                        { label: '总用户数', value: statsData.totalUsers.toLocaleString() },
+                        { label: '日活跃用户', value: statsData.activeUsers.daily.toLocaleString() },
+                      ].map((kpi) => (
+                        <div
+                          key={kpi.label}
+                          className='p-5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]'
+                        >
+                          <div className='text-xs font-medium text-gray-500 dark:text-white/45'>
+                            {kpi.label}
+                          </div>
+                          <div className='mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums'>
+                            {kpi.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* 辅助指标分组条 */}
+                    <div className='grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.06] dark:divide-white/[0.08] rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]'>
+                      {[
+                        { label: '人均观看时长', value: formatTime(statsData.avgWatchTimePerUser) },
+                        { label: '人均播放次数', value: `${Math.round(statsData.avgPlaysPerUser)} 次` },
+                        { label: '今日新增用户', value: `${statsData.registrationStats.todayNewUsers} 人` },
+                      ].map((item) => (
+                        <div
+                          key={item.label}
+                          className='flex items-center justify-between px-5 py-3.5'
+                        >
+                          <span className='text-xs text-gray-500 dark:text-white/45'>
+                            {item.label}
                           </span>
-                          <span className='text-purple-600 dark:text-purple-400'>
-                            {stat.plays}次
+                          <span className='text-sm font-medium text-gray-900 dark:text-white/90 tabular-nums'>
+                            {item.value}
                           </span>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 近7天注册趋势 */}
-                <div className='p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
-                  <h3 className='text-lg font-semibold text-gray-900 dark:text-white mb-4'>
-                    近7天注册趋势
-                  </h3>
-                  <div className='space-y-3'>
-                    {statsData.registrationStats.registrationTrend.map((stat) => (
-                      <div key={stat.date} className='flex items-center justify-between'>
-                        <span className='text-sm text-gray-600 dark:text-gray-400'>
-                          {formatDate(stat.date)}
-                        </span>
-                        <div className='flex items-center space-x-2'>
-                          <span className='text-sm text-blue-600 dark:text-blue-400'>
-                            {stat.newUsers} 人
-                          </span>
-                          {stat.newUsers > 0 && (
-                            <div className='w-2 h-2 bg-blue-500 rounded-full'></div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* 用户活跃度统计 */}
-                <div className='p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
-                  <h3 className='text-lg font-semibold text-gray-900 dark:text-white mb-4'>
-                    用户活跃度统计
-                  </h3>
-                  <div className='space-y-4'>
-                    <div className='flex items-center justify-between'>
-                      <span className='text-sm text-gray-600 dark:text-gray-400'>日活跃用户</span>
-                      <span className='text-lg font-semibold text-green-600 dark:text-green-400'>
-                        {statsData.activeUsers.daily}
-                      </span>
-                    </div>
-                    <div className='flex items-center justify-between'>
-                      <span className='text-sm text-gray-600 dark:text-gray-400'>周活跃用户</span>
-                      <span className='text-lg font-semibold text-blue-600 dark:text-blue-400'>
-                        {statsData.activeUsers.weekly}
-                      </span>
-                    </div>
-                    <div className='flex items-center justify-between'>
-                      <span className='text-sm text-gray-600 dark:text-gray-400'>月活跃用户</span>
-                      <span className='text-lg font-semibold text-purple-600 dark:text-purple-400'>
-                        {statsData.activeUsers.monthly}
-                      </span>
-                    </div>
-                    <div className='mt-4 pt-4 border-t border-gray-200 dark:border-gray-600'>
-                      <div className='text-xs text-gray-500 dark:text-gray-400'>
-                        活跃度 = 最近有播放记录的用户
-                      </div>
+                      ))}
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* 热门来源统计 */}
-              <div className='grid grid-cols-1 lg:grid-cols-1 gap-6 mb-8'>
-                <div className='p-6 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
-                  <h3 className='text-lg font-semibold text-gray-900 dark:text-white mb-4'>
-                    热门视频来源
-                  </h3>
-                  <div className='space-y-3'>
-                    {statsData.topSources.map((source, index) => (
-                      <div key={source.source} className='flex items-center justify-between'>
-                        <div className='flex items-center space-x-3'>
-                          <span className='w-6 h-6 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300 rounded-full flex items-center justify-center text-xs font-bold'>
-                            {index + 1}
-                          </span>
-                          <span className='text-sm text-gray-900 dark:text-white'>
-                            {source.source}
-                          </span>
-                        </div>
-                        <span className='text-sm text-gray-600 dark:text-gray-400'>
-                          {source.count} 次
+                  {/* 趋势与活跃度（极简柱状图与占比条） */}
+                  <div className='grid grid-cols-1 lg:grid-cols-3 gap-4'>
+                    {/* 近7天播放趋势 */}
+                    <div className='p-5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] flex flex-col'>
+                      <div className='flex items-center justify-between mb-5'>
+                        <h3 className='text-sm font-medium text-gray-900 dark:text-white'>
+                          近 7 天播放趋势
+                        </h3>
+                        <span className='text-[11px] text-gray-400 dark:text-white/40 tabular-nums'>
+                          按时长
                         </span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
+                      <div className='flex items-end gap-2 h-32 mt-auto'>
+                        {statsData.dailyStats.map((stat) => {
+                          const pct = Math.max(4, Math.round(((stat.watchTime || 0) / maxDailyWatch) * 100));
+                          const isPeak = stat.watchTime === maxDailyWatch && maxDailyWatch > 1;
+                          return (
+                            <div
+                              key={stat.date}
+                              className='flex-1 flex flex-col items-center gap-2 h-full justify-end group'
+                              title={`${formatDate(stat.date)} · ${formatTime(stat.watchTime)} · ${stat.plays} 次`}
+                            >
+                              <span className='text-[10px] text-gray-400 dark:text-white/35 tabular-nums opacity-0 group-hover:opacity-100 transition-opacity'>
+                                {stat.plays}
+                              </span>
+                              <div className='w-full flex-1 flex items-end'>
+                                <div
+                                  className={`w-full rounded-t-md transition-all duration-300 ${
+                                    isPeak
+                                      ? 'bg-gray-900 dark:bg-white'
+                                      : 'bg-black/15 dark:bg-white/20 group-hover:bg-black/30 dark:group-hover:bg-white/40'
+                                  }`}
+                                  style={{ height: `${stat.watchTime > 0 ? pct : 3}%` }}
+                                />
+                              </div>
+                              <span className='text-[10px] text-gray-400 dark:text-white/40 tabular-nums'>
+                                {formatDate(stat.date)}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-              {/* 用户播放统计 */}
-              <div>
-                <h3 className='text-xl font-semibold text-gray-900 dark:text-white mb-6'>
-                  用户播放统计
-                </h3>
-                <div className='space-y-4'>
-                  {statsData.userStats.map((userStat) => (
-                    <div
-                      key={userStat.username}
-                      className='border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800'
-                    >
-                      {/* 用户概览行 */}
-                      <div
-                        className='p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors'
-                        onClick={() => toggleUserExpanded(userStat.username)}
-                      >
-                        {/* 移动端：垂直布局；桌面端：水平布局 */}
-                        <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
-                          <div className='flex items-start space-x-4 min-w-0'>
-                            <div className='shrink-0'>
-                              <div className='w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center'>
-                                <span className='text-sm font-medium text-blue-600 dark:text-blue-400'>
-                                  {userStat.username.charAt(0).toUpperCase()}
-                                </span>
+                    {/* 近7天注册趋势 */}
+                    <div className='p-5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] flex flex-col'>
+                      <div className='flex items-center justify-between mb-5'>
+                        <h3 className='text-sm font-medium text-gray-900 dark:text-white'>
+                          近 7 天注册趋势
+                        </h3>
+                        <span className='text-[11px] text-gray-400 dark:text-white/40 tabular-nums'>
+                          新增人数
+                        </span>
+                      </div>
+                      <div className='flex items-end gap-2 h-32 mt-auto'>
+                        {statsData.registrationStats.registrationTrend.map((stat) => {
+                          const pct = Math.max(4, Math.round(((stat.newUsers || 0) / maxDailyNewUsers) * 100));
+                          const isPeak = stat.newUsers === maxDailyNewUsers && stat.newUsers > 0;
+                          return (
+                            <div
+                              key={stat.date}
+                              className='flex-1 flex flex-col items-center gap-2 h-full justify-end group'
+                              title={`${formatDate(stat.date)} · ${stat.newUsers} 人`}
+                            >
+                              <span className={`text-[10px] tabular-nums ${stat.newUsers > 0 ? 'text-gray-600 dark:text-white/70' : 'text-transparent'}`}>
+                                {stat.newUsers}
+                              </span>
+                              <div className='w-full flex-1 flex items-end'>
+                                <div
+                                  className={`w-full rounded-t-md transition-all duration-300 ${
+                                    isPeak
+                                      ? 'bg-gray-900 dark:bg-white'
+                                      : 'bg-black/15 dark:bg-white/20 group-hover:bg-black/30 dark:group-hover:bg-white/40'
+                                  }`}
+                                  style={{ height: `${stat.newUsers > 0 ? pct : 3}%` }}
+                                />
+                              </div>
+                              <span className='text-[10px] text-gray-400 dark:text-white/40 tabular-nums'>
+                                {formatDate(stat.date)}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* 用户活跃度统计 */}
+                    <div className='p-5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] flex flex-col justify-between'>
+                      <div>
+                        <h3 className='text-sm font-medium text-gray-900 dark:text-white mb-5'>
+                          用户活跃度
+                        </h3>
+                        <div className='space-y-4'>
+                          {[
+                            { label: '日活跃 (DAU)', value: statsData.activeUsers.daily },
+                            { label: '周活跃 (WAU)', value: statsData.activeUsers.weekly },
+                            { label: '月活跃 (MAU)', value: statsData.activeUsers.monthly },
+                          ].map((row) => {
+                            const widthPct = Math.max(
+                              row.value > 0 ? 4 : 0,
+                              Math.round((row.value / maxActive) * 100)
+                            );
+                            return (
+                              <div key={row.label} className='space-y-1.5'>
+                                <div className='flex items-center justify-between text-xs'>
+                                  <span className='text-gray-500 dark:text-white/55'>
+                                    {row.label}
+                                  </span>
+                                  <span className='font-medium text-gray-900 dark:text-white tabular-nums'>
+                                    {row.value}
+                                  </span>
+                                </div>
+                                <div className='h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden'>
+                                  <div
+                                    className='h-full rounded-full bg-gray-900 dark:bg-white/85 transition-all duration-500'
+                                    style={{ width: `${widthPct}%` }}
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <p className='mt-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] text-[11px] text-gray-400 dark:text-white/40'>
+                        口径：周期内有播放记录的去重用户
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 热门视频来源（比例条排行） */}
+                  <div className='p-5 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]'>
+                    <div className='flex items-center justify-between mb-4'>
+                      <h3 className='text-sm font-medium text-gray-900 dark:text-white'>
+                        热门视频来源
+                      </h3>
+                      <span className='text-[11px] text-gray-400 dark:text-white/40 tabular-nums'>
+                        共 {totalSourceCount} 次播放
+                      </span>
+                    </div>
+                    <div className='space-y-3'>
+                      {statsData.topSources.map((source, index) => {
+                        const barPct = Math.max(2, Math.round((source.count / maxSourceCount) * 100));
+                        const sharePct = Math.round((source.count / totalSourceCount) * 100);
+                        return (
+                          <div key={source.source} className='grid grid-cols-[20px_minmax(90px,160px)_1fr_auto] items-center gap-3'>
+                            <span className='text-xs text-gray-400 dark:text-white/35 tabular-nums font-medium'>
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+                            <span className='text-sm text-gray-900 dark:text-white/90 truncate'>
+                              {source.source}
+                            </span>
+                            <div className='h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden'>
+                              <div
+                                className='h-full rounded-full bg-gray-800 dark:bg-white/75 transition-all duration-500'
+                                style={{ width: `${barPct}%` }}
+                              />
+                            </div>
+                            <span className='text-xs text-gray-500 dark:text-white/55 tabular-nums whitespace-nowrap'>
+                              {source.count} 次 · {sharePct}%
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* 用户播放统计 */}
+                  <div>
+                    <div className='flex items-center justify-between mb-3'>
+                      <h3 className='text-base font-semibold tracking-tight text-gray-900 dark:text-white'>
+                        用户播放统计
+                      </h3>
+                      <span className='text-xs text-gray-400 dark:text-white/40 tabular-nums'>
+                        {statsData.userStats.length} 位用户
+                      </span>
+                    </div>
+                    <div className='space-y-2.5'>
+                      {statsData.userStats.map((userStat) => {
+                        const isExpanded = expandedUsers.has(userStat.username);
+                        const loginCount = userStat.loginCount || 0;
+                        const loginDisplay = formatLoginDisplay(loginCount);
+                        const deviceType = (userStat as any).lastLoginDevice;
+                        const DeviceIcon =
+                          deviceType === 'mobile'
+                            ? Smartphone
+                            : deviceType === 'tablet'
+                              ? Tablet
+                              : Monitor;
+
+                        return (
+                          <div
+                            key={userStat.username}
+                            className='rounded-2xl overflow-hidden bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]'
+                          >
+                            {/* 收起态：精简两栏 */}
+                            <div
+                              className='px-4 sm:px-5 py-3.5 cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors'
+                              onClick={() => toggleUserExpanded(userStat.username)}
+                            >
+                              <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
+                                <div className='flex items-center gap-3 min-w-0'>
+                                  <div className='w-9 h-9 shrink-0 rounded-full bg-black/[0.06] dark:bg-white/[0.1] flex items-center justify-center'>
+                                    <span className='text-xs font-semibold text-gray-700 dark:text-white/90'>
+                                      {userStat.username.charAt(0).toUpperCase()}
+                                    </span>
+                                  </div>
+                                  <div className='min-w-0'>
+                                    <div className='flex items-center gap-2'>
+                                      <h5 className='text-sm font-medium text-gray-900 dark:text-white truncate'>
+                                        {userStat.username}
+                                      </h5>
+                                      <span className='hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-[11px] text-gray-600 dark:text-white/60 shrink-0'>
+                                        <Award className='w-3 h-3 opacity-70' strokeWidth={1.75} />
+                                        {loginDisplay.level.name}
+                                      </span>
+                                    </div>
+                                    <p className='text-xs text-gray-500 dark:text-white/45 truncate mt-0.5'>
+                                      最后播放 {userStat.lastPlayTime ? formatDateTime(userStat.lastPlayTime) : '从未播放'}
+                                      {userStat.mostWatchedSource ? ` · ${userStat.mostWatchedSource}` : ''}
+                                    </p>
+                                  </div>
+                                </div>
+
+                                {/* 右侧整齐指标 */}
+                                <div className='flex items-center justify-between sm:justify-end gap-5 pl-12 sm:pl-0 shrink-0'>
+                                  <div className='text-left sm:text-right'>
+                                    <div className='text-sm font-medium text-gray-900 dark:text-white tabular-nums'>
+                                      {formatTime(userStat.totalWatchTime)}
+                                    </div>
+                                    <div className='text-[11px] text-gray-400 dark:text-white/40'>
+                                      总观看时长
+                                    </div>
+                                  </div>
+                                  <div className='text-left sm:text-right'>
+                                    <div className='text-sm font-medium text-gray-900 dark:text-white tabular-nums'>
+                                      {userStat.totalPlays}
+                                    </div>
+                                    <div className='text-[11px] text-gray-400 dark:text-white/40'>
+                                      播放次数
+                                    </div>
+                                  </div>
+                                  <div className='text-left sm:text-right'>
+                                    <div className='text-sm font-medium text-gray-900 dark:text-white tabular-nums'>
+                                      {formatTime(userStat.avgWatchTime)}
+                                    </div>
+                                    <div className='text-[11px] text-gray-400 dark:text-white/40'>
+                                      平均时长
+                                    </div>
+                                  </div>
+                                  <ChevronDown
+                                    className={`w-4 h-4 text-gray-400 dark:text-white/40 transition-transform duration-200 ${
+                                      isExpanded ? 'rotate-180' : ''
+                                    }`}
+                                    strokeWidth={1.75}
+                                  />
+                                </div>
                               </div>
                             </div>
-                            <div className='min-w-0 flex-1'>
-                              <h5 className='text-sm font-medium text-gray-900 dark:text-gray-100'>
-                                {userStat.username}
-                              </h5>
-                              <p className='text-xs text-gray-500 dark:text-gray-400'>
-                                最后播放:{' '}
-                                {userStat.lastPlayTime
-                                  ? formatDateTime(userStat.lastPlayTime)
-                                  : '从未播放'}
-                              </p>
-                              <p className='text-xs text-gray-500 dark:text-gray-400'>
-                                注册天数: {userStat.registrationDays} 天
-                              </p>
-                              <p className='text-xs text-gray-500 dark:text-gray-400'>
-                                最后登入:{' '}
-                                {userStat.lastLoginTime !== userStat.createdAt
-                                  ? formatDateTime(userStat.lastLoginTime)
-                                  : '注册时'}
-                              </p>
-                              {(userStat as any).lastLoginIp && (
-                                <p className='text-xs text-gray-500 dark:text-gray-400 flex items-center flex-wrap gap-1'>
-                                  <span>🌐</span>
-                                  <span className='font-mono break-words'>{(userStat as any).lastLoginIp}</span>
-                                  {(userStat as any).lastLoginLocation && (
-                                    <span className='text-blue-500 dark:text-blue-400 shrink-0'>
-                                      ({(userStat as any).lastLoginLocation})
-                                    </span>
-                                  )}
-                                </p>
-                              )}
-                              {(userStat as any).lastLoginDevice && (
-                                <p className='text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1'>
-                                  <span>
-                                    {(userStat as any).lastLoginDevice === 'mobile' ? '📱'
-                                      : (userStat as any).lastLoginDevice === 'tablet' ? '📟'
-                                      : '💻'}
-                                  </span>
-                                  <span className='truncate min-w-0'>
-                                    {(userStat as any).lastLoginOs || ''}
-                                    {(userStat as any).lastLoginBrowser ? ` · ${(userStat as any).lastLoginBrowser}` : ''}
-                                  </span>
-                                </p>
-                              )}
-                              <div className='text-xs text-gray-500 dark:text-gray-400'>
-                                {(() => {
-                                  const loginCount = userStat.loginCount || 0;
-                                  const loginDisplay = formatLoginDisplay(loginCount);
 
-                                  return (
-                                    <div className="space-y-1">
-                                      <div className="flex items-center gap-1.5">
-                                        <span className="text-base shrink-0">{loginDisplay.level.icon}</span>
-                                        <span className="font-medium text-gray-700 dark:text-gray-300 text-xs leading-tight">
-                                          {loginDisplay.level.name}
-                                        </span>
+                            {/* 展开态：多列网格元信息 + 播放记录 */}
+                            {isExpanded && (
+                              <div className='px-4 sm:px-5 py-4 bg-black/[0.02] dark:bg-black/20 border-t border-black/[0.06] dark:border-white/[0.06] space-y-4'>
+                                <div className='grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs'>
+                                  <div className='p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]'>
+                                    <div className='text-gray-400 dark:text-white/40 mb-1'>最近登录</div>
+                                    <div className='text-gray-800 dark:text-white/85 tabular-nums'>
+                                      {userStat.lastLoginTime !== userStat.createdAt
+                                        ? formatDateTime(userStat.lastLoginTime)
+                                        : '注册时'}
+                                    </div>
+                                  </div>
+                                  <div className='p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]'>
+                                    <div className='text-gray-400 dark:text-white/40 mb-1'>注册天数 / 登录次数</div>
+                                    <div className='text-gray-800 dark:text-white/85 tabular-nums'>
+                                      {userStat.registrationDays} 天 · {loginCount === 0 ? '未登录' : `${loginDisplay.displayCount} 次`}
+                                    </div>
+                                  </div>
+                                  {(userStat as any).lastLoginIp && (
+                                    <div className='p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]'>
+                                      <div className='text-gray-400 dark:text-white/40 mb-1 flex items-center gap-1'>
+                                        <Globe className='w-3 h-3' strokeWidth={1.75} />
+                                        <span>IP / 归属</span>
                                       </div>
-                                      <div className="text-xs opacity-60">
-                                        {loginCount === 0 ? '尚未登录' : `${loginDisplay.displayCount}次登录`}
+                                      <div className='text-gray-800 dark:text-white/85 font-mono truncate'>
+                                        {(userStat as any).lastLoginIp}
+                                        {(userStat as any).lastLoginLocation ? ` · ${(userStat as any).lastLoginLocation}` : ''}
                                       </div>
                                     </div>
-                                  );
-                                })()}
-                              </div>
-                              {userStat.mostWatchedSource && (
-                                <p className='text-xs text-gray-500 dark:text-gray-400 truncate'>
-                                  常用来源: {userStat.mostWatchedSource}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                          {/* 统计数字：移动端横排紧凑，桌面端右对齐 */}
-                          <div className='flex items-center justify-between sm:justify-end sm:space-x-6 pl-14 sm:pl-0'>
-                            <div className='text-left sm:text-right'>
-                              <div className='text-sm font-medium text-gray-900 dark:text-gray-100'>
-                                {formatTime(userStat.totalWatchTime)}
-                              </div>
-                              <div className='text-xs text-gray-500 dark:text-gray-400'>
-                                总观看时长
-                              </div>
-                            </div>
-                            <div className='text-left sm:text-right'>
-                              <div className='text-sm font-medium text-gray-900 dark:text-gray-100'>
-                                {userStat.totalPlays}
-                              </div>
-                              <div className='text-xs text-gray-500 dark:text-gray-400'>
-                                播放次数
-                              </div>
-                            </div>
-                            <div className='text-left sm:text-right'>
-                              <div className='text-sm font-medium text-gray-900 dark:text-gray-100'>
-                                {formatTime(userStat.avgWatchTime)}
-                              </div>
-                              <div className='text-xs text-gray-500 dark:text-gray-400'>
-                                平均时长
-                              </div>
-                            </div>
-                            <div className='shrink-0'>
-                              <svg
-                                className={`w-5 h-5 text-gray-400 transition-transform ${
-                                  expandedUsers.has(userStat.username)
-                                    ? 'rotate-180'
-                                    : ''
-                                }`}
-                                fill='none'
-                                stroke='currentColor'
-                                viewBox='0 0 24 24'
-                              >
-                                <path
-                                  strokeLinecap='round'
-                                  strokeLinejoin='round'
-                                  strokeWidth='2'
-                                  d='M19 9l-7 7-7-7'
-                                />
-                              </svg>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* 展开的播放记录详情 */}
-                      {expandedUsers.has(userStat.username) && (
-                        <div className='p-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700'>
-                          {/* 登入信息卡片 */}
-                          {((userStat as any).lastLoginIp || (userStat as any).lastLoginDevice) && (
-                            <div className='mb-4 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
-                              <h6 className='text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2'>最近登入信息</h6>
-                              <div className='flex flex-col gap-2'>
-                                {(userStat as any).lastLoginIp && (
-                                  <div className='flex items-start gap-1.5 text-xs text-gray-700 dark:text-gray-300 min-w-0'>
-                                    <span className='shrink-0'>🌐</span>
-                                    <span className='font-mono break-words flex-1 min-w-0'>{(userStat as any).lastLoginIp}</span>
-                                    {(userStat as any).lastLoginLocation && (
-                                      <span className='shrink-0 px-1.5 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded text-xs'>
-                                        {(userStat as any).lastLoginLocation}
-                                      </span>
-                                    )}
-                                  </div>
-                                )}
-                                {(userStat as any).lastLoginDevice && (
-                                  <div className='flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300'>
-                                    <span className='shrink-0'>
-                                      {(userStat as any).lastLoginDevice === 'mobile' ? '📱'
-                                        : (userStat as any).lastLoginDevice === 'tablet' ? '📟'
-                                        : '💻'}
-                                    </span>
-                                    <span className='truncate'>
-                                      {[(userStat as any).lastLoginOs, (userStat as any).lastLoginBrowser].filter(Boolean).join(' · ')}
-                                    </span>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          )}
-                          {userStat.recentRecords.length > 0 ? (
-                            <>
-                              <h6 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-4'>
-                                最近播放记录 (最多显示10条)
-                              </h6>
-                              <div className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
+                                  )}
+                                  {deviceType && (
+                                    <div className='p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06]'>
+                                      <div className='text-gray-400 dark:text-white/40 mb-1 flex items-center gap-1'>
+                                        <DeviceIcon className='w-3 h-3' strokeWidth={1.75} />
+                                        <span>设备环境</span>
+                                      </div>
+                                      <div className='text-gray-800 dark:text-white/85 truncate'>
+                                        {[(userStat as any).lastLoginOs, (userStat as any).lastLoginBrowser].filter(Boolean).join(' · ') || '未知设备'}
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                                {userStat.recentRecords.length > 0 ? (
+                                  <>
+                                    <h6 className='text-xs font-medium text-gray-500 dark:text-white/50'>
+                                      最近播放记录 (最多显示 10 条)
+                                    </h6>
+                                    <div className='grid grid-cols-1 lg:grid-cols-2 gap-3'>
                                 {userStat.recentRecords.map((record: any) => (
                                   <div
                                     key={record.title + record.save_time}
@@ -1059,13 +1082,16 @@ const PlayStatsPage: React.FC = () => {
                               <p>该用户暂无播放记录</p>
                             </div>
                           )}
-                        </div>
-                      )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                     </div>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            </>
+              );
+            })()
           ) : (
             /* 个人统计内容 */
             <>
