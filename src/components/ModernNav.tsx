@@ -38,10 +38,9 @@ interface ModernNavProps {
   onAIButtonClick?: () => void;
 }
 
-const HOME_TABS: Array<{ key: 'home' | 'favorites' | 'reminders'; label: string }> = [
+const HOME_TABS: Array<{ key: 'home' | 'favorites'; label: string }> = [
   { key: 'home', label: '首页' },
   { key: 'favorites', label: '收藏' },
-  { key: 'reminders', label: '想看' },
 ];
 
 export default function ModernNav({
@@ -58,7 +57,7 @@ export default function ModernNav({
   const [drawerQuery, setDrawerQuery] = useState('');
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [homeTab, setHomeTab] = useState<'home' | 'favorites' | 'reminders'>('home');
+  const [homeTab, setHomeTab] = useState<'home' | 'favorites'>('home');
 
   const [menuItems, setMenuItems] = useState<NavItem[]>([
     { icon: Film, label: '电影', href: '/douban?type=movie' },
@@ -111,7 +110,7 @@ export default function ModernNav({
     setActive(fullPath);
     if (pathname === '/') {
       const tab = searchParams.get('tab');
-      if (tab === 'favorites' || tab === 'reminders' || tab === 'home') {
+      if (tab === 'favorites' || tab === 'home') {
         setHomeTab(tab);
       } else {
         setHomeTab('home');
@@ -119,7 +118,7 @@ export default function ModernNav({
     }
   }, [pathname, searchParams]);
 
-  const handleHomeTab = (tab: 'home' | 'favorites' | 'reminders') => {
+  const handleHomeTab = (tab: 'home' | 'favorites') => {
     setHomeTab(tab);
     if (pathname === '/') {
       window.dispatchEvent(new CustomEvent('lunatv:home-tab', { detail: tab }));
@@ -154,16 +153,20 @@ export default function ModernNav({
     <>
       {/* 顶部极简导航栏（Emby 最新版风格：左菜单+Logo / 中央胶囊 / 右搜索+主题+头像） */}
       <nav
-        className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter] duration-300 ${
           isOverlayNav
-            ? 'bg-gradient-to-b from-black/65 via-black/25 to-transparent border-b border-transparent'
+            ? 'bg-gradient-to-b from-black/65 via-black/25 to-transparent border-b-0 shadow-none'
             : 'bg-white/85 dark:bg-[#0e0f12]/85 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/[0.08]'
         }`}
       >
         <div className='max-w-[2560px] mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='relative flex items-center justify-between h-16'>
-            {/* 左侧：抽屉菜单按钮 + Logo */}
-            <div className='flex items-center gap-2.5 shrink-0'>
+            {/* 左侧：抽屉菜单按钮 + Logo（抽屉打开时隐藏避免重影） */}
+            <div
+              className={`flex items-center gap-2.5 shrink-0 transition-opacity duration-200 ${
+                drawerOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            >
               <button
                 onClick={() => setDrawerOpen(true)}
                 className={`inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors duration-200 active:scale-95 ${
@@ -262,7 +265,7 @@ export default function ModernNav({
       >
         {/* 遮罩 */}
         <div
-          className='absolute inset-0 bg-black/55 backdrop-blur-[2px]'
+          className='absolute inset-0 bg-black/65 backdrop-blur-[2px]'
           onClick={() => setDrawerOpen(false)}
         />
         {/* 抽屉本体 */}
