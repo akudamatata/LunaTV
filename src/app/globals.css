@@ -112,12 +112,29 @@
 
 html,
 body {
-  height: 100%;
-  overflow-x: hidden;
+  min-height: 100%;
+  overflow-x: clip;
   /* 阻止 iOS Safari 拉动回弹 */
   overscroll-behavior: none;
   /* iOS Safari 平滑惯性滚动 */
   -webkit-overflow-scrolling: touch;
+}
+
+/* 播放页 VideoLoadingOverlay 显示期间隐藏 ArtPlayer 内置加载圈，避免双圈重叠 */
+.hide-art-loading .art-loading {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 统一 ArtPlayer 自身缓冲加载圈为 Apple Sky Blue 极简风格 */
+.art-loading .art-icon-loading svg {
+  color: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+.art-loading .art-icon-loading svg circle,
+.art-loading .art-icon-loading svg path {
+  stroke: #38bdf8 !important;
 }
 
 body {

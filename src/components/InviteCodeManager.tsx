@@ -20,11 +20,11 @@ interface InviteCode {
 }
 
 const buttonStyles = {
-  primary: 'px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors',
-  success: 'px-3 py-1.5 text-sm font-medium bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors',
-  danger: 'px-3 py-1.5 text-sm font-medium bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors',
+  primary: 'px-3 py-1.5 text-sm font-medium bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg transition-colors',
+  success: 'px-3 py-1.5 text-sm font-medium bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg transition-colors',
+  danger: 'px-3 py-1.5 text-sm font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 rounded-lg transition-colors',
   secondary: 'px-3 py-1.5 text-sm font-medium bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors',
-  dangerSmall: 'px-2 py-1 text-xs font-medium bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors',
+  dangerSmall: 'px-2 py-1 text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 rounded-md transition-colors',
 };
 
 export default function InviteCodeManager() {
@@ -195,7 +195,7 @@ export default function InviteCodeManager() {
       {/* 邀请码列表 */}
       <div className='overflow-x-auto'>
         <table className='w-full text-sm'>
-          <thead className='bg-gray-50 dark:bg-gray-800'>
+          <thead className='bg-gray-50 dark:bg-[#14161c]'>
             <tr>
               <th className='px-4 py-3 text-left font-medium text-gray-700 dark:text-gray-300'>
                 邀请码
@@ -220,7 +220,7 @@ export default function InviteCodeManager() {
               </th>
             </tr>
           </thead>
-          <tbody className='divide-y divide-gray-200 dark:divide-gray-700'>
+          <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
             {codes.length === 0 ? (
               <tr>
                 <td colSpan={7} className='px-4 py-8 text-center text-gray-500 dark:text-gray-400'>
@@ -232,7 +232,7 @@ export default function InviteCodeManager() {
                 <tr key={code.code} className='hover:bg-gray-50 dark:hover:bg-gray-800/50'>
                   <td className='px-4 py-3'>
                     <div className='flex items-center gap-2'>
-                      <code className='px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded font-mono text-sm'>
+                      <code className='px-2 py-1 bg-gray-100 dark:bg-[#14161c] rounded font-mono text-sm'>
                         {code.code}
                       </code>
                       <button
@@ -256,7 +256,7 @@ export default function InviteCodeManager() {
                       <span className='text-gray-700 dark:text-gray-300'>
                         {code.currentUses} / {code.maxUses}
                       </span>
-                      <div className='w-20 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden'>
+                      <div className='w-20 h-2 bg-gray-200 dark:bg-white/[0.06] rounded-full overflow-hidden'>
                         <div
                           className='h-full bg-blue-600 transition-all'
                           style={{
@@ -274,7 +274,7 @@ export default function InviteCodeManager() {
                   </td>
                   <td className='px-4 py-3'>
                     {code.status === 'disabled' ? (
-                      <span className='px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'>
+                      <span className='px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-800 dark:bg-white/[0.06] dark:text-gray-200'>
                         已禁用
                       </span>
                     ) : code.status === 'expired' ? (
@@ -326,10 +326,10 @@ export default function InviteCodeManager() {
           onClick={() => setShowCreateModal(false)}
         >
           <div
-            className='bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md transform transition-all'
+            className='bg-white dark:bg-[#14161c] rounded-2xl shadow-2xl w-full max-w-md transform transition-all'
             onClick={(e) => e.stopPropagation()}
           >
-            <div className='flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700'>
+            <div className='flex items-center justify-between p-6 border-b border-gray-200 dark:border-white/[0.08]'>
               <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
                 生成新邀请码
               </h3>
@@ -352,7 +352,7 @@ export default function InviteCodeManager() {
                   max='1000'
                   value={maxUses}
                   onChange={(e) => setMaxUses(Number(e.target.value))}
-                  className='w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
+                  className='w-full px-4 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
                 />
                 <p className='mt-1.5 text-xs text-gray-500 dark:text-gray-400'>
                   每个邀请码可以被使用的次数（1-1000）
@@ -369,7 +369,7 @@ export default function InviteCodeManager() {
                   max='365'
                   value={expiresIn}
                   onChange={(e) => setExpiresIn(Number(e.target.value))}
-                  className='w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
+                  className='w-full px-4 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
                 />
                 <p className='mt-1.5 text-xs text-gray-500 dark:text-gray-400'>
                   邀请码的有效期限（1-365天）
@@ -377,7 +377,7 @@ export default function InviteCodeManager() {
               </div>
             </div>
 
-            <div className='flex gap-3 p-6 border-t border-gray-200 dark:border-gray-700'>
+            <div className='flex gap-3 p-6 border-t border-gray-200 dark:border-white/[0.08]'>
               <button
                 onClick={handleCreate}
                 disabled={loading}

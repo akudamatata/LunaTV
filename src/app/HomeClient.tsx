@@ -1316,45 +1316,46 @@ function HomeClient({ initialConfig }: {
               })()}
               {state.homePageConfig.showUpcomingReleases && upcomingReleases.length > 0 && (
                 <section className='mb-8'>
-                  <div className='mb-4 flex items-center justify-between'>
-                    <SectionTitle title="即将上映" icon={Calendar} />
+                  <div className='mb-4 flex flex-wrap items-center justify-between gap-2'>
+                    <div className='flex flex-wrap items-center gap-3'>
+                      <SectionTitle title="即将上映" icon={Calendar} />
+                      {/* 筛选胶囊整合至标题同行右侧，省去一整行 44px 高度避免无继续观看时首屏被裁 */}
+                      <div className='flex items-center gap-1.5'>
+                        {[
+                          { key: 'all', label: '全部', count: upcomingReleases.length },
+                          { key: 'movie', label: '电影', count: upcomingReleases.filter(r => r.type === 'movie').length },
+                          { key: 'tv', label: '电视剧', count: upcomingReleases.filter(r => r.type === 'tv').length },
+                        ].map(({ key, label, count }) => (
+                          <button
+                            key={key}
+                            onClick={() => setUpcomingFilter(key as 'all' | 'movie' | 'tv')}
+                            className={`px-3 py-1 rounded-full text-xs font-medium transition-colors duration-200 ${
+                              upcomingFilter === key
+                                ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
+                                : 'bg-black/[0.05] dark:bg-white/[0.06] text-gray-600 dark:text-white/65 hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-gray-900 dark:hover:text-white'
+                            }`}
+                          >
+                            {label}
+                            {count > 0 && (
+                              <span className={`ml-1 text-[11px] tabular-nums ${
+                                upcomingFilter === key
+                                  ? 'text-white/65 dark:text-gray-950/60'
+                                  : 'text-gray-400 dark:text-white/40'
+                              }`}>
+                                {count}
+                              </span>
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                     <Link
                       href='/release-calendar'
-                      className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
+                      className='flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors shrink-0'
                     >
                       查看更多
                       <ChevronRight className='w-4 h-4 ml-1' />
                     </Link>
-                  </div>
-
-                  {/* Tab 切换 */}
-                  <div className='mb-4 flex gap-2'>
-                    {[
-                      { key: 'all', label: '全部', count: upcomingReleases.length },
-                      { key: 'movie', label: '电影', count: upcomingReleases.filter(r => r.type === 'movie').length },
-                      { key: 'tv', label: '电视剧', count: upcomingReleases.filter(r => r.type === 'tv').length },
-                    ].map(({ key, label, count }) => (
-                      <button
-                        key={key}
-                        onClick={() => setUpcomingFilter(key as 'all' | 'movie' | 'tv')}
-                        className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
-                          upcomingFilter === key
-                            ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
-                            : 'bg-black/[0.05] dark:bg-white/[0.06] text-gray-600 dark:text-white/65 hover:bg-black/[0.08] dark:hover:bg-white/[0.1] hover:text-gray-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {label}
-                        {count > 0 && (
-                          <span className={`ml-1.5 text-xs tabular-nums ${
-                            upcomingFilter === key
-                              ? 'text-white/65 dark:text-gray-950/60'
-                              : 'text-gray-400 dark:text-white/40'
-                          }`}>
-                            ({count})
-                          </span>
-                        )}
-                      </button>
-                    ))}
                   </div>
 
                   <ScrollableRow enableVirtualization={true}>

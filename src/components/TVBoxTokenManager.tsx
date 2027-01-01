@@ -38,7 +38,7 @@ export function TVBoxTokenCell({ tvboxToken }: { tvboxToken?: string }) {
       </span>
       <button
         onClick={handleCopy}
-        className='p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded'
+        className='p-1 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded'
         title='复制完整Token'
       >
         <Copy className={`w-3 h-3 ${copied ? 'text-green-600' : 'text-gray-400'}`} />
@@ -133,9 +133,9 @@ export function TVBoxTokenModal({
 
   return (
     <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'>
-      <div className='bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col'>
+      <div className='bg-white dark:bg-[#14161c] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col'>
         {/* 头部 */}
-        <div className='flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700'>
+        <div className='flex items-center justify-between p-6 border-b border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center space-x-3'>
             <Key className='w-5 h-5 text-blue-600' />
             <h3 className='text-lg font-semibold text-gray-900 dark:text-white'>
@@ -144,7 +144,7 @@ export function TVBoxTokenModal({
           </div>
           <button
             onClick={onClose}
-            className='p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded'
+            className='p-1 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded'
           >
             <X className='w-5 h-5' />
           </button>
@@ -157,7 +157,7 @@ export function TVBoxTokenModal({
             <div
               className={`p-3 rounded-lg ${
                 message.type === 'success'
-                  ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300'
+                  ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-300'
                   : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300'
               }`}
             >
@@ -171,7 +171,7 @@ export function TVBoxTokenModal({
               当前Token
             </label>
             {tvboxToken ? (
-              <div className='p-3 bg-gray-50 dark:bg-gray-700 rounded-lg font-mono text-sm text-gray-900 dark:text-gray-100 break-all'>
+              <div className='p-3 bg-gray-50 dark:bg-white/[0.06] rounded-lg font-mono text-sm text-gray-900 dark:text-gray-100 break-all'>
                 {tvboxToken}
               </div>
             ) : (
@@ -197,11 +197,11 @@ export function TVBoxTokenModal({
             <div className='text-xs text-gray-500 dark:text-gray-400'>
               留空表示可以访问所有源
             </div>
-            <div className='border border-gray-200 dark:border-gray-700 rounded-lg max-h-60 overflow-y-auto'>
+            <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-60 overflow-y-auto'>
               {allSources.map((source) => (
                 <label
                   key={source.key}
-                  className='flex items-center p-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer border-b border-gray-100 dark:border-gray-700 last:border-0'
+                  className='flex items-center p-3 hover:bg-gray-50 dark:hover:bg-white/[0.09] cursor-pointer border-b border-gray-100 dark:border-white/[0.08] last:border-0'
                 >
                   <input
                     type='checkbox'
@@ -219,7 +219,7 @@ export function TVBoxTokenModal({
         </div>
 
         {/* 底部操作按钮 */}
-        <div className='flex items-center justify-between p-6 border-t border-gray-200 dark:border-gray-700'>
+        <div className='flex items-center justify-between p-6 border-t border-gray-200 dark:border-white/[0.08]'>
           <div className='space-x-2'>
             {tvboxToken && (
               <button
@@ -235,7 +235,7 @@ export function TVBoxTokenModal({
             <button
               onClick={onClose}
               disabled={isSaving}
-              className='px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50'
+              className='px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded-lg disabled:opacity-50'
             >
               取消
             </button>
@@ -250,7 +250,7 @@ export function TVBoxTokenModal({
             <button
               onClick={() => handleSave(false)}
               disabled={isSaving}
-              className='px-4 py-2 text-sm bg-blue-600 hover:bg-blue-700 text-white rounded-lg disabled:opacity-50'
+              className='px-4 py-2 text-sm bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg disabled:opacity-50'
             >
               {isSaving ? '保存中...' : '保存配置'}
             </button>

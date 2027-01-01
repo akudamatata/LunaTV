@@ -352,18 +352,15 @@ export default function PerformanceMonitor() {
   const filteredStats = getFilteredStats();
 
   return (
-    <div className='space-y-6 pb-safe-bottom'>
-      {/* 标题和控制按钮 */}
-      <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
-        <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200'>
-          性能监控
-        </h2>
-        <div className='flex flex-wrap items-center gap-2 sm:gap-3'>
+    <div className='space-y-5 pb-safe-bottom'>
+      {/* 顶部控制栏（移除重复的 性能监控 大标题） */}
+      <div className='flex flex-wrap items-center justify-between gap-3'>
+        <div className='flex flex-wrap items-center gap-2'>
           {/* 时间范围选择 */}
           <select
             value={timeRange}
             onChange={(e) => setTimeRange(e.target.value as '1' | '24')}
-            className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 flex-shrink-0'
+            className='px-3 py-1.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs bg-white dark:bg-[#16181e] text-gray-900 dark:text-white shrink-0'
           >
             <option value='1'>最近 1 小时</option>
             <option value='24'>最近 24 小时</option>
@@ -373,7 +370,7 @@ export default function PerformanceMonitor() {
           <select
             value={apiFilter}
             onChange={(e) => setApiFilter(e.target.value)}
-            className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm bg-white dark:bg-gray-800 flex-shrink-0'
+            className='px-3 py-1.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs bg-white dark:bg-[#16181e] text-gray-900 dark:text-white shrink-0'
           >
             <option value='all'>全部 API</option>
             <option value='douban'>豆瓣 API</option>
@@ -389,44 +386,46 @@ export default function PerformanceMonitor() {
             <option value='series'>剧集管理</option>
             <option value='admin'>管理后台</option>
           </select>
+        </div>
 
+        <div className='flex flex-wrap items-center gap-2'>
           {/* 自动刷新 */}
           <button
             onClick={() => setAutoRefresh(!autoRefresh)}
-            className={`px-3 py-2 rounded-lg text-sm flex items-center gap-2 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5 border transition-colors ${
               autoRefresh
-                ? 'bg-green-600 text-white'
-                : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                ? 'bg-sky-500/15 text-sky-500 dark:text-sky-400 border-sky-400/30'
+                : 'bg-black/[0.05] dark:bg-white/[0.07] text-gray-700 dark:text-white/80 border-black/[0.06] dark:border-white/[0.1] hover:bg-black/[0.09] dark:hover:bg-white/[0.13]'
             }`}
           >
-            <RefreshCw className={`w-4 h-4 ${autoRefresh ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${autoRefresh ? 'animate-spin' : ''}`} />
             自动刷新
           </button>
 
           {/* 手动刷新 */}
           <button
             onClick={fetchData}
-            className='px-3 py-2 bg-blue-600 text-white rounded-lg text-sm flex items-center gap-2 hover:bg-blue-700'
+            className='px-4 py-1.5 rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors'
           >
-            <RefreshCw className='w-4 h-4' />
+            <RefreshCw className='w-3.5 h-3.5' />
             刷新
           </button>
 
           {/* 清空数据 */}
           <button
             onClick={clearData}
-            className='px-3 py-2 bg-red-600 text-white rounded-lg text-sm flex items-center gap-2 hover:bg-red-700'
+            className='px-3.5 py-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 text-xs font-medium inline-flex items-center gap-1.5 transition-colors'
           >
-            <Trash2 className='w-4 h-4' />
+            <Trash2 className='w-3.5 h-3.5' />
             清空数据
           </button>
         </div>
       </div>
 
-      {/* 实时状态卡片 */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4'>
+      {/* 实时状态卡片（改为 2~4 列舒展网格，彻底消除 7 列挤压折行） */}
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5'>
         {/* 进程 CPU 使用率 */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>进程 CPU</span>
             <Zap className='w-5 h-5 text-yellow-500' />
@@ -440,7 +439,7 @@ export default function PerformanceMonitor() {
         </div>
 
         {/* 进程内存（LunaTV 专属） */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>进程内存</span>
             <HardDrive className='w-5 h-5 text-blue-500' />
@@ -457,7 +456,7 @@ export default function PerformanceMonitor() {
         </div>
 
         {/* 系统内存 */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>系统内存</span>
             <HardDrive className='w-5 h-5 text-green-500' />
@@ -474,7 +473,7 @@ export default function PerformanceMonitor() {
         </div>
 
         {/* 每分钟请求数 */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>请求/分钟</span>
             <Activity className='w-5 h-5 text-green-500' />
@@ -493,10 +492,10 @@ export default function PerformanceMonitor() {
         </div>
 
         {/* 数据库查询 */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>DB 查询/分钟</span>
-            <Database className='w-5 h-5 text-purple-500' />
+            <Database className='w-5 h-5 text-sky-400' />
           </div>
           <div className='text-2xl font-bold text-gray-800 dark:text-gray-200'>
             {filteredStats?.dbQueriesPerMinute ?? 0}
@@ -514,7 +513,7 @@ export default function PerformanceMonitor() {
         </div>
 
         {/* 流量/分钟 */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>API 流量/分钟</span>
             <Activity className='w-5 h-5 text-orange-500' />
@@ -532,10 +531,10 @@ export default function PerformanceMonitor() {
         </div>
 
         {/* 外部流量/分钟 */}
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 border border-gray-200 dark:border-white/[0.08]'>
           <div className='flex items-center justify-between mb-2'>
             <span className='text-sm text-gray-600 dark:text-gray-400'>外部流量/分钟</span>
-            <Zap className='w-5 h-5 text-purple-500' />
+            <Zap className='w-5 h-5 text-sky-400' />
           </div>
           <div className='text-2xl font-bold text-gray-800 dark:text-gray-200'>
             {data?.externalTraffic ?
@@ -560,16 +559,16 @@ export default function PerformanceMonitor() {
 
       {/* 外部流量详情（按域名分组） */}
       {data?.externalTraffic && data.externalTraffic.totalRequests > 0 && (
-        <details className='bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden mt-6'>
-          <summary className='px-4 sm:px-6 py-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors'>
+        <details className='bg-white dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08] overflow-hidden mt-6'>
+          <summary className='px-4 sm:px-6 py-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.09] transition-colors'>
             <h3 className='text-lg font-semibold text-gray-800 dark:text-gray-200 inline'>
               外部流量详情（按域名）
             </h3>
           </summary>
-          <div className='border-t border-gray-200 dark:border-gray-700'>
+          <div className='border-t border-gray-200 dark:border-white/[0.08]'>
             <div className='overflow-x-auto'>
-            <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-              <thead className='bg-gray-50 dark:bg-gray-700'>
+            <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+              <thead className='bg-gray-50 dark:bg-white/[0.06]'>
                 <tr>
                   <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase'>
                     域名
@@ -585,7 +584,7 @@ export default function PerformanceMonitor() {
                   </th>
                 </tr>
               </thead>
-              <tbody className='bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700'>
+              <tbody className='bg-white dark:bg-[#14161c] divide-y divide-gray-200 dark:divide-white/[0.06]'>
                 {Object.entries(data.externalTraffic.byDomain)
                   .sort((a, b) => b[1].traffic - a[1].traffic)
                   .map(([domain, stats]) => (
@@ -612,17 +611,17 @@ export default function PerformanceMonitor() {
       )}
 
       {/* 最近请求列表 */}
-      <details className='bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden'>
-        <summary className='px-4 sm:px-6 py-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors'>
+      <details className='bg-white dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08] overflow-hidden'>
+        <summary className='px-4 sm:px-6 py-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-white/[0.09] transition-colors'>
           <h3 className='text-lg font-semibold text-gray-800 dark:text-gray-200 inline'>
             最近请求（最新 100 条）
           </h3>
         </summary>
-        <div className='border-t border-gray-200 dark:border-gray-700'>
+        <div className='border-t border-gray-200 dark:border-white/[0.08]'>
         <div className='overflow-x-auto -mx-4 sm:mx-0'>
           <div className='inline-block min-w-full align-middle'>
-            <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-            <thead className='bg-gray-50 dark:bg-gray-700'>
+            <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+            <thead className='bg-gray-50 dark:bg-white/[0.06]'>
               <tr>
                 <th className='px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider whitespace-nowrap'>
                   时间
@@ -647,7 +646,7 @@ export default function PerformanceMonitor() {
                 </th>
               </tr>
             </thead>
-            <tbody className='bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700'>
+            <tbody className='bg-white dark:bg-[#14161c] divide-y divide-gray-200 dark:divide-white/[0.06]'>
               {filterRequestsForDisplay(data.recentRequests).map((request: any, index: number) => {
                 const responseSizeKB = (request.responseSize / 1024).toFixed(2);
                 const isSuccess = request.statusCode >= 200 && request.statusCode < 300;

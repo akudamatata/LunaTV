@@ -185,32 +185,31 @@ function filterAdsFromM3U8(type, m3u8Content) {
 }`;
 
   return (
-    <div className='space-y-6'>
+    <div className='space-y-5'>
       {/* 标题和说明 */}
-      <div className='flex items-start gap-3'>
-        <Code className='w-6 h-6 text-purple-500 shrink-0 mt-1' />
+      <div className='flex items-start gap-2.5'>
+        <Code className='w-4 h-4 text-sky-400 shrink-0 mt-1' />
         <div className='flex-1'>
-          <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100'>
+          <h3 className='text-sm font-semibold text-gray-900 dark:text-white'>
             自定义去广告代码
           </h3>
-          <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
+          <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
             编写自定义 JavaScript 代码来实现更强力的去广告功能
           </p>
         </div>
       </div>
 
-      {/* 信息提示 */}
-      <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4'>
-        <div className='flex items-start gap-3'>
-          <Info className='w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5' />
-          <div className='text-sm text-blue-800 dark:text-blue-200'>
-            <p className='font-medium mb-2'>使用说明：</p>
+      {/* 信息提示（中性暗色玻璃） */}
+      <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+        <div className='flex items-start gap-2.5'>
+          <Info className='w-4 h-4 text-sky-400 shrink-0 mt-0.5' />
+          <div className='text-xs text-gray-600 dark:text-white/65 space-y-1.5'>
+            <p className='font-medium text-gray-900 dark:text-white/90'>使用说明</p>
             <ul className='space-y-1 list-disc list-inside'>
-              <li>函数名必须为 <code className='px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded'>filterAdsFromM3U8</code></li>
-              <li>接收两个参数：<code className='px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded'>type</code>（播放源key）和 <code className='px-1 py-0.5 bg-blue-100 dark:bg-blue-800 rounded'>m3u8Content</code>（m3u8内容）</li>
-              <li>必须返回过滤后的 m3u8 内容字符串</li>
-              <li>如果代码执行失败，将自动降级使用默认去广告规则</li>
-              <li>修改代码后记得更新版本号，让浏览器刷新缓存</li>
+              <li>函数名必须为 <code className='px-1.5 py-0.5 bg-black/[0.06] dark:bg-white/[0.08] text-gray-900 dark:text-white/90 rounded font-mono'>filterAdsFromM3U8</code></li>
+              <li>接收两个参数：<code className='px-1.5 py-0.5 bg-black/[0.06] dark:bg-white/[0.08] text-gray-900 dark:text-white/90 rounded font-mono'>type</code>（播放源 key）和 <code className='px-1.5 py-0.5 bg-black/[0.06] dark:bg-white/[0.08] text-gray-900 dark:text-white/90 rounded font-mono'>m3u8Content</code>（m3u8 内容）</li>
+              <li>必须返回过滤后的 m3u8 内容字符串；执行失败时自动降级为默认规则</li>
+              <li>修改代码后建议递增版本号以刷新浏览器缓存</li>
             </ul>
           </div>
         </div>
@@ -218,7 +217,7 @@ function filterAdsFromM3U8(type, m3u8Content) {
 
       {/* 版本号 */}
       <div>
-        <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
+        <label className='block text-xs font-medium text-gray-600 dark:text-white/65 mb-1.5'>
           代码版本号
         </label>
         <input
@@ -229,23 +228,24 @@ function filterAdsFromM3U8(type, m3u8Content) {
             ...filterSettings,
             customAdFilterVersion: parseInt(e.target.value) || 1
           })}
-          className='w-32 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-32 px-3 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70 tabular-nums'
           placeholder='1'
         />
-        <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
+        <p className='text-[11px] text-gray-400 dark:text-white/40 mt-1'>
           每次修改代码后建议递增版本号
         </p>
       </div>
 
       {/* 代码编辑器 */}
       <div>
-        <div className='flex items-center justify-between mb-2'>
-          <label className='block text-sm font-medium text-gray-700 dark:text-gray-300'>
+        <div className='flex items-center justify-between mb-1.5'>
+          <label className='block text-xs font-medium text-gray-600 dark:text-white/65'>
             自定义代码
           </label>
           <button
+            type='button'
             onClick={() => setFilterSettings({ ...filterSettings, customAdFilterCode: defaultExample })}
-            className='text-xs text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300'
+            className='text-xs font-medium text-sky-500 dark:text-sky-400 hover:text-sky-400 dark:hover:text-sky-300 transition-colors'
           >
             载入示例代码
           </button>
@@ -253,50 +253,53 @@ function filterAdsFromM3U8(type, m3u8Content) {
         <textarea
           value={filterSettings.customAdFilterCode}
           onChange={(e) => setFilterSettings({ ...filterSettings, customAdFilterCode: e.target.value })}
-          className='w-full h-96 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 font-mono text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none'
+          className='w-full h-96 px-4 py-3 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.03] text-gray-900 dark:text-white/90 font-mono text-xs leading-relaxed focus:outline-none focus:border-sky-400/70 resize-none'
           placeholder={defaultExample}
         />
-        <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
+        <p className='text-[11px] text-gray-400 dark:text-white/40 mt-1'>
           支持纯 JavaScript 代码，不支持 TypeScript 类型注解
         </p>
       </div>
 
       {/* 消息提示 */}
       {message && (
-        <div className={`flex items-center gap-2 p-4 rounded-lg ${
+        <div className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs border ${
           message.type === 'success'
-            ? 'bg-green-50 dark:bg-green-900/20 text-green-800 dark:text-green-200 border border-green-200 dark:border-green-800'
-            : 'bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-200 border border-red-200 dark:border-red-800'
+            ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20'
+            : 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-500/20'
         }`}>
           {message.type === 'success' ? (
-            <CheckCircle className='w-5 h-5 shrink-0' />
+            <CheckCircle className='w-4 h-4 shrink-0' />
           ) : (
-            <AlertCircle className='w-5 h-5 shrink-0' />
+            <AlertCircle className='w-4 h-4 shrink-0' />
           )}
-          <span className='text-sm'>{message.text}</span>
+          <span>{message.text}</span>
         </div>
       )}
 
       {/* 操作按钮 */}
-      <div className='flex gap-3 pt-4 border-t border-gray-200 dark:border-gray-700'>
+      <div className='flex flex-wrap items-center gap-2.5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]'>
         <button
+          type='button'
           onClick={handleSave}
           disabled={isLoading}
-          className='px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white rounded-lg font-medium transition-colors'
+          className='px-5 py-2 rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 text-xs font-semibold transition-colors disabled:opacity-50'
         >
           {isLoading ? '保存中...' : '保存配置'}
         </button>
         <button
+          type='button'
           onClick={handleReset}
           disabled={isLoading}
-          className='px-4 py-2 bg-gray-600 hover:bg-gray-700 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors'
+          className='px-4 py-2 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/80 text-xs font-medium transition-colors disabled:opacity-50'
         >
           重置
         </button>
         <button
+          type='button'
           onClick={handleRestoreDefault}
           disabled={isLoading}
-          className='px-4 py-2 bg-orange-600 hover:bg-orange-700 disabled:bg-orange-400 text-white rounded-lg font-medium transition-colors'
+          className='px-4 py-2 rounded-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 text-xs font-medium transition-colors disabled:opacity-50'
         >
           {isLoading ? '恢复中...' : '恢复默认'}
         </button>

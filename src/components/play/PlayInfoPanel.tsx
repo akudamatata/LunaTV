@@ -347,18 +347,18 @@ function CastTab({ movieDetails, loadingCelebrityWorks, selectedCelebrityName,
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+      <div className="flex gap-4 overflow-x-auto py-2 px-1 scrollbar-hide">
         {celebrities.slice(0, 20).map((c: any) => (
           <div key={c.id} onClick={() => onCelebrityClick(c.name)}
             className="shrink-0 text-center group cursor-pointer">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 mb-2 ring-2 ring-transparent group-hover:ring-green-500 transition-all duration-200 group-hover:scale-105">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden bg-black/[0.06] dark:bg-white/[0.08] mb-2 ring-2 ring-transparent group-hover:ring-sky-400/75 transition-all duration-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={processImageUrl(c.avatar)} alt={c.name}
                 className="w-full h-full object-cover" loading="lazy"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             </div>
-            <p className="text-xs font-medium text-gray-700 dark:text-gray-300 w-16 sm:w-20 truncate group-hover:text-green-500 transition-colors">{c.name}</p>
-            {c.role && <p className="text-[10px] text-gray-500 w-16 sm:w-20 truncate mt-0.5">{c.role}</p>}
+            <p className="text-xs font-medium text-gray-700 dark:text-white/80 w-16 sm:w-20 truncate group-hover:text-sky-400 transition-colors">{c.name}</p>
+            {c.role && <p className="text-[10px] text-gray-500 dark:text-white/45 w-16 sm:w-20 truncate mt-0.5">{c.role}</p>}
           </div>
         ))}
       </div>
@@ -366,12 +366,12 @@ function CastTab({ movieDetails, loadingCelebrityWorks, selectedCelebrityName,
       {selectedCelebrityName && (
         <div>
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-semibold text-gray-800 dark:text-gray-200">{selectedCelebrityName} 的作品</h3>
-            <button onClick={onClearCelebrity} className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">收起 ✕</button>
+            <h3 className="text-base font-semibold text-gray-900 dark:text-white">{selectedCelebrityName} 的作品</h3>
+            <button onClick={onClearCelebrity} className="text-xs px-3 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white transition-colors">收起</button>
           </div>
           {loadingCelebrityWorks ? (
             <div className="flex items-center justify-center py-12">
-              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-green-500" />
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-white/15 border-t-sky-400" />
             </div>
           ) : celebrityWorks.length > 0 ? (
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-3">

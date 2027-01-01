@@ -152,9 +152,9 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
   };
 
   return (
-    <div className='bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 sm:p-6'>
+    <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
       <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
-        <MessageSquare className='h-5 w-5 sm:h-6 sm:w-6 text-purple-600' />
+        <MessageSquare className='h-5 w-5 sm:h-6 sm:w-6 text-sky-500' />
         <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
           弹幕API配置
         </h2>
@@ -164,7 +164,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
         <div
           className={`mb-4 p-4 rounded-lg flex items-center gap-2 ${
             message.type === 'success'
-              ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+              ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-400'
               : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
           }`}
         >
@@ -179,11 +179,11 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
 
       <div className='space-y-6'>
         {/* 功能说明 */}
-        <div className='bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-lg p-4'>
-          <h4 className='text-sm font-semibold text-purple-900 dark:text-purple-300 mb-2'>
+        <div className='bg-purple-50 dark:bg-white/[0.03] border border-purple-200 dark:border-white/[0.08] rounded-lg p-4'>
+          <h4 className='text-sm font-semibold text-purple-900 dark:text-white/75 mb-2'>
             功能说明
           </h4>
-          <p className='text-xs text-purple-800 dark:text-purple-300 mb-2'>
+          <p className='text-xs text-purple-800 dark:text-white/75 mb-2'>
             弹幕API用于从B站、腾讯、爱奇艺、优酷等平台获取弹幕数据。默认使用官方提供的弹幕服务，
             你也可以自行部署弹幕API服务获得更好的稳定性。
           </p>
@@ -191,7 +191,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
             href='https://github.com/huangxd-/danmu_api'
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex items-center gap-1 text-xs text-purple-600 dark:text-purple-400 hover:underline'
+            className='inline-flex items-center gap-1 text-xs text-sky-500 dark:text-sky-400 hover:underline'
           >
             <ExternalLink className='h-3 w-3' />
             弹幕API开源项目 (支持Vercel一键部署)
@@ -199,7 +199,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
         </div>
 
         {/* 启用开关 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
           <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4'>
             <div className='flex-1 min-w-0'>
               <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -221,14 +221,14 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
                 }
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-purple-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
 
           {settings.enabled && (
             <div className='space-y-4'>
               {/* 当前使用的 API */}
-              <div className='bg-gray-50 dark:bg-gray-900/50 rounded-lg p-3'>
+              <div className='bg-gray-50 dark:bg-white/[0.02] rounded-lg p-3'>
                 <div className='text-xs text-gray-500 dark:text-gray-400 mb-1'>当前使用的API</div>
                 <div className='font-mono text-sm text-gray-900 dark:text-gray-100 break-all'>
                   {getCurrentApiConfig().url}
@@ -257,13 +257,13 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
                     }
                     className='sr-only peer'
                   />
-                  <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-purple-600"></div>
+                  <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
                 </label>
               </div>
 
               {/* 自定义 API 配置 */}
               {settings.useCustomApi && (
-                <div className='space-y-4 border-t border-gray-200 dark:border-gray-700 pt-4'>
+                <div className='space-y-4 border-t border-gray-200 dark:border-white/[0.08] pt-4'>
                   <div>
                     <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
                       API 地址
@@ -278,7 +278,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
                         }))
                       }
                       placeholder='https://your-danmu-api.vercel.app'
-                      className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm'
+                      className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
                     />
                   </div>
 
@@ -296,7 +296,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
                         }))
                       }
                       placeholder='your-token'
-                      className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm'
+                      className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
                     />
                     <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
                       部署弹幕API时设置的 TOKEN 值
@@ -336,7 +336,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
                       timeout: Math.max(5, Math.min(60, num)),
                     }));
                   }}
-                  className='w-24 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm'
+                  className='w-24 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
                 />
                 <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
                   范围 5-60 秒，建议 30 秒
@@ -344,12 +344,12 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
               </div>
 
               {/* 测试连接 */}
-              <div className='border-t border-gray-200 dark:border-gray-700 pt-4'>
+              <div className='border-t border-gray-200 dark:border-white/[0.08] pt-4'>
                 <button
                   type='button'
                   onClick={testConnection}
                   disabled={isTesting}
-                  className='px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50 text-gray-700 dark:text-gray-300 rounded-lg text-sm transition-colors'
+                  className='px-4 py-2 bg-gray-100 dark:bg-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.12] disabled:opacity-50 text-gray-700 dark:text-gray-300 rounded-lg text-sm transition-colors'
                 >
                   {isTesting ? '测试中...' : '测试连接'}
                 </button>
@@ -358,7 +358,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
                   <div
                     className={`mt-3 p-3 rounded-lg flex items-center gap-2 ${
                       testResult.success
-                        ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+                        ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-400'
                         : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
                     }`}
                   >
@@ -373,7 +373,7 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
               </div>
 
               {/* 默认 API 信息 */}
-              <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3 overflow-hidden'>
+              <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3 overflow-hidden'>
                 <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
                   默认弹幕服务
                 </h4>

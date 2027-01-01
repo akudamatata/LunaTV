@@ -1336,7 +1336,7 @@ export default function SkipController({
                     type="button"
                     onClick={handleApplyPreset}
                     disabled={!selectedPresetId}
-                    className="px-4 py-2 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-medium shrink-0"
+                    className="sm:w-28 inline-flex items-center justify-center px-3 py-2 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-medium shrink-0"
                   >
                     套用到当前
                   </button>
@@ -1355,7 +1355,7 @@ export default function SkipController({
                   <button
                     type="button"
                     onClick={handleCreatePreset}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white text-xs font-medium transition-colors shrink-0"
+                    className="sm:w-28 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white text-xs font-medium transition-colors shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>存为预设</span>
@@ -1634,13 +1634,13 @@ export default function SkipController({
   );
 }
 
-// 导出跳过控制器的设置按钮组件（极简低干扰影院胶囊）
+// 导出跳过控制器的设置按钮组件（与顶部收起选集按钮完全统一的影院微胶囊）
 export function SkipSettingsButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/[0.12] hover:border-white/[0.22] text-xs font-medium text-white/75 hover:text-white transition-colors"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-xs font-medium text-gray-700 dark:text-white/80 hover:text-gray-900 dark:hover:text-white transition-colors"
       title="智能跳过设置"
     >
       <SlidersHorizontal className="w-3.5 h-3.5" />

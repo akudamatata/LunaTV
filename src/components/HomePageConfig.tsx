@@ -82,53 +82,53 @@ const HomePageConfig = ({ config, refreshConfig }: HomePageConfigProps) => {
   };
 
   const ToggleSwitch = ({ checked, onChange, label }: { checked: boolean; onChange: (checked: boolean) => void; label: string }) => (
-    <label className='flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'>
-      <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>{label}</span>
+    <div className='flex items-center justify-between px-4 py-3.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors'>
+      <span className='text-sm font-medium text-gray-800 dark:text-white/85'>{label}</span>
       <button
         type='button'
         role='switch'
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-          checked ? 'bg-blue-600' : 'bg-gray-300 dark:bg-gray-600'
+        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+          checked ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
         }`}
       >
         <span
-          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-            checked ? 'translate-x-6' : 'translate-x-1'
+          className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+            checked ? 'translate-x-5' : 'translate-x-0.5'
           }`}
         />
       </button>
-    </label>
+    </div>
   );
 
   return (
-    <div className='space-y-6'>
+    <div className='space-y-5'>
       {message && (
-        <div className={`flex items-center space-x-2 p-3 rounded-lg ${
+        <div className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs border ${
           message.type === 'success'
-            ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
-            : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800'
+            ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20'
+            : 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-500/20'
         }`}>
           {message.type === 'success' ? (
-            <CheckCircle className="h-5 w-5" />
+            <CheckCircle className="h-4 w-4 shrink-0" />
           ) : null}
           <span>{message.text}</span>
         </div>
       )}
 
-      <div className='bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 shadow-sm'>
-        <div className='mb-6'>
-          <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2'>
-            <Layout className='h-5 w-5 text-blue-500' />
+      <div>
+        <div className='mb-4'>
+          <h3 className='text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2'>
+            <Layout className='h-4 w-4 text-sky-400' />
             首页模块显示设置
           </h3>
-          <p className='text-sm text-gray-500 dark:text-gray-400'>
+          <p className='text-xs text-gray-500 dark:text-white/45 mt-1'>
             控制首页各个模块的显示与隐藏，关闭的模块将不会在首页显示
           </p>
         </div>
 
-        <div className='space-y-3'>
+        <div className='rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] divide-y divide-black/[0.05] dark:divide-white/[0.06] overflow-hidden'>
           <ToggleSwitch
             checked={homePageSettings.showHeroBanner}
             onChange={(checked) => setHomePageSettings(prev => ({ ...prev, showHeroBanner: checked }))}
@@ -171,11 +171,11 @@ const HomePageConfig = ({ config, refreshConfig }: HomePageConfigProps) => {
           />
         </div>
 
-        <div className='mt-6 flex items-center justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700'>
+        <div className='mt-5 flex items-center justify-end gap-2.5'>
           <button
             type='button'
             onClick={handleReset}
-            className='px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition-colors'
+            className='px-4 py-2 text-xs font-medium text-gray-700 dark:text-white/80 bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] rounded-full transition-colors'
           >
             恢复默认
           </button>
@@ -183,7 +183,7 @@ const HomePageConfig = ({ config, refreshConfig }: HomePageConfigProps) => {
             type='button'
             onClick={handleSave}
             disabled={isLoading}
-            className='px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+            className='px-5 py-2 text-xs font-semibold text-white bg-gray-900 hover:bg-gray-800 dark:text-gray-950 dark:bg-white dark:hover:bg-white/90 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
           >
             {isLoading ? '保存中...' : '保存配置'}
           </button>

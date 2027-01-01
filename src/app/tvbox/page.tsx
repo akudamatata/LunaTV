@@ -435,16 +435,16 @@ export default function TVBoxConfigPage() {
   return (
     <PageLayout activePath="/tvbox">
       <div className="max-w-4xl mx-auto px-4 md:px-6 pt-8 sm:pt-10 pb-40 md:pb-safe-bottom">
-        {/* 页面标题 */}
+        {/* 页面标题（上下严格左对齐，图标与大标题同基线） */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2.5">
-              <Tv className="w-6 h-6 text-gray-500 dark:text-white/60" strokeWidth={1.75} />
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
+            <div className="flex items-center gap-2">
+              <Tv className="w-5 h-5 text-sky-400 shrink-0" strokeWidth={1.75} />
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white leading-none">
                 TVBox 配置
               </h1>
             </div>
-            <p className="mt-1 text-sm text-gray-500 dark:text-white/50">
+            <p className="mt-2 text-sm text-gray-500 dark:text-white/50">
               将 {siteName} 的视频源导入到 TVBox 应用中使用，支持智能搜索与内容过滤
             </p>
           </div>
@@ -456,7 +456,7 @@ export default function TVBoxConfigPage() {
           )}
         </div>
 
-        {/* 安全状态单行提示（精简中性毛玻璃） */}
+        {/* 安全状态单行提示（精简中性毛玻璃 + 6px 柔和语义微点，无刺眼黄感叹号） */}
         {!loading && securityConfig && !userToken && (
           <div className="mb-5">
             {(securityConfig.enableAuth || securityConfig.enableIpWhitelist || securityConfig.enableRateLimit) ? (
@@ -473,7 +473,7 @@ export default function TVBoxConfigPage() {
               </div>
             ) : (
               <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] text-xs text-gray-500 dark:text-white/55">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" strokeWidth={1.75} />
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80 shrink-0" />
                 <span>当前未启用安全保护，任何人均可访问配置链接，建议在管理面板开启 Token 验证。</span>
               </div>
             )}

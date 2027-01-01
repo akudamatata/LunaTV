@@ -5870,7 +5870,7 @@ function PlayPageClient() {
   return (
     <>
       <PageLayout activePath='/play'>
-      {/* 若隐若现影院剧照背景层（z-0 位于页面底色之上、内容 z-10 之下，完全不干扰观看与阅读） */}
+      {/* Apple TV+ / Infuse 风格四周通透、中心与底部柔暗的影院剧照背景 */}
       {(tmdbData?.backdrop || videoCover) && (
         <div
           aria-hidden='true'
@@ -5880,11 +5880,10 @@ function PlayPageClient() {
           <img
             src={tmdbData?.backdrop || videoCover}
             alt=''
-            className='w-full h-full object-cover object-[50%_22%] blur-md scale-105 saturate-110 opacity-[0.08] dark:opacity-[0.22] transition-opacity duration-700'
+            className='w-full h-full object-cover object-[50%_22%] blur-[3px] scale-[1.03] saturate-115 opacity-[0.14] dark:opacity-[0.42] transition-opacity duration-700'
           />
-          {/* 径向影院暗角 + 顶部/底部平滑过渡到纯黑底色 */}
-          <div className='absolute inset-0 bg-gradient-to-b from-white/70 via-white/85 to-white dark:from-[#09090b]/45 dark:via-[#09090b]/75 dark:to-[#09090b]' />
-          <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,transparent_20%,rgba(9,9,11,0.72)_100%)] hidden dark:block' />
+          {/* 四周与上方保留自然剧照透景，底部详情文字区平滑加深至 #09090b 保证文字锐利 */}
+          <div className='absolute inset-0 bg-gradient-to-b from-white/55 via-white/80 to-white dark:from-[#09090b]/25 dark:via-[#09090b]/58 dark:to-[#09090b]/94' />
         </div>
       )}
       <div className='relative z-10 flex flex-col gap-4 pt-6 sm:pt-8 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
@@ -5928,6 +5927,10 @@ function PlayPageClient() {
               ) : null;
             })()}
 
+            {currentSource && currentId && (
+              <SkipSettingsButton onClick={() => setIsSkipSettingOpen(true)} />
+            )}
+
             <CollapseButton
               isCollapsed={isEpisodeSelectorCollapsed}
               onToggle={() => setIsEpisodeSelectorCollapsed(!isEpisodeSelectorCollapsed)}
@@ -5935,16 +5938,16 @@ function PlayPageClient() {
           </div>
         </div>
 
-        {/* 一体化 16:9 影院舞台（播放器 + 右侧选集在同一圆角容器内，仅 1px 细线分隔，零黑边、零割裂缝） */}
+        {/* 一体化 16:9 影院舞台（悬浮深影立于剧照之上，播放器 + 右侧毛玻璃选集仅 1px 细线分隔） */}
         <div
-          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-[#0b0c10] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl shadow-black/40 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-[#0b0c10]/90 border border-black/[0.08] dark:border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isEpisodeSelectorCollapsed
               ? 'grid-cols-1'
               : 'grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px]'
           }`}
         >
           {/* 左侧 16:9 播放器 */}
-          <div className='h-full bg-black overflow-hidden'>
+          <div className={`h-full bg-black overflow-hidden ${isVideoLoading ? 'hide-art-loading' : ''}`}>
             <div className='relative w-full aspect-video lg:aspect-auto lg:h-full'>
                 <div
                   ref={artRef}
@@ -5996,13 +5999,6 @@ function PlayPageClient() {
                     >
                       ↔
                     </div>
-                  </div>
-                )}
-
-                {/* 跳过设置按钮 - 播放器内右上角 */}
-                {currentSource && currentId && (
-                  <div className='absolute top-4 right-4 z-10'>
-                    <SkipSettingsButton onClick={() => setIsSkipSettingOpen(true)} />
                   </div>
                 )}
 

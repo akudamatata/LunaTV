@@ -41,6 +41,14 @@ export default function NavigationShell() {
     setAiEnabled(!disabled);
   }, []);
 
+  // 路由切换时强制重置所有可能存在的滚动容器，避免新页面顶部被固定导航栏遮挡
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname]);
+
   // 独立路由不显示导航栏
   if (isStandalone) {
     return null;

@@ -71,46 +71,46 @@ import PerformanceMonitor from '@/components/admin/PerformanceMonitor';
 import InviteCodeManager from '@/components/InviteCodeManager';
 import PageLayout from '@/components/PageLayout';
 
-// 统一按钮样式系统
+// 统一按钮样式系统（Apple System Settings 极简影院规范）
 const buttonStyles = {
-  // 主要操作按钮（蓝色）- 用于配置、设置、确认等
-  primary: 'px-3 py-1.5 text-sm font-medium bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-lg transition-colors',
-  // 成功操作按钮（绿色）- 用于添加、启用、保存等
-  success: 'px-3 py-1.5 text-sm font-medium bg-green-600 hover:bg-green-700 dark:bg-green-600 dark:hover:bg-green-700 text-white rounded-lg transition-colors',
-  // 危险操作按钮（红色）- 用于删除、禁用、重置等
-  danger: 'px-3 py-1.5 text-sm font-medium bg-red-600 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700 text-white rounded-lg transition-colors',
-  // 次要操作按钮（灰色）- 用于取消、关闭等
-  secondary: 'px-3 py-1.5 text-sm font-medium bg-gray-600 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-700 text-white rounded-lg transition-colors',
-  // 警告操作按钮（黄色）- 用于批量禁用等
-  warning: 'px-3 py-1.5 text-sm font-medium bg-yellow-600 hover:bg-yellow-700 dark:bg-yellow-600 dark:hover:bg-yellow-700 text-white rounded-lg transition-colors',
+  // 主要操作按钮（反色纯白胶囊）- 用于保存、确认、添加、配置等
+  primary: 'px-4 py-1.5 text-xs font-semibold bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 rounded-full transition-colors',
+  // 成功/主提交按钮（统一为反色纯白胶囊）
+  success: 'px-4 py-1.5 text-xs font-semibold bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 rounded-full transition-colors',
+  // 危险操作按钮（柔和玫红幽灵按钮）- 用于删除、禁用、重置等
+  danger: 'px-3.5 py-1.5 text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 rounded-full transition-colors',
+  // 次要操作按钮（中性玻璃按钮）- 用于取消、关闭、导出、刷新等
+  secondary: 'px-3.5 py-1.5 text-xs font-medium bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 rounded-full transition-colors',
+  // 警告操作按钮（柔和琥珀幽灵按钮）
+  warning: 'px-3.5 py-1.5 text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-600 dark:text-amber-400 rounded-full transition-colors',
   // 小尺寸主要按钮
-  primarySmall: 'px-2 py-1 text-xs font-medium bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-md transition-colors',
+  primarySmall: 'px-3 py-1 text-xs font-medium bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white rounded-full transition-colors',
   // 小尺寸成功按钮
-  successSmall: 'px-2 py-1 text-xs font-medium bg-green-600 hover:bg-green-700 dark:bg-green-600 dark:hover:bg-green-700 text-white rounded-md transition-colors',
+  successSmall: 'px-3 py-1 text-xs font-semibold bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 rounded-full transition-colors',
   // 小尺寸危险按钮
-  dangerSmall: 'px-2 py-1 text-xs font-medium bg-red-600 hover:bg-red-700 dark:bg-red-600 dark:hover:bg-red-700 text-white rounded-md transition-colors',
+  dangerSmall: 'px-3 py-1 text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 rounded-full transition-colors',
   // 小尺寸次要按钮
-  secondarySmall: 'px-2 py-1 text-xs font-medium bg-gray-600 hover:bg-gray-700 dark:bg-gray-600 dark:hover:bg-gray-700 text-white rounded-md transition-colors',
+  secondarySmall: 'px-3 py-1 text-xs font-medium bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/80 rounded-full transition-colors',
   // 小尺寸警告按钮
-  warningSmall: 'px-2 py-1 text-xs font-medium bg-yellow-600 hover:bg-yellow-700 dark:bg-yellow-600 dark:hover:bg-yellow-700 text-white rounded-md transition-colors',
+  warningSmall: 'px-3 py-1 text-xs font-medium bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-600 dark:text-amber-400 rounded-full transition-colors',
   // 圆角小按钮（用于表格操作）
-  roundedPrimary: 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 hover:bg-blue-200 dark:bg-blue-900/40 dark:hover:bg-blue-900/60 dark:text-blue-200 transition-colors',
-  roundedSuccess: 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900/40 dark:hover:bg-green-900/60 dark:text-green-200 transition-colors',
-  roundedDanger: 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-900/40 dark:hover:bg-red-900/60 dark:text-red-200 transition-colors',
-  roundedSecondary: 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-700/40 dark:hover:bg-gray-700/60 dark:text-gray-200 transition-colors',
-  roundedWarning: 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 hover:bg-yellow-200 dark:bg-yellow-900/40 dark:hover:bg-yellow-900/60 dark:text-yellow-200 transition-colors',
-  roundedPurple: 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 hover:bg-purple-200 dark:bg-purple-900/40 dark:hover:bg-purple-900/60 dark:text-purple-200 transition-colors',
+  roundedPrimary: 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 hover:bg-sky-500/20 dark:bg-sky-500/15 dark:hover:bg-sky-500/25 dark:text-sky-400 transition-colors',
+  roundedSuccess: 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-400 transition-colors',
+  roundedDanger: 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 dark:text-rose-400 transition-colors',
+  roundedSecondary: 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-black/[0.05] text-gray-700 hover:bg-black/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] dark:text-white/80 transition-colors',
+  roundedWarning: 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 dark:bg-amber-500/15 dark:hover:bg-amber-500/25 dark:text-amber-400 transition-colors',
+  roundedPurple: 'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-black/[0.05] text-gray-700 hover:bg-black/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] dark:text-white/80 transition-colors',
   // 禁用状态
-  disabled: 'px-3 py-1.5 text-sm font-medium bg-gray-400 dark:bg-gray-600 cursor-not-allowed text-white rounded-lg transition-colors',
-  disabledSmall: 'px-2 py-1 text-xs font-medium bg-gray-400 dark:bg-gray-600 cursor-not-allowed text-white rounded-md transition-colors',
-  // 开关按钮样式
-  toggleOn: 'bg-green-600 dark:bg-green-600',
-  toggleOff: 'bg-gray-200 dark:bg-gray-700',
-  toggleThumb: 'bg-white',
-  toggleThumbOn: 'translate-x-6',
-  toggleThumbOff: 'translate-x-1',
+  disabled: 'px-4 py-1.5 text-xs font-medium bg-black/[0.05] dark:bg-white/[0.06] cursor-not-allowed text-gray-400 dark:text-white/35 rounded-full transition-colors',
+  disabledSmall: 'px-3 py-1 text-xs font-medium bg-black/[0.05] dark:bg-white/[0.06] cursor-not-allowed text-gray-400 dark:text-white/35 rounded-full transition-colors',
+  // 开关按钮样式（统一 Apple Sky Blue）
+  toggleOn: 'bg-sky-500 dark:bg-sky-500',
+  toggleOff: 'bg-black/15 dark:bg-white/15',
+  toggleThumb: 'bg-white shadow-sm',
+  toggleThumbOn: 'translate-x-5',
+  toggleThumbOff: 'translate-x-0.5',
   // 快速操作按钮样式
-  quickAction: 'px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md transition-colors',
+  quickAction: 'px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-white/80 bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.1] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] rounded-full transition-colors',
 };
 
 /**
@@ -230,19 +230,19 @@ const AlertModal = ({
   const getBgColor = () => {
     switch (type) {
       case 'success':
-        return 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800';
+        return 'bg-green-50 dark:bg-white/[0.03] border-green-200 dark:border-white/[0.08]';
       case 'error':
         return 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800';
       case 'warning':
         return 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800';
       default:
-        return 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800';
+        return 'bg-blue-50 dark:bg-white/[0.03] border-blue-200 dark:border-white/[0.08]';
     }
   };
 
   return createPortal(
     <div className={`fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-      <div className={`bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-sm w-full border ${getBgColor()} transition-all duration-200 ${isVisible ? 'scale-100' : 'scale-95'}`}>
+      <div className={`bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-sm w-full border ${getBgColor()} transition-all duration-200 ${isVisible ? 'scale-100' : 'scale-95'}`}>
         <div className="p-6 text-center">
           <div className="flex justify-center mb-4">
             {getIcon()}
@@ -1009,7 +1009,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
   if (!config) {
     return (
       <div className='flex justify-center items-center py-8'>
-        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
+        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-white/[0.03] dark:to-white/[0.02] rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
           <div className='animate-spin rounded-full h-5 w-5 border-2 border-blue-300 border-t-blue-600 dark:border-blue-700 dark:border-t-blue-400'></div>
           <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载配置中...</span>
         </div>
@@ -1025,7 +1025,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
             注册设置
           </h4>
-          <div className='p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800'>
+          <div className='p-4 bg-blue-50 dark:bg-white/[0.03] rounded-lg border border-blue-200 dark:border-white/[0.08]'>
             <div className='flex items-center justify-between'>
               <div>
                 <div className='font-medium text-gray-900 dark:text-gray-100'>
@@ -1090,7 +1090,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
 
             {/* 需要邀请码注册设置 */}
             {config.UserConfig.AllowRegister && (
-              <div className='p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+              <div className='p-4 bg-gray-50 dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
                 <div className='flex items-center justify-between'>
                   <div>
                     <div className='font-medium text-gray-900 dark:text-gray-100'>
@@ -1156,7 +1156,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
             )}
 
             {/* 自动清理非活跃用户设置 */}
-            <div className='p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+            <div className='p-4 bg-gray-50 dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
               <div className='flex items-center justify-between mb-4'>
                 <div>
                   <div className='font-medium text-gray-900 dark:text-gray-100'>
@@ -1273,7 +1273,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                       }
                     });
                   }}
-                  className='w-20 px-3 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+                  className='w-20 px-3 py-1 text-sm border border-gray-300 dark:border-white/[0.1] rounded-md bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
                 />
                 <span className='text-sm text-gray-600 dark:text-gray-400'>
                   天（最后登入超过此天数的用户将被自动删除）
@@ -1282,7 +1282,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
             </div>
 
             {/* 默认用户组设置 */}
-            <div className='mt-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+            <div className='mt-4 p-4 bg-gray-50 dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
               <div className='mb-3'>
                 <div className='font-medium text-gray-900 dark:text-gray-100 mb-1'>
                   默认用户组
@@ -1297,7 +1297,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   {config.UserConfig.Tags.map(tag => (
                     <label
                       key={tag.name}
-                      className='flex items-center p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md cursor-pointer transition-colors'
+                      className='flex items-center p-2 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded-md cursor-pointer transition-colors'
                     >
                       <input
                         type="checkbox"
@@ -1366,9 +1366,9 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               )}
 
               {config.SiteConfig.DefaultUserTags && config.SiteConfig.DefaultUserTags.length > 0 && (
-                <div className='mt-3 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-md border border-blue-200 dark:border-blue-800'>
+                <div className='mt-3 p-2 bg-blue-50 dark:bg-white/[0.03] rounded-md border border-blue-200 dark:border-white/[0.08]'>
                   <div className='text-xs text-blue-700 dark:text-blue-300'>
-                    💡 已选择 {config.SiteConfig.DefaultUserTags.length} 个默认分组，新用户将获得这些分组的权限并集
+                    已选择 {config.SiteConfig.DefaultUserTags.length} 个默认分组，新用户将获得这些分组的权限并集
                   </div>
                 </div>
               )}
@@ -1382,7 +1382,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
         <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
           用户统计
         </h4>
-        <div className='p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800'>
+        <div className='p-4 bg-green-50 dark:bg-white/[0.03] rounded-lg border border-green-200 dark:border-white/[0.08]'>
           <div className='text-2xl font-bold text-green-800 dark:text-green-300'>
             {config.UserConfig.Users.length}
           </div>
@@ -1415,28 +1415,28 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
         </div>
 
         {/* 用户组列表 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg max-h-[20rem] overflow-y-auto overflow-x-auto relative'>
-          <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-            <thead className='bg-gray-50 dark:bg-gray-900 sticky top-0 z-10'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[20rem] overflow-y-auto overflow-x-auto relative'>
+          <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+            <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
               <tr>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                   用户组名称
                 </th>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                   可用视频源
                 </th>
-                <th className='px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+                <th className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                   操作
                 </th>
               </tr>
             </thead>
-            <tbody className='divide-y divide-gray-200 dark:divide-gray-700'>
+            <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
               {userGroups.map((group) => (
                 <tr key={group.name} className='hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors'>
-                  <td className='px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100'>
+                  <td className='px-3 py-2.5 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100'>
                     {group.name}
                   </td>
-                  <td className='px-6 py-4 whitespace-nowrap'>
+                  <td className='px-3 py-2.5 whitespace-nowrap'>
                     <div className='flex items-center space-x-2'>
                       <span className='text-sm text-gray-900 dark:text-gray-100'>
                         {group.enabledApis && group.enabledApis.length > 0
@@ -1445,7 +1445,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                       </span>
                     </div>
                   </td>
-                  <td className='px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2'>
+                  <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
                     <button
                       onClick={() => handleStartEditUserGroup(group)}
                       disabled={isLoading(`userGroup_edit_${group.name}`)}
@@ -1496,7 +1496,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
             <select
               value={filterUserGroup}
               onChange={(e) => setFilterUserGroup(e.target.value)}
-              className='px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+              className='px-3 py-1.5 text-sm border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
             >
               <option value='all'>全部用户</option>
               <option value='none'>无用户组</option>
@@ -1513,7 +1513,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               value={filterUsername}
               onChange={(e) => setFilterUsername(e.target.value)}
               placeholder='搜索用户名...'
-              className='px-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent w-44'
+              className='px-3 py-1.5 text-sm border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent w-44'
             />
           </div>
           <div className='flex items-center space-x-2'>
@@ -1551,7 +1551,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
 
         {/* 添加用户表单 */}
         {showAddUserForm && (
-          <div className='mb-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700'>
+          <div className='mb-4 p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
             <div className='space-y-4'>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
                 <input
@@ -1607,7 +1607,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
 
         {/* 修改密码表单 */}
         {showChangePasswordForm && (
-          <div className='mb-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-700'>
+          <div className='mb-4 p-4 bg-blue-50 dark:bg-white/[0.03] rounded-lg border border-blue-200 dark:border-blue-700'>
             <h5 className='text-sm font-medium text-blue-800 dark:text-blue-300 mb-3'>
               修改用户密码
             </h5>
@@ -1617,7 +1617,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 placeholder='用户名'
                 value={changePasswordUser.username}
                 disabled
-                className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100 cursor-not-allowed'
+                className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-gray-100 dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 cursor-not-allowed'
               />
               <input
                 type='password'
@@ -1629,7 +1629,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                     password: e.target.value,
                   }))
                 }
-                className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+                className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
               />
               <button
                 onClick={handleChangePassword}
@@ -1652,9 +1652,9 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
         )}
 
         {/* 用户列表 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="user-list">
-          <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-            <thead className='bg-gray-50 dark:bg-gray-900 sticky top-0 z-10'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="user-list">
+          <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+            <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
               <tr>
                 <th className='w-4' />
                 <th className='w-10 px-1 py-3 text-center'>
@@ -1672,7 +1672,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         type='checkbox'
                         checked={selectAllUsers}
                         onChange={(e) => handleSelectAllUsers(e.target.checked)}
-                        className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+                        className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
                       />
                     ) : (
                       <div className='w-4 h-4' />
@@ -1681,43 +1681,43 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   用户名
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   角色
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   状态
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   用户组
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   采集源权限
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   TVBox Token
                 </th>
                 <th
                   scope='col'
-                  className='px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
+                  className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
                 >
                   操作
                 </th>
@@ -1753,7 +1753,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   }
                 });
               return (
-                <tbody className='divide-y divide-gray-200 dark:divide-gray-700'>
+                <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
                   {sortedUsers.map((user) => {
                     // 修改密码权限：站长可修改管理员和普通用户密码，管理员可修改普通用户和自己的密码，但任何人都不能修改站长密码
                     const canChangePassword =
@@ -1789,22 +1789,22 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               type='checkbox'
                               checked={selectedUsers.has(user.username)}
                               onChange={(e) => handleSelectUser(user.username, e.target.checked)}
-                              className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+                              className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
                             />
                           ) : (
                             <div className='w-4 h-4' />
                           )}
                         </td>
-                        <td className='px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100'>
+                        <td className='px-3 py-2.5 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100'>
                           {user.username}
                         </td>
-                        <td className='px-6 py-4 whitespace-nowrap'>
+                        <td className='px-3 py-2.5 whitespace-nowrap'>
                           <span
                             className={`px-2 py-1 text-xs rounded-full ${user.role === 'owner'
                               ? 'bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300'
                               : user.role === 'admin'
-                                ? 'bg-purple-100 dark:bg-purple-900/20 text-purple-800 dark:text-purple-300'
-                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                                ? 'bg-purple-100 dark:bg-white/[0.03] text-purple-800 dark:text-white/75'
+                                : 'bg-gray-100 dark:bg-white/[0.06] text-gray-700 dark:text-gray-300'
                               }`}
                           >
                             {user.role === 'owner'
@@ -1814,17 +1814,17 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                                 : '普通用户'}
                           </span>
                         </td>
-                        <td className='px-6 py-4 whitespace-nowrap'>
+                        <td className='px-3 py-2.5 whitespace-nowrap'>
                           <span
                             className={`px-2 py-1 text-xs rounded-full ${!user.banned
-                              ? 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300'
+                              ? 'bg-green-100 dark:bg-white/[0.03] text-green-800 dark:text-green-300'
                               : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-300'
                               }`}
                           >
                             {!user.banned ? '正常' : '已封禁'}
                           </span>
                         </td>
-                        <td className='px-6 py-4 whitespace-nowrap'>
+                        <td className='px-3 py-2.5 whitespace-nowrap'>
                           <div className='flex items-center space-x-2'>
                             <span className='text-sm text-gray-900 dark:text-gray-100'>
                               {user.tags && user.tags.length > 0
@@ -1845,7 +1845,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               )}
                           </div>
                         </td>
-                        <td className='px-6 py-4 whitespace-nowrap'>
+                        <td className='px-3 py-2.5 whitespace-nowrap'>
                           <div className='flex items-center space-x-2'>
                             <span className='text-sm text-gray-900 dark:text-gray-100'>
                               {(() => {
@@ -1887,7 +1887,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                           </div>
                         </td>
                         {/* TVBox Token 列 */}
-                        <td className='px-6 py-4 whitespace-nowrap'>
+                        <td className='px-3 py-2.5 whitespace-nowrap'>
                           <div className='flex items-center space-x-2'>
                             <TVBoxTokenCell tvboxToken={user.tvboxToken} />
                             {/* 配置 TVBox Token 按钮 */}
@@ -1912,7 +1912,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               )}
                           </div>
                         </td>
-                        <td className='px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2'>
+                        <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
                           {/* 修改密码按钮 */}
                           {canChangePassword && (
                             <button
@@ -1997,7 +1997,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setSelectedApis([]);
           setSelectedShowAdultContent(false);
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2019,7 +2019,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               </div>
 
               <div className='mb-6'>
-                <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4'>
+                <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
                   <div className='flex items-center space-x-2 mb-2'>
                     <svg className='w-5 h-5 text-blue-600 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
@@ -2041,7 +2041,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 </h4>
                 <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
                   {config?.SourceConfig?.map((source) => (
-                    <label key={source.key} className='flex items-center space-x-3 p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors'>
+                    <label key={source.key} className='flex items-center space-x-3 p-3 border border-gray-200 dark:border-white/[0.08] rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors'>
                       <input
                         type='checkbox'
                         checked={selectedApis.includes(source.key)}
@@ -2052,11 +2052,11 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                             setSelectedApis(selectedApis.filter(api => api !== source.key));
                           }
                         }}
-                        className='rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700'
+                        className='rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-white/[0.1] dark:bg-white/[0.06]'
                       />
                       <div className='flex-1 min-w-0'>
                         <div className='text-sm font-medium text-gray-900 dark:text-gray-100 truncate'>
-                          {source.name}
+                          {String(source.name || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                         </div>
                         {source.api && (
                           <div className='text-xs text-gray-500 dark:text-gray-400 truncate'>
@@ -2070,7 +2070,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               </div>
 
               {/* 快速操作按钮 */}
-              <div className='flex flex-wrap items-center justify-between mb-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg'>
+              <div className='flex flex-wrap items-center justify-between mb-6 p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg'>
                 <div className='flex space-x-2'>
                   <button
                     onClick={() => setSelectedApis([])}
@@ -2116,7 +2116,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                       onChange={(e) => setSelectedShowAdultContent(e.target.checked)}
                       className='sr-only peer'
                     />
-                    <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-gray-600 peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
+                    <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-white/[0.06] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-white/[0.1] peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
                   </div>
                 </label>
               </div>
@@ -2154,7 +2154,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setShowAddUserGroupForm(false);
           setNewUserGroup({ name: '', enabledApis: [], showAdultContent: false });
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2186,7 +2186,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                     onChange={(e) =>
                       setNewUserGroup((prev) => ({ ...prev, name: e.target.value }))
                     }
-                    className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+                    className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
                   />
                 </div>
 
@@ -2197,7 +2197,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </label>
                   <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3'>
                     {config?.SourceConfig?.map((source) => (
-                      <label key={source.key} className='flex items-center space-x-3 p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors'>
+                      <label key={source.key} className='flex items-center space-x-3 p-3 border border-gray-200 dark:border-white/[0.08] rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors'>
                         <input
                           type='checkbox'
                           checked={newUserGroup.enabledApis.includes(source.key)}
@@ -2214,11 +2214,11 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               }));
                             }
                           }}
-                          className='rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-700'
+                          className='rounded border-gray-300 text-blue-600 focus:ring-blue-500 dark:border-white/[0.1] dark:bg-white/[0.06]'
                         />
                         <div className='flex-1 min-w-0'>
                           <div className='text-sm font-medium text-gray-900 dark:text-gray-100 truncate'>
-                            {source.name}
+                            {String(source.name || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                           </div>
                           {source.api && (
                             <div className='text-xs text-gray-500 dark:text-gray-400 truncate'>
@@ -2231,7 +2231,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </div>
 
                   {/* 特殊功能权限 */}
-                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-white/[0.08]">
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                       特殊功能权限
                     </label>
@@ -2316,13 +2316,13 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         }
                         className='sr-only peer'
                       />
-                      <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-gray-600 peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
+                      <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-white/[0.06] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-white/[0.1] peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
                     </div>
                   </label>
                 </div>
 
                 {/* 操作按钮 */}
-                <div className='flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-700'>
+                <div className='flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-white/[0.08]'>
                   <button
                     onClick={() => {
                       setShowAddUserGroupForm(false);
@@ -2353,7 +2353,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setShowEditUserGroupForm(false);
           setEditingUserGroup(null);
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2380,7 +2380,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </label>
                   <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3'>
                     {config?.SourceConfig?.map((source) => (
-                      <label key={source.key} className='flex items-center space-x-3 p-3 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors'>
+                      <label key={source.key} className='flex items-center space-x-3 p-3 border border-gray-200 dark:border-white/[0.08] rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors'>
                         <input
                           type='checkbox'
                           checked={editingUserGroup.enabledApis.includes(source.key)}
@@ -2397,11 +2397,11 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               } : null);
                             }
                           }}
-                          className='rounded border-gray-300 text-purple-600 focus:ring-purple-500 dark:border-gray-600 dark:bg-gray-700'
+                          className='rounded border-gray-300 text-sky-500 focus:ring-purple-500 dark:border-white/[0.1] dark:bg-white/[0.06]'
                         />
                         <div className='flex-1 min-w-0'>
                           <div className='text-sm font-medium text-gray-900 dark:text-gray-100 truncate'>
-                            {source.name}
+                            {String(source.name || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                           </div>
                           {source.api && (
                             <div className='text-xs text-gray-500 dark:text-gray-400 truncate'>
@@ -2414,7 +2414,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </div>
 
                   {/* 特殊功能权限 */}
-                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-white/[0.08]">
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                       特殊功能权限
                     </label>
@@ -2499,13 +2499,13 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         }
                         className='sr-only peer'
                       />
-                      <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-gray-600 peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
+                      <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-white/[0.06] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-white/[0.1] peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
                     </div>
                   </label>
                 </div>
 
                 {/* 操作按钮 */}
-                <div className='flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-700'>
+                <div className='flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-white/[0.08]'>
                   <button
                     onClick={() => {
                       setShowEditUserGroupForm(false);
@@ -2537,7 +2537,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setSelectedUserForGroup(null);
           setSelectedUserGroups([]);
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-4xl w-full max-h-[80vh] overflow-y-auto' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2558,7 +2558,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               </div>
 
               <div className='mb-6'>
-                <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4'>
+                <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
                   <div className='flex items-center space-x-2 mb-2'>
                     <svg className='w-5 h-5 text-blue-600 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
@@ -2584,7 +2584,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                     const value = e.target.value;
                     setSelectedUserGroups(value ? [value] : []);
                   }}
-                  className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors'
+                  className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors'
                 >
                   <option value=''>无用户组（无限制）</option>
                   {userGroups.map((group) => (
@@ -2632,7 +2632,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setShowDeleteUserGroupModal(false);
           setDeletingUserGroup(null);
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2673,7 +2673,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                       </svg>
                       <span className='text-sm font-medium text-yellow-800 dark:text-yellow-300'>
-                        ⚠️ 将影响 {deletingUserGroup.affectedUsers.length} 个用户：
+                        将影响 {deletingUserGroup.affectedUsers.length} 个用户：
                       </span>
                     </div>
                     <div className='space-y-1'>
@@ -2688,13 +2688,13 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                     </p>
                   </div>
                 ) : (
-                  <div className='bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4'>
+                  <div className='bg-green-50 dark:bg-white/[0.03] border border-green-200 dark:border-white/[0.08] rounded-lg p-4'>
                     <div className='flex items-center space-x-2'>
                       <svg className='w-5 h-5 text-green-600 dark:text-green-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                         <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 13l4 4L19 7' />
                       </svg>
                       <span className='text-sm font-medium text-green-800 dark:text-green-300'>
-                        ✅ 当前没有用户使用此用户组
+                        当前没有用户使用此用户组
                       </span>
                     </div>
                   </div>
@@ -2734,7 +2734,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setShowDeleteUserModal(false);
           setDeletingUser(null);
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2822,7 +2822,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           setShowBatchUserGroupModal(false);
           setSelectedUserGroup('');
         }}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -2842,7 +2842,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               </div>
 
               <div className='mb-6'>
-                <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 mb-4'>
+                <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4 mb-4'>
                   <div className='flex items-center space-x-2 mb-2'>
                     <svg className='w-5 h-5 text-blue-600 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
@@ -2862,7 +2862,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </label>
                   <select
                     onChange={(e) => setSelectedUserGroup(e.target.value)}
-                    className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors'
+                    className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors'
                     value={selectedUserGroup}
                   >
                     <option value=''>无用户组（无限制）</option>
@@ -3471,14 +3471,14 @@ const VideoSourceConfig = ({
       case 'validating':
         return {
           text: '检测中',
-          className: 'bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300',
+          className: 'bg-blue-100 dark:bg-white/[0.03] text-blue-800 dark:text-blue-300',
           icon: '⟳',
           message: result.message
         };
       case 'valid':
         return {
           text: '有效',
-          className: 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300',
+          className: 'bg-green-100 dark:bg-white/[0.03] text-green-800 dark:text-green-300',
           icon: '✓',
           message: result.message
         };
@@ -3530,44 +3530,44 @@ const VideoSourceConfig = ({
             type='checkbox'
             checked={selectedSources.has(source.key)}
             onChange={(e) => handleSelectSource(source.key, e.target.checked)}
-            className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+            className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
           />
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
-          {source.name}
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
+          {String(source.name || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
           {source.key}
         </td>
         <td
-          className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[12rem] truncate'
+          className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[9.5rem] truncate'
           title={source.api}
         >
           {source.api}
         </td>
         <td
-          className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[8rem] truncate'
+          className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[8rem] truncate'
           title={source.detail || '-'}
         >
           {source.detail || '-'}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap max-w-[1rem]'>
+        <td className='px-3 py-2.5 whitespace-nowrap max-w-[1rem]'>
           <span
             className={`px-2 py-1 text-xs rounded-full ${!source.disabled
-              ? 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300'
+              ? 'bg-green-100 dark:bg-white/[0.03] text-green-800 dark:text-green-300'
               : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-300'
               }`}
           >
             {!source.disabled ? '启用中' : '已禁用'}
           </span>
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-center'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-center'>
           <button
             onClick={() => handleToggleAdult(source.key, !source.is_adult)}
             disabled={isLoading(`toggleAdult_${source.key}`)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${source.is_adult
               ? 'bg-linear-to-r from-red-600 to-pink-600 focus:ring-red-500'
-              : 'bg-gray-200 dark:bg-gray-700 focus:ring-gray-500'
+              : 'bg-gray-200 dark:bg-white/[0.06] focus:ring-gray-500'
             } ${isLoading(`toggleAdult_${source.key}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
             title={source.is_adult ? '点击取消成人资源标记' : '点击标记为成人资源'}
           >
@@ -3577,9 +3577,9 @@ const VideoSourceConfig = ({
             <span className='ml-2 text-xs text-red-600 dark:text-red-400'>🔞</span>
           )}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-center'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-center'>
           {source.type === 'shortdrama' ? (
-            <span className='inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200'>
+            <span className='inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-white/80'>
               📺 短剧源
             </span>
           ) : (
@@ -3588,18 +3588,18 @@ const VideoSourceConfig = ({
             </span>
           )}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-center'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-center'>
           <input
             type='number'
             min='0'
             max='100'
             value={source.weight ?? 50}
             onChange={(e) => handleUpdateWeight(source.key, parseInt(e.target.value) || 0)}
-            className='w-16 px-2 py-1 text-center text-sm border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+            className='w-16 px-2 py-1 text-center text-sm border border-gray-300 dark:border-white/[0.1] rounded bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
             title='权重越高，播放时越优先选择该源（0-100）'
           />
         </td>
-        <td className='px-6 py-4 whitespace-nowrap max-w-[1rem]'>
+        <td className='px-3 py-2.5 whitespace-nowrap max-w-[1rem]'>
           {(() => {
             const status = getValidationStatus(source.key);
             if (!status) {
@@ -3616,7 +3616,7 @@ const VideoSourceConfig = ({
             );
           })()}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
           <button
             onClick={() => handleToggleEnable(source.key)}
             disabled={isLoading(`toggleSource_${source.key}`)}
@@ -3933,7 +3933,7 @@ const VideoSourceConfig = ({
   if (!config) {
     return (
       <div className='flex justify-center items-center py-8'>
-        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
+        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-white/[0.03] dark:to-white/[0.02] rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
           <div className='animate-spin rounded-full h-5 w-5 border-2 border-blue-300 border-t-blue-600 dark:border-blue-700 dark:border-t-blue-400'></div>
           <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载配置中...</span>
         </div>
@@ -3944,7 +3944,7 @@ const VideoSourceConfig = ({
   return (
     <div className='space-y-6'>
       {/* Cloudflare Worker 代理配置 */}
-      <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/10 dark:to-indigo-900/10'>
+      <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/10 dark:to-indigo-900/10'>
         <div className='flex items-center justify-between mb-4'>
           <div>
             <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2'>
@@ -3964,7 +3964,7 @@ const VideoSourceConfig = ({
               onChange={(e) => setVideoProxySettings(prev => ({ ...prev, enabled: e.target.checked }))}
               className='sr-only peer'
             />
-            <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+            <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
           </label>
         </div>
 
@@ -3979,16 +3979,16 @@ const VideoSourceConfig = ({
                 value={videoProxySettings.proxyUrl}
                 onChange={(e) => setVideoProxySettings(prev => ({ ...prev, proxyUrl: e.target.value }))}
                 placeholder='https://your-worker.workers.dev'
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100'
               />
               <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
                 默认地址：https://corsapi.smone.workers.dev（支持自定义部署）
               </p>
             </div>
 
-            <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3'>
+            <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3'>
               <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
-                💡 功能说明
+                功能说明
               </h4>
               <ul className='text-xs text-blue-800 dark:text-blue-300 space-y-1'>
                 <li>• 通过Cloudflare全球CDN加速视频源API访问</li>
@@ -4002,7 +4002,7 @@ const VideoSourceConfig = ({
 
             <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3'>
               <h4 className='text-sm font-semibold text-yellow-900 dark:text-yellow-300 mb-2'>
-                ⚠️ 自定义部署
+                自定义部署
               </h4>
               <p className='text-xs text-yellow-800 dark:text-yellow-300'>
                 如需自定义部署Worker服务，请参考：
@@ -4026,10 +4026,10 @@ const VideoSourceConfig = ({
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
               !videoProxySettings.enabled || isLoading('checkProxyStatus')
                 ? 'bg-gray-300 dark:bg-gray-600 cursor-not-allowed text-gray-500'
-                : 'bg-green-600 hover:bg-green-700 text-white'
+                : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold'
             }`}
           >
-            {isLoading('checkProxyStatus') ? '检测中...' : '🔍 检测代理状态'}
+            {isLoading('checkProxyStatus') ? '检测中...' : '检测代理状态'}
           </button>
           <button
             onClick={handleSaveVideoProxy}
@@ -4037,7 +4037,7 @@ const VideoSourceConfig = ({
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
               isLoading('saveVideoProxy')
                 ? 'bg-gray-400 cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold'
             }`}
           >
             {isLoading('saveVideoProxy') ? '保存中...' : '保存代理配置'}
@@ -4048,7 +4048,7 @@ const VideoSourceConfig = ({
         {proxyStatus && (
           <div className={`mt-3 p-3 rounded-lg border ${
             proxyStatus.healthy
-              ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
+              ? 'bg-green-50 dark:bg-white/[0.03] border-green-200 dark:border-white/[0.08]'
               : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800'
           }`}>
             <div className='flex items-center gap-2'>
@@ -4065,7 +4065,7 @@ const VideoSourceConfig = ({
                 <div className={`text-sm font-semibold ${
                   proxyStatus.healthy ? 'text-green-900 dark:text-green-300' : 'text-red-900 dark:text-red-300'
                 }`}>
-                  {proxyStatus.healthy ? '✅ 代理正常工作' : '❌ 代理连接失败'}
+                  {proxyStatus.healthy ? '代理正常工作' : '❌ 代理连接失败'}
                 </div>
                 <div className='text-xs text-gray-600 dark:text-gray-400 mt-1'>
                   {proxyStatus.healthy && proxyStatus.responseTime && (
@@ -4155,26 +4155,26 @@ const VideoSourceConfig = ({
               <div className='hidden sm:block w-px h-6 bg-gray-300 dark:bg-gray-600 order-2'></div>
             </>
           )}
-          <div className='flex items-center gap-2 order-1 sm:order-2'>
+          <div className='flex flex-wrap items-center gap-2 order-1 sm:order-2'>
             <button
               onClick={() => setImportExportModal({ isOpen: true, mode: 'import' })}
-              className='group px-4 py-2 text-sm rounded-xl font-medium flex items-center space-x-2 bg-gradient-to-br from-blue-600 via-cyan-500 to-blue-500 hover:from-blue-700 hover:via-cyan-600 hover:to-blue-600 text-white shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-cyan-500/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 backdrop-blur-sm border border-white/10'
+              className='px-3.5 py-1.5 text-xs rounded-full font-medium inline-flex items-center gap-1.5 bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 transition-colors'
               title='从 JSON 文件导入视频源'
             >
-              <Upload className='w-4 h-4 group-hover:scale-110 transition-transform duration-300' />
+              <Upload className='w-3.5 h-3.5' />
               <span className='hidden sm:inline'>导入视频源</span>
               <span className='sm:hidden'>导入</span>
             </button>
             <button
               onClick={() => setImportExportModal({ isOpen: true, mode: 'export' })}
-              className='group px-4 py-2 text-sm rounded-xl font-medium flex items-center space-x-2 bg-gradient-to-br from-green-600 via-emerald-500 to-teal-500 hover:from-green-700 hover:via-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-green-500/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 backdrop-blur-sm border border-white/10'
+              className='px-3.5 py-1.5 text-xs rounded-full font-medium inline-flex items-center gap-1.5 bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 transition-colors'
               title={
                 selectedSources.size > 0
                   ? `导出选中的 ${selectedSources.size} 个视频源`
                   : '导出所有视频源'
               }
             >
-              <Download className='w-4 h-4 group-hover:scale-110 transition-transform duration-300' />
+              <Download className='w-3.5 h-3.5' />
               <span className='hidden sm:inline'>
                 {selectedSources.size > 0
                   ? `导出已选(${selectedSources.size})`
@@ -4185,20 +4185,16 @@ const VideoSourceConfig = ({
             <button
               onClick={() => setShowValidationModal(true)}
               disabled={isValidating}
-              className={`group px-4 py-2 text-sm rounded-xl font-medium flex items-center space-x-2 ${
-                isValidating
-                  ? 'bg-gray-400 cursor-not-allowed'
-                  : 'bg-gradient-to-br from-purple-600 via-indigo-500 to-purple-500 hover:from-purple-700 hover:via-indigo-600 hover:to-purple-600 text-white shadow-lg shadow-purple-500/30 hover:shadow-xl hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:scale-95 backdrop-blur-sm border border-white/10'
-              } transition-all duration-300`}
+              className='px-3.5 py-1.5 text-xs rounded-full font-medium inline-flex items-center gap-1.5 bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'
             >
               {isValidating ? (
                 <>
-                  <div className='w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin'></div>
+                  <div className='w-3.5 h-3.5 border-2 border-white/25 border-t-sky-400 rounded-full animate-spin'></div>
                   <span>检测中...</span>
                 </>
               ) : (
                 <>
-                  <svg className='w-4 h-4 group-hover:scale-110 transition-transform duration-300' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                  <svg className='w-3.5 h-3.5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                     <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' />
                   </svg>
                   <span>有效性检测</span>
@@ -4209,22 +4205,9 @@ const VideoSourceConfig = ({
             {!isValidating && invalidSourceCount > 0 && (
               <button
                 onClick={handleSelectInvalidSources}
-                className='group relative px-4 py-2 text-sm rounded-xl font-medium flex items-center space-x-2 bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 hover:from-orange-600 hover:via-red-600 hover:to-pink-700 text-white shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-red-500/40 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 backdrop-blur-sm border border-white/10'
+                className='px-3.5 py-1.5 text-xs rounded-full font-medium inline-flex items-center gap-1.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400 transition-colors'
                 title={`一键选中 ${invalidSourceCount} 个失效或无法搜索的视频源`}
               >
-                <svg
-                  className='w-4 h-4 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-300'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
-                >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth={2}
-                    d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
-                  />
-                </svg>
                 <span className='hidden sm:inline'>
                   选中失效源({invalidSourceCount})
                 </span>
@@ -4233,26 +4216,16 @@ const VideoSourceConfig = ({
             )}
             <button
               onClick={() => setShowAddForm(!showAddForm)}
-              className={`group px-4 py-2 text-sm rounded-xl font-medium flex items-center space-x-2 transition-all duration-300 backdrop-blur-sm border border-white/10 ${
+              className={`px-4 py-1.5 text-xs rounded-full font-semibold inline-flex items-center gap-1.5 transition-colors ${
                 showAddForm
-                  ? 'bg-gradient-to-br from-gray-500 via-gray-600 to-gray-500 hover:from-gray-600 hover:via-gray-700 hover:to-gray-600 text-white shadow-lg shadow-gray-500/30 hover:shadow-xl hover:shadow-gray-600/40'
-                  : 'bg-gradient-to-br from-emerald-600 via-green-500 to-teal-500 hover:from-emerald-700 hover:via-green-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-green-500/40'
-              } hover:-translate-y-0.5 active:scale-95`}
+                  ? 'bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-gray-800 dark:text-white'
+                  : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950'
+              }`}
             >
               {showAddForm ? (
-                <>
-                  <svg className='w-4 h-4 group-hover:rotate-90 transition-transform duration-300' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                    <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M6 18L18 6M6 6l12 12' />
-                  </svg>
-                  <span>取消</span>
-                </>
+                <span>取消</span>
               ) : (
-                <>
-                  <svg className='w-4 h-4 group-hover:rotate-90 transition-transform duration-300' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                    <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 4v16m8-8H4' />
-                  </svg>
-                  <span>添加视频源</span>
-                </>
+                <span>+ 添加视频源</span>
               )}
             </button>
           </div>
@@ -4260,7 +4233,7 @@ const VideoSourceConfig = ({
       </div>
 
       {showAddForm && (
-        <div className='p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 space-y-4'>
+        <div className='p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg border border-gray-200 dark:border-white/[0.08] space-y-4'>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
             <input
               type='text'
@@ -4272,7 +4245,7 @@ const VideoSourceConfig = ({
                 const autoKey = generateKeyFromName(name);
                 setNewSource((prev) => ({ ...prev, name, key: autoKey, is_adult: isAdult }));
               }}
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -4281,7 +4254,7 @@ const VideoSourceConfig = ({
               onChange={(e) =>
                 setNewSource((prev) => ({ ...prev, key: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -4290,7 +4263,7 @@ const VideoSourceConfig = ({
               onChange={(e) =>
                 setNewSource((prev) => ({ ...prev, api: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -4299,11 +4272,11 @@ const VideoSourceConfig = ({
               onChange={(e) =>
                 setNewSource((prev) => ({ ...prev, detail: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
           </div>
           {/* 成人资源标记 */}
-          <div className='flex items-center space-x-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+          <div className='flex items-center space-x-3 p-3 bg-white dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
             <label className='flex items-center space-x-2 cursor-pointer'>
               <input
                 type='checkbox'
@@ -4311,7 +4284,7 @@ const VideoSourceConfig = ({
                 onChange={(e) =>
                   setNewSource((prev) => ({ ...prev, is_adult: e.target.checked }))
                 }
-                className='w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+                className='w-4 h-4 text-red-600 bg-gray-100 border-gray-300 rounded focus:ring-red-500 dark:focus:ring-red-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
               />
               <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>
                 标记为成人资源 <span className='text-red-600'>🔞</span>
@@ -4324,7 +4297,7 @@ const VideoSourceConfig = ({
             )}
           </div>
           {/* 源类型选择 */}
-          <div className='p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+          <div className='p-3 bg-white dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
             <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
               源类型
             </label>
@@ -4338,7 +4311,7 @@ const VideoSourceConfig = ({
                   onChange={(e) =>
                     setNewSource((prev) => ({ ...prev, type: e.target.value as 'vod' }))
                   }
-                  className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+                  className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
                 />
                 <span className='text-sm text-gray-700 dark:text-gray-300'>
                   普通视频源
@@ -4353,7 +4326,7 @@ const VideoSourceConfig = ({
                   onChange={(e) =>
                     setNewSource((prev) => ({ ...prev, type: e.target.value as 'shortdrama' }))
                   }
-                  className='w-4 h-4 text-purple-600 bg-gray-100 border-gray-300 focus:ring-purple-500 dark:focus:ring-purple-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+                  className='w-4 h-4 text-sky-500 bg-gray-100 border-gray-300 focus:ring-purple-500 dark:focus:ring-purple-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
                 />
                 <span className='text-sm text-gray-700 dark:text-gray-300'>
                   短剧源 📺
@@ -4361,8 +4334,8 @@ const VideoSourceConfig = ({
               </label>
             </div>
             {newSource.type === 'shortdrama' && (
-              <div className='mt-2 p-2 bg-purple-50 dark:bg-purple-900/20 rounded text-xs text-purple-700 dark:text-purple-300'>
-                💡 系统会自动查找该源的"短剧"或"微短剧"分类
+              <div className='mt-2 p-2 bg-purple-50 dark:bg-white/[0.03] rounded text-xs text-purple-700 dark:text-white/75'>
+                系统会自动查找该源的"短剧"或"微短剧"分类
               </div>
             )}
           </div>
@@ -4381,8 +4354,8 @@ const VideoSourceConfig = ({
       {/* 编辑视频源弹窗 */}
       {editingSource && createPortal(
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4'>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto'>
-            <div className='p-6 border-b border-gray-200 dark:border-gray-700'>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto'>
+            <div className='p-6 border-b border-gray-200 dark:border-white/[0.08]'>
               <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100'>
                 编辑视频源: {editingSource.name}
               </h3>
@@ -4398,7 +4371,7 @@ const VideoSourceConfig = ({
                     type='text'
                     value={editingSource.name}
                     onChange={(e) => setEditingSource(prev => prev ? { ...prev, name: e.target.value } : null)}
-                    className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                    className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
                   />
                 </div>
                 <div>
@@ -4409,7 +4382,7 @@ const VideoSourceConfig = ({
                     type='text'
                     value={editingSource.key}
                     disabled
-                    className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+                    className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-gray-400 cursor-not-allowed'
                   />
                 </div>
               </div>
@@ -4423,7 +4396,7 @@ const VideoSourceConfig = ({
                   type='text'
                   value={editingSource.api}
                   onChange={(e) => setEditingSource(prev => prev ? { ...prev, api: e.target.value } : null)}
-                  className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                  className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
                 />
               </div>
 
@@ -4436,12 +4409,12 @@ const VideoSourceConfig = ({
                   type='text'
                   value={editingSource.detail || ''}
                   onChange={(e) => setEditingSource(prev => prev ? { ...prev, detail: e.target.value } : null)}
-                  className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                  className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
                 />
               </div>
 
               {/* 成人资源标记 */}
-              <div className='flex items-center space-x-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+              <div className='flex items-center space-x-3 p-3 bg-white dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
                 <label className='flex items-center space-x-2 cursor-pointer'>
                   <input
                     type='checkbox'
@@ -4456,7 +4429,7 @@ const VideoSourceConfig = ({
               </div>
 
               {/* 源类型选择 */}
-              <div className='p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700'>
+              <div className='p-3 bg-white dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
                 <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
                   源类型
                 </label>
@@ -4477,7 +4450,7 @@ const VideoSourceConfig = ({
                       name='editSourceType'
                       checked={editingSource.type === 'shortdrama'}
                       onChange={() => setEditingSource(prev => prev ? { ...prev, type: 'shortdrama' } : null)}
-                      className='w-4 h-4 text-purple-600'
+                      className='w-4 h-4 text-sky-500'
                     />
                     <span className='text-sm text-gray-700 dark:text-gray-300'>📺 短剧源</span>
                   </label>
@@ -4485,7 +4458,7 @@ const VideoSourceConfig = ({
               </div>
 
               {/* 操作按钮 */}
-              <div className='flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-gray-700'>
+              <div className='flex justify-end space-x-3 pt-4 border-t border-gray-200 dark:border-white/[0.08]'>
                 <button
                   onClick={() => setEditingSource(null)}
                   className={buttonStyles.secondary}
@@ -4509,9 +4482,9 @@ const VideoSourceConfig = ({
 
 
       {/* 视频源表格 */}
-      <div className='border border-gray-200 dark:border-gray-700 rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="source-list">
-        <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-          <thead className='bg-gray-50 dark:bg-gray-900 sticky top-0 z-10'>
+      <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="source-list">
+        <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+          <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
             <tr>
               <th className='w-8' />
               <th className='w-12 px-2 py-3 text-center'>
@@ -4519,37 +4492,37 @@ const VideoSourceConfig = ({
                   type='checkbox'
                   checked={selectAll}
                   onChange={(e) => handleSelectAll(e.target.checked)}
-                  className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600'
+                  className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
                 />
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 名称
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 Key
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 API 地址
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 Detail 地址
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 状态
               </th>
-              <th className='px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-center text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 成人资源
               </th>
-              <th className='px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-center text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 源类型
               </th>
-              <th className='px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-center text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 权重
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 有效性
               </th>
-              <th className='px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 操作
               </th>
             </tr>
@@ -4565,7 +4538,7 @@ const VideoSourceConfig = ({
               items={sources.map((s) => s.key)}
               strategy={verticalListSortingStrategy}
             >
-              <tbody className='divide-y divide-gray-200 dark:divide-gray-700'>
+              <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
                 {sources.map((source) => (
                   <DraggableRow key={source.key} source={source} />
                 ))}
@@ -4591,7 +4564,7 @@ const VideoSourceConfig = ({
       {/* 有效性检测弹窗 */}
       {showValidationModal && createPortal(
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50' onClick={() => setShowValidationModal(false)}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg p-6 w-full max-w-md mx-4' onClick={(e) => e.stopPropagation()}>
             <h3 className='text-lg font-medium text-gray-900 dark:text-gray-100 mb-4'>
               视频源有效性检测
             </h3>
@@ -4604,7 +4577,7 @@ const VideoSourceConfig = ({
                 placeholder='请输入搜索关键词'
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
                 onKeyPress={(e) => e.key === 'Enter' && handleValidateSources()}
               />
               <div className='flex justify-end space-x-3'>
@@ -4645,7 +4618,7 @@ const VideoSourceConfig = ({
       {/* 批量操作确认弹窗 */}
       {confirmModal.isOpen && createPortal(
         <div className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4' onClick={confirmModal.onCancel}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-md w-full' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-4'>
                 <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -4853,36 +4826,36 @@ const CategoryConfig = ({
         >
           <GripVertical size={16} />
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
           {category.name || '-'}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
           <span
             className={`px-2 py-1 text-xs rounded-full ${category.type === 'movie'
-              ? 'bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-300'
-              : 'bg-purple-100 dark:bg-purple-900/20 text-purple-800 dark:text-purple-300'
+              ? 'bg-blue-100 dark:bg-white/[0.03] text-blue-800 dark:text-blue-300'
+              : 'bg-purple-100 dark:bg-white/[0.03] text-purple-800 dark:text-white/75'
               }`}
           >
             {category.type === 'movie' ? '电影' : '电视剧'}
           </span>
         </td>
         <td
-          className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[12rem] truncate'
+          className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[9.5rem] truncate'
           title={category.query}
         >
           {category.query}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap max-w-[1rem]'>
+        <td className='px-3 py-2.5 whitespace-nowrap max-w-[1rem]'>
           <span
             className={`px-2 py-1 text-xs rounded-full ${!category.disabled
-              ? 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300'
+              ? 'bg-green-100 dark:bg-white/[0.03] text-green-800 dark:text-green-300'
               : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-300'
               }`}
           >
             {!category.disabled ? '启用中' : '已禁用'}
           </span>
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
           <button
             onClick={() =>
               handleToggleEnable(category.query, category.type)
@@ -4912,7 +4885,7 @@ const CategoryConfig = ({
   if (!config) {
     return (
       <div className='flex justify-center items-center py-8'>
-        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
+        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-white/[0.03] dark:to-white/[0.02] rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
           <div className='animate-spin rounded-full h-5 w-5 border-2 border-blue-300 border-t-blue-600 dark:border-blue-700 dark:border-t-blue-400'></div>
           <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载配置中...</span>
         </div>
@@ -4936,7 +4909,7 @@ const CategoryConfig = ({
       </div>
 
       {showAddForm && (
-        <div className='p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 space-y-4'>
+        <div className='p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg border border-gray-200 dark:border-white/[0.08] space-y-4'>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
             <input
               type='text'
@@ -4945,7 +4918,7 @@ const CategoryConfig = ({
               onChange={(e) =>
                 setNewCategory((prev) => ({ ...prev, name: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <select
               value={newCategory.type}
@@ -4955,7 +4928,7 @@ const CategoryConfig = ({
                   type: e.target.value as 'movie' | 'tv',
                 }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             >
               <option value='movie'>电影</option>
               <option value='tv'>电视剧</option>
@@ -4967,7 +4940,7 @@ const CategoryConfig = ({
               onChange={(e) =>
                 setNewCategory((prev) => ({ ...prev, query: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
           </div>
           <div className='flex justify-end'>
@@ -4983,24 +4956,24 @@ const CategoryConfig = ({
       )}
 
       {/* 分类表格 */}
-      <div className='border border-gray-200 dark:border-gray-700 rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative'>
-        <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-          <thead className='bg-gray-50 dark:bg-gray-900 sticky top-0 z-10'>
+      <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative'>
+        <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+          <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
             <tr>
               <th className='w-8' />
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 分类名称
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 类型
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 搜索关键词
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 状态
               </th>
-              <th className='px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 操作
               </th>
             </tr>
@@ -5016,7 +4989,7 @@ const CategoryConfig = ({
               items={categories.map((c) => `${c.query}:${c.type}`)}
               strategy={verticalListSortingStrategy}
             >
-              <tbody className='divide-y divide-gray-200 dark:divide-gray-700'>
+              <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
                 {categories.map((category) => (
                   <DraggableRow
                     key={`${category.query}:${category.type}`}
@@ -5154,7 +5127,7 @@ const ConfigFileComponent = ({ config, refreshConfig }: { config: AdminConfig | 
   if (!config) {
     return (
       <div className='flex justify-center items-center py-8'>
-        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
+        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-white/[0.03] dark:to-white/[0.02] rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
           <div className='animate-spin rounded-full h-5 w-5 border-2 border-blue-300 border-t-blue-600 dark:border-blue-700 dark:border-t-blue-400'></div>
           <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载配置中...</span>
         </div>
@@ -5165,7 +5138,7 @@ const ConfigFileComponent = ({ config, refreshConfig }: { config: AdminConfig | 
   return (
     <div className='space-y-4'>
       {/* 配置订阅区域 */}
-      <div className='bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700 shadow-sm'>
+      <div className='bg-white dark:bg-[#14161c] rounded-lg p-6 border border-gray-200 dark:border-white/[0.08] shadow-sm'>
         <div className='flex items-center justify-between mb-6'>
           <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
             配置订阅
@@ -5187,7 +5160,7 @@ const ConfigFileComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               onChange={(e) => setSubscriptionUrl(e.target.value)}
               placeholder='https://example.com/config.json'
               disabled={false}
-              className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 shadow-sm hover:border-gray-400 dark:hover:border-gray-500'
+              className='w-full px-4 py-3 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 shadow-sm hover:border-gray-400 dark:hover:border-gray-500'
             />
             <p className='mt-2 text-xs text-gray-500 dark:text-gray-400'>
               输入配置文件的订阅地址，要求 JSON 格式，且使用 Base58 编码
@@ -5254,7 +5227,7 @@ const ConfigFileComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             rows={20}
             placeholder='请输入配置文件内容（JSON 格式）...'
             disabled={false}
-            className='w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 font-mono text-sm leading-relaxed resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500'
+            className='w-full px-4 py-3 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 font-mono text-sm leading-relaxed resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500'
             style={{
               fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
             }}
@@ -5532,7 +5505,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
   if (!config) {
     return (
       <div className='flex justify-center items-center py-8'>
-        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
+        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-white/[0.03] dark:to-white/[0.02] rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
           <div className='animate-spin rounded-full h-5 w-5 border-2 border-blue-300 border-t-blue-600 dark:border-blue-700 dark:border-t-blue-400'></div>
           <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载配置中...</span>
         </div>
@@ -5592,7 +5565,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             <button
               type='button'
               onClick={() => setIsDoubanDropdownOpen(!isDoubanDropdownOpen)}
-              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
+              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
             >
               {
                 doubanDataSourceOptions.find(
@@ -5611,7 +5584,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
 
             {/* 下拉选项列表 */}
             {isDoubanDropdownOpen && (
-              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-auto'>
+              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-[#14161c] border border-gray-300 dark:border-white/[0.1] rounded-lg shadow-lg max-h-60 overflow-auto'>
                 {doubanDataSourceOptions.map((option) => (
                   <button
                     key={option.value}
@@ -5620,8 +5593,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                       handleDoubanDataSourceChange(option.value);
                       setIsDoubanDropdownOpen(false);
                     }}
-                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-700 ${siteSettings.DoubanProxyType === option.value
-                      ? 'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400'
+                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-white/[0.09] ${siteSettings.DoubanProxyType === option.value
+                      ? 'bg-green-50 dark:bg-white/[0.03] text-green-600 dark:text-green-400'
                       : 'text-gray-900 dark:text-gray-100'
                       }`}
                   >
@@ -5678,7 +5651,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                   DoubanProxy: e.target.value,
                 }))
               }
-              className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
               自定义代理服务器地址
@@ -5704,7 +5677,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                   !isDoubanImageProxyDropdownOpen
                 )
               }
-              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
+              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
             >
               {
                 doubanImageProxyTypeOptions.find(
@@ -5723,7 +5696,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
 
             {/* 下拉选项列表 */}
             {isDoubanImageProxyDropdownOpen && (
-              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-auto'>
+              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-[#14161c] border border-gray-300 dark:border-white/[0.1] rounded-lg shadow-lg max-h-60 overflow-auto'>
                 {doubanImageProxyTypeOptions.map((option) => (
                   <button
                     key={option.value}
@@ -5732,8 +5705,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                       handleDoubanImageProxyChange(option.value);
                       setIsDoubanImageProxyDropdownOpen(false);
                     }}
-                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-700 ${siteSettings.DoubanImageProxyType === option.value
-                      ? 'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400'
+                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-white/[0.09] ${siteSettings.DoubanImageProxyType === option.value
+                      ? 'bg-green-50 dark:bg-white/[0.03] text-green-600 dark:text-green-400'
                       : 'text-gray-900 dark:text-gray-100'
                       }`}
                   >
@@ -5790,7 +5763,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                   DoubanImageProxy: e.target.value,
                 }))
               }
-              className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
               自定义图片代理服务器地址
@@ -5809,7 +5782,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             <button
               type='button'
               onClick={() => setIsBangumiApiDropdownOpen(!isBangumiApiDropdownOpen)}
-              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
+              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
             >
               {bangumiApiTypeOptions.find(o => o.value === siteSettings.BangumiApiType)?.label}
             </button>
@@ -5817,7 +5790,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               <ChevronDown className={`w-4 h-4 text-gray-400 dark:text-gray-500 transition-transform duration-200 ${isBangumiApiDropdownOpen ? 'rotate-180' : ''}`} />
             </div>
             {isBangumiApiDropdownOpen && (
-              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-auto'>
+              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-[#14161c] border border-gray-300 dark:border-white/[0.1] rounded-lg shadow-lg max-h-60 overflow-auto'>
                 {bangumiApiTypeOptions.map((option) => (
                   <button
                     key={option.value}
@@ -5826,7 +5799,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                       setSiteSettings(prev => ({ ...prev, BangumiApiType: option.value }));
                       setIsBangumiApiDropdownOpen(false);
                     }}
-                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-700 ${siteSettings.BangumiApiType === option.value ? 'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-gray-100'}`}
+                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-white/[0.09] ${siteSettings.BangumiApiType === option.value ? 'bg-green-50 dark:bg-white/[0.03] text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-gray-100'}`}
                   >
                     <span className='truncate'>{option.label}</span>
                     {siteSettings.BangumiApiType === option.value && (
@@ -5863,7 +5836,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               placeholder='例如: https://bgm-proxy.example.com'
               value={siteSettings.BangumiApiProxy || ''}
               onChange={(e) => setSiteSettings(prev => ({ ...prev, BangumiApiProxy: e.target.value }))}
-              className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
               与官方 api.bgm.tv 路径兼容的反代地址，不含末尾斜杠
@@ -5882,7 +5855,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             <button
               type='button'
               onClick={() => setIsBangumiImageProxyDropdownOpen(!isBangumiImageProxyDropdownOpen)}
-              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
+              className="w-full px-3 py-2.5 pr-10 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 text-left"
             >
               {bangumiImageProxyTypeOptions.find(o => o.value === siteSettings.BangumiImageProxyType)?.label}
             </button>
@@ -5890,7 +5863,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               <ChevronDown className={`w-4 h-4 text-gray-400 dark:text-gray-500 transition-transform duration-200 ${isBangumiImageProxyDropdownOpen ? 'rotate-180' : ''}`} />
             </div>
             {isBangumiImageProxyDropdownOpen && (
-              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-60 overflow-auto'>
+              <div className='absolute z-50 w-full mt-1 bg-white dark:bg-[#14161c] border border-gray-300 dark:border-white/[0.1] rounded-lg shadow-lg max-h-60 overflow-auto'>
                 {bangumiImageProxyTypeOptions.map((option) => (
                   <button
                     key={option.value}
@@ -5899,7 +5872,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                       setSiteSettings(prev => ({ ...prev, BangumiImageProxyType: option.value }));
                       setIsBangumiImageProxyDropdownOpen(false);
                     }}
-                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-gray-700 ${siteSettings.BangumiImageProxyType === option.value ? 'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-gray-100'}`}
+                    className={`w-full px-3 py-2.5 text-left text-sm transition-colors duration-150 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-white/[0.09] ${siteSettings.BangumiImageProxyType === option.value ? 'bg-green-50 dark:bg-white/[0.03] text-green-600 dark:text-green-400' : 'text-gray-900 dark:text-gray-100'}`}
                   >
                     <span className='truncate'>{option.label}</span>
                     {siteSettings.BangumiImageProxyType === option.value && (
@@ -5936,7 +5909,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               placeholder='例如: https://proxy.example.com/fetch?url='
               value={siteSettings.BangumiImageProxy || ''}
               onChange={(e) => setSiteSettings(prev => ({ ...prev, BangumiImageProxy: e.target.value }))}
-              className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
+              className="w-full px-3 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500"
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
               图片 URL 将以编码形式拼接在后面
@@ -5960,15 +5933,15 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
           }
           placeholder='bid=xxx; dbcl2="xxx"; ck=xxx; frodotk_db="xxx"; ...'
           rows={3}
-          className='w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 font-mono'
+          className='w-full px-3 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 shadow-sm hover:border-gray-400 dark:hover:border-gray-500 font-mono'
         />
         <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
-          配置豆瓣认证 Cookies 后可直接访问 Web 页面获取完整数据。需包含 <code className='px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded'>dbcl2</code>、<code className='px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded'>frodotk_db</code>、<code className='px-1 py-0.5 bg-gray-100 dark:bg-gray-700 rounded'>ck</code> 等关键字段。
+          配置豆瓣认证 Cookies 后可直接访问 Web 页面获取完整数据。需包含 <code className='px-1 py-0.5 bg-gray-100 dark:bg-white/[0.06] rounded'>dbcl2</code>、<code className='px-1 py-0.5 bg-gray-100 dark:bg-white/[0.06] rounded'>frodotk_db</code>、<code className='px-1 py-0.5 bg-gray-100 dark:bg-white/[0.06] rounded'>ck</code> 等关键字段。
         </p>
       </div>
 
       {/* Cron 定时任务配置 */}
-      <div className='border-t border-gray-200 dark:border-gray-700 pt-6 mt-6'>
+      <div className='border-t border-gray-200 dark:border-white/[0.08] pt-6 mt-6'>
         <h3 className='text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4'>
           定时任务配置
         </h3>
@@ -6285,7 +6258,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
       </div>
 
       {/* TMDB配置 */}
-      <div className='border-t border-gray-200 dark:border-gray-700 pt-6'>
+      <div className='border-t border-gray-200 dark:border-white/[0.08] pt-6'>
         <h3 className='text-lg font-medium text-gray-900 dark:text-gray-100 mb-4'>
           TMDB API 设置
         </h3>
@@ -6349,8 +6322,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             }
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
               siteSettings.EnableTMDBActorSearch
-                ? 'bg-green-600'
-                : 'bg-gray-200 dark:bg-gray-700'
+                ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
             }`}
           >
             <span
@@ -6471,7 +6443,7 @@ const LiveSourceImportForm = ({
           <select
             value={format}
             onChange={(e) => setFormat(e.target.value)}
-            className='w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
+            className='w-full px-4 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
           >
             <option value='auto'>自动检测</option>
             <option value='json'>JSON</option>
@@ -6502,7 +6474,7 @@ const LiveSourceImportForm = ({
             onChange={(e) => setContent(e.target.value)}
             placeholder='或直接粘贴 M3U/JSON 内容...'
             rows={10}
-            className='w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
+            className='w-full px-4 py-2.5 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all'
           />
           <p className='mt-1.5 text-xs text-gray-500 dark:text-gray-400'>
             支持 M3U、M3U8 和 JSON 格式
@@ -6510,7 +6482,7 @@ const LiveSourceImportForm = ({
         </div>
       </div>
 
-      <div className='flex gap-3 p-6 border-t border-gray-200 dark:border-gray-700'>
+      <div className='flex gap-3 p-6 border-t border-gray-200 dark:border-white/[0.08]'>
         <button
           onClick={handleSubmit}
           disabled={!content.trim() || isImporting}
@@ -7018,44 +6990,44 @@ const LiveSourceConfig = ({
         >
           <GripVertical size={16} />
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
           {liveSource.name}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
           {liveSource.key}
         </td>
         <td
-          className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[12rem] truncate'
+          className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[9.5rem] truncate'
           title={liveSource.url}
         >
           {liveSource.url}
         </td>
         <td
-          className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[8rem] truncate'
+          className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[8rem] truncate'
           title={liveSource.epg || '-'}
         >
           {liveSource.epg || '-'}
         </td>
         <td
-          className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[8rem] truncate'
+          className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 max-w-[8rem] truncate'
           title={liveSource.ua || '-'}
         >
           {liveSource.ua || '-'}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 text-center'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100 text-center'>
           {liveSource.channelNumber && liveSource.channelNumber > 0 ? liveSource.channelNumber : '-'}
         </td>
-        <td className='px-6 py-4 whitespace-nowrap max-w-[1rem]'>
+        <td className='px-3 py-2.5 whitespace-nowrap max-w-[1rem]'>
           <span
             className={`px-2 py-1 text-xs rounded-full ${!liveSource.disabled
-              ? 'bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-300'
+              ? 'bg-green-100 dark:bg-white/[0.03] text-green-800 dark:text-green-300'
               : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-300'
               }`}
           >
             {!liveSource.disabled ? '启用中' : '已禁用'}
           </span>
         </td>
-        <td className='px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2'>
+        <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
           <button
             onClick={() => handleToggleEnable(liveSource.key)}
             disabled={isLoading(`toggleLiveSource_${liveSource.key}`)}
@@ -7092,7 +7064,7 @@ const LiveSourceConfig = ({
   if (!config) {
     return (
       <div className='flex justify-center items-center py-8'>
-        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
+        <div className='flex items-center gap-3 px-6 py-3 bg-linear-to-r from-blue-50 to-indigo-50 dark:from-white/[0.03] dark:to-white/[0.02] rounded-xl border border-blue-200/50 dark:border-blue-700/50 shadow-md'>
           <div className='animate-spin rounded-full h-5 w-5 border-2 border-blue-300 border-t-blue-600 dark:border-blue-700 dark:border-t-blue-400'></div>
           <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载配置中...</span>
         </div>
@@ -7100,7 +7072,7 @@ const LiveSourceConfig = ({
     );
   }
 
-  // 📊 读取 CORS 统计数据
+  //  读取 CORS 统计数据
   const [corsStats, setCorsStats] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('live-cors-stats');
@@ -7148,7 +7120,7 @@ const LiveSourceConfig = ({
             disabled={isRefreshing || isLoading('refreshLiveSources')}
             className={`px-3 py-1.5 text-sm font-medium flex items-center space-x-2 ${isRefreshing || isLoading('refreshLiveSources')
               ? 'bg-gray-400 dark:bg-gray-600 cursor-not-allowed text-white rounded-lg'
-              : 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-lg transition-colors'
+              : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg transition-colors'
               }`}
           >
             <span>{isRefreshing || isLoading('refreshLiveSources') ? '刷新中...' : '刷新直播源'}</span>
@@ -7183,34 +7155,34 @@ const LiveSourceConfig = ({
         </div>
       </div>
 
-      {/* 📊 CORS 检测统计面板 */}
-      <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4 space-y-3'>
+      {/*  CORS 检测统计面板 */}
+      <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4 space-y-3'>
         {corsStats.totalChecked > 0 ? (
           <>
           <div className='flex items-center justify-between'>
             <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-100'>
-              📊 直连模式统计
+               直连模式统计
             </h4>
             <button
               onClick={handleClearCorsCache}
-              className='text-xs px-3 py-1.5 bg-blue-100 dark:bg-blue-800 hover:bg-blue-200 dark:hover:bg-blue-700 text-blue-700 dark:text-blue-200 rounded-lg transition-colors font-medium'
+              className='text-xs px-3 py-1.5 bg-blue-100 dark:bg-white/[0.08] hover:bg-blue-200 dark:hover:bg-blue-700 text-blue-700 dark:text-blue-200 rounded-lg transition-colors font-medium'
             >
               清除缓存
             </button>
           </div>
 
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
-            <div className='bg-white dark:bg-gray-800 rounded-lg px-3 py-2.5 border border-gray-200 dark:border-gray-700'>
+            <div className='bg-white dark:bg-[#14161c] rounded-lg px-3 py-2.5 border border-gray-200 dark:border-white/[0.08]'>
               <div className='text-xs text-gray-500 dark:text-gray-400 mb-1'>支持直连</div>
               <div className='text-base font-semibold text-green-600 dark:text-green-400'>
-                ✅ {corsStats.directCount} 个
+                {corsStats.directCount} 个
                 <span className='text-sm ml-2 font-normal'>
                   ({corsStats.totalChecked > 0 ? Math.round((corsStats.directCount / corsStats.totalChecked) * 100) : 0}%)
                 </span>
               </div>
             </div>
 
-            <div className='bg-white dark:bg-gray-800 rounded-lg px-3 py-2.5 border border-gray-200 dark:border-gray-700'>
+            <div className='bg-white dark:bg-[#14161c] rounded-lg px-3 py-2.5 border border-gray-200 dark:border-white/[0.08]'>
               <div className='text-xs text-gray-500 dark:text-gray-400 mb-1'>需要代理</div>
               <div className='text-base font-semibold text-orange-600 dark:text-orange-400'>
                 ❌ {corsStats.proxyCount} 个
@@ -7221,7 +7193,7 @@ const LiveSourceConfig = ({
             </div>
           </div>
 
-          <div className='bg-white dark:bg-gray-800 rounded-lg px-3 py-2.5 border border-gray-200 dark:border-gray-700'>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg px-3 py-2.5 border border-gray-200 dark:border-white/[0.08]'>
             <div className='text-xs text-gray-500 dark:text-gray-400 mb-1'>总检测数 / 估算流量节省</div>
             <div className='text-base font-semibold text-blue-600 dark:text-blue-400'>
               📈 {corsStats.totalChecked} 个源
@@ -7231,13 +7203,13 @@ const LiveSourceConfig = ({
             </div>
           </div>
 
-          <div className='text-xs text-gray-500 dark:text-gray-400 pt-2 border-t border-blue-200 dark:border-blue-800'>
-            💡 提示: 直连模式通过客户端直接访问流媒体源来节省服务器带宽，但需要流媒体源支持跨域访问（CORS）。检测结果缓存有效期7天。
+          <div className='text-xs text-gray-500 dark:text-gray-400 pt-2 border-t border-blue-200 dark:border-white/[0.08]'>
+            提示: 直连模式通过客户端直接访问流媒体源来节省服务器带宽，但需要流媒体源支持跨域访问（CORS）。检测结果缓存有效期7天。
           </div>
           </>
         ) : (
           <div className='text-center py-8'>
-            <div className='text-4xl mb-3'>📊</div>
+            <div className='text-4xl mb-3'></div>
             <p className='text-gray-600 dark:text-gray-400 text-sm'>
               暂无检测数据
             </p>
@@ -7249,7 +7221,7 @@ const LiveSourceConfig = ({
       </div>
 
       {showAddForm && (
-        <div className='p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 space-y-4'>
+        <div className='p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg border border-gray-200 dark:border-white/[0.08] space-y-4'>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
             <input
               type='text'
@@ -7260,7 +7232,7 @@ const LiveSourceConfig = ({
                 const autoKey = generateKeyFromName(name);
                 setNewLiveSource((prev) => ({ ...prev, name, key: autoKey }));
               }}
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -7269,7 +7241,7 @@ const LiveSourceConfig = ({
               onChange={(e) =>
                 setNewLiveSource((prev) => ({ ...prev, key: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -7278,7 +7250,7 @@ const LiveSourceConfig = ({
               onChange={(e) =>
                 setNewLiveSource((prev) => ({ ...prev, url: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -7287,7 +7259,7 @@ const LiveSourceConfig = ({
               onChange={(e) =>
                 setNewLiveSource((prev) => ({ ...prev, epg: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
             <input
               type='text'
@@ -7296,7 +7268,7 @@ const LiveSourceConfig = ({
               onChange={(e) =>
                 setNewLiveSource((prev) => ({ ...prev, ua: e.target.value }))
               }
-              className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+              className='px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
             />
 
             {/* TVBox 模式开关 */}
@@ -7304,13 +7276,13 @@ const LiveSourceConfig = ({
               <label className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1'>
                 强制识别为 TVBox 源
               </label>
-              <div className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 flex items-center'>
+              <div className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] flex items-center'>
                 <button
                   type='button'
                   onClick={() => setNewLiveSource(prev => ({ ...prev, isTvBox: !prev.isTvBox }))}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${newLiveSource.isTvBox
                     ? 'bg-purple-600 focus:ring-purple-500'
-                    : 'bg-gray-200 dark:bg-gray-700 focus:ring-gray-500'
+                    : 'bg-gray-200 dark:bg-white/[0.06] focus:ring-gray-500'
                     }`}
                 >
                   <span
@@ -7339,7 +7311,7 @@ const LiveSourceConfig = ({
 
       {/* 编辑直播源表单 */}
       {editingLiveSource && (
-        <div className='p-4 bg-gray-50 dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-700 space-y-4'>
+        <div className='p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg border border-gray-200 dark:border-white/[0.08] space-y-4'>
           <div className='flex items-center justify-between'>
             <h5 className='text-sm font-medium text-gray-700 dark:text-gray-300'>
               编辑直播源: {editingLiveSource.name}
@@ -7362,7 +7334,7 @@ const LiveSourceConfig = ({
                 onChange={(e) =>
                   setEditingLiveSource((prev) => prev ? ({ ...prev, name: e.target.value }) : null)
                 }
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
               />
             </div>
             <div>
@@ -7373,7 +7345,7 @@ const LiveSourceConfig = ({
                 type='text'
                 value={editingLiveSource.key}
                 disabled
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-gray-100 dark:bg-white/[0.06] text-gray-500 dark:text-gray-400 cursor-not-allowed'
               />
             </div>
             <div>
@@ -7386,7 +7358,7 @@ const LiveSourceConfig = ({
                 onChange={(e) =>
                   setEditingLiveSource((prev) => prev ? ({ ...prev, url: e.target.value }) : null)
                 }
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
               />
             </div>
             <div>
@@ -7399,7 +7371,7 @@ const LiveSourceConfig = ({
                 onChange={(e) =>
                   setEditingLiveSource((prev) => prev ? ({ ...prev, epg: e.target.value }) : null)
                 }
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
               />
             </div>
             <div>
@@ -7412,7 +7384,7 @@ const LiveSourceConfig = ({
                 onChange={(e) =>
                   setEditingLiveSource((prev) => prev ? ({ ...prev, ua: e.target.value }) : null)
                 }
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100'
               />
             </div>
 
@@ -7421,13 +7393,13 @@ const LiveSourceConfig = ({
               <label className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1'>
                 强制识别为 TVBox 源
               </label>
-              <div className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 flex items-center'>
+              <div className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] flex items-center'>
                 <button
                   type='button'
                   onClick={() => setEditingLiveSource(prev => prev ? ({ ...prev, isTvBox: !prev.isTvBox }) : null)}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${editingLiveSource.isTvBox
                     ? 'bg-purple-600 focus:ring-purple-500'
-                    : 'bg-gray-200 dark:bg-gray-700 focus:ring-gray-500'
+                    : 'bg-gray-200 dark:bg-white/[0.06] focus:ring-gray-500'
                     }`}
                 >
                   <span
@@ -7461,33 +7433,33 @@ const LiveSourceConfig = ({
       )}
 
       {/* 直播源表格 */}
-      <div className='border border-gray-200 dark:border-gray-700 rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="live-source-list">
-        <table className='min-w-full divide-y divide-gray-200 dark:divide-gray-700'>
-          <thead className='bg-gray-50 dark:bg-gray-900 sticky top-0 z-10'>
+      <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="live-source-list">
+        <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
+          <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
             <tr>
               <th className='w-8' />
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 名称
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 Key
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 M3U 地址
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 节目单地址
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 自定义 UA
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 频道数
               </th>
-              <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 状态
               </th>
-              <th className='px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <th className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 操作
               </th>
             </tr>
@@ -7503,7 +7475,7 @@ const LiveSourceConfig = ({
               items={liveSources.map((s) => s.key)}
               strategy={verticalListSortingStrategy}
             >
-              <tbody className='divide-y divide-gray-200 dark:divide-gray-700'>
+              <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
                 {liveSources.map((liveSource) => (
                   <DraggableRow key={liveSource.key} liveSource={liveSource} />
                 ))}
@@ -7543,7 +7515,7 @@ const LiveSourceConfig = ({
       {/* M3U 导入模态框 */}
       {showM3UImportForm && createPortal(
         <div className='fixed inset-0 bg-black/60 backdrop-blur-sm z-9999 flex items-center justify-center p-4'>
-          <div className='bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden'>
+          <div className='bg-white dark:bg-[#14161c] rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden'>
             <div className='relative px-5 py-4 bg-gradient-to-r from-blue-600 to-cyan-600'>
               <div className='flex items-center justify-between'>
                 <div className='flex items-center space-x-3'>
@@ -7774,22 +7746,22 @@ function AdminPageClient() {
 
   return (
     <PageLayout activePath='/admin'>
-      <div className='pt-8 sm:pt-10 pb-32 md:pb-safe-bottom'>
-        <div className='max-w-7xl mx-auto'>
+      <div className='pt-6 sm:pt-8 pb-32 md:pb-safe-bottom'>
+        <div className='max-w-[1440px] mx-auto'>
           {/* 顶部简洁标题栏 */}
-          <header className='flex items-center justify-between gap-4 mb-6 px-1'>
+          <header className='flex items-center justify-between gap-4 mb-5 px-1'>
             <div>
               <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
                 管理设置
               </h1>
-              <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>
+              <p className='mt-0.5 text-xs sm:text-sm text-gray-500 dark:text-white/45'>
                 站点、片源、用户与系统参数
               </p>
             </div>
             {config && role === 'owner' && (
               <button
                 onClick={handleResetConfig}
-                className='px-3.5 py-1.5 text-xs font-medium rounded-full border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors active:scale-[0.97]'
+                className='px-3.5 py-1.5 text-xs font-medium rounded-full border border-rose-500/25 bg-rose-500/10 text-rose-500 dark:text-rose-400 hover:bg-rose-500/20 transition-colors active:scale-[0.97]'
               >
                 重置配置
               </button>
@@ -7817,13 +7789,13 @@ function AdminPageClient() {
             })}
           </div>
 
-          {/* Apple System Settings 双栏布局 */}
-          <div className='flex gap-6 items-start'>
+          {/* Apple System Settings 双栏布局（收紧左侧 18 项间距确保 1440x900 首屏完整可见，右侧更宽防止表格挤压） */}
+          <div className='flex gap-5 items-start'>
             {/* 左侧分组导航栏（桌面端吸顶） */}
-            <aside className='hidden lg:block w-56 xl:w-60 shrink-0 sticky top-24 space-y-5'>
+            <aside className='hidden lg:block w-48 xl:w-52 shrink-0 sticky top-20 space-y-3'>
               {visibleNavGroups.map((group) => (
                 <div key={group.label}>
-                  <div className='px-3 mb-1.5 text-[11px] font-semibold tracking-wider text-gray-400 dark:text-gray-500'>
+                  <div className='px-2.5 mb-1 text-[10px] font-semibold tracking-wider text-gray-400 dark:text-white/35'>
                     {group.label}
                   </div>
                   <div className='space-y-0.5'>
@@ -7833,16 +7805,16 @@ function AdminPageClient() {
                         <button
                           key={item.id}
                           onClick={() => setActiveSection(item.id)}
-                          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13.5px] font-medium transition-colors text-left ${
+                          className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[13px] font-medium transition-colors text-left ${
                             selected
                               ? 'bg-gray-900/[0.08] dark:bg-white/[0.12] text-gray-900 dark:text-white'
-                              : 'text-gray-600 dark:text-gray-400 hover:bg-gray-900/[0.04] dark:hover:bg-white/[0.06] hover:text-gray-900 dark:hover:text-gray-100'
+                              : 'text-gray-600 dark:text-white/55 hover:bg-gray-900/[0.04] dark:hover:bg-white/[0.06] hover:text-gray-900 dark:hover:text-white'
                           }`}
                         >
-                          <span className={selected ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-gray-500'}>
+                          <span className={selected ? 'text-sky-400' : 'text-gray-400 dark:text-white/35'}>
                             {item.icon}
                           </span>
-                          <span>{item.title}</span>
+                          <span className='truncate'>{item.title}</span>
                         </button>
                       );
                     })}
@@ -7852,7 +7824,7 @@ function AdminPageClient() {
             </aside>
 
             {/* 右侧独立设置画布 */}
-            <section className='flex-1 min-w-0 rounded-2xl bg-white dark:bg-white/[0.035] border border-gray-200/70 dark:border-white/[0.08] p-5 sm:p-6 lg:p-8'>
+            <section className='flex-1 min-w-0 rounded-2xl bg-white dark:bg-[#0e1015]/90 border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6'>
               <div className='mb-6 pb-4 border-b border-gray-100 dark:border-white/[0.06]'>
                 <h2 className='text-lg font-semibold tracking-tight text-gray-900 dark:text-white'>
                   {activeItemTitle}
@@ -7975,7 +7947,7 @@ function AdminPageClient() {
       {/* 重置配置确认弹窗 */}
       {showResetConfigModal && createPortal(
         <div className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4' onClick={() => setShowResetConfigModal(false)}>
-          <div className='bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
+          <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-xl max-w-2xl w-full' onClick={(e) => e.stopPropagation()}>
             <div className='p-6'>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
@@ -7998,7 +7970,7 @@ function AdminPageClient() {
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                     </svg>
                     <span className='text-sm font-medium text-yellow-800 dark:text-yellow-300'>
-                      ⚠️ 危险操作警告
+                      危险操作警告
                     </span>
                   </div>
                   <p className='text-sm text-yellow-700 dark:text-yellow-400'>

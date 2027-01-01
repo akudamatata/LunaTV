@@ -167,7 +167,7 @@ const TrustedNetworkConfig = () => {
   // 加载状态
   if (isQueryLoading) {
     return (
-      <div className='bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 sm:p-6'>
+      <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
         <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
           <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-green-600' />
           <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -184,7 +184,7 @@ const TrustedNetworkConfig = () => {
   // 错误状态
   if (queryError) {
     return (
-      <div className='bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 sm:p-6'>
+      <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
         <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
           <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-green-600' />
           <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -202,7 +202,7 @@ const TrustedNetworkConfig = () => {
   }
 
   return (
-    <div className='bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 sm:p-6'>
+    <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
       <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
         <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-green-600' />
         <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -214,7 +214,7 @@ const TrustedNetworkConfig = () => {
         <div
           className={`mb-4 p-4 rounded-lg flex items-center gap-2 ${
             message.type === 'success'
-              ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+              ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-400'
               : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
           }`}
         >
@@ -230,7 +230,7 @@ const TrustedNetworkConfig = () => {
       <div className='space-y-6'>
         {/* 环境变量配置提示 */}
         {envConfig?.hasEnvConfig && (
-          <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4'>
+          <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
             <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
               环境变量配置已检测
             </h4>
@@ -251,7 +251,7 @@ const TrustedNetworkConfig = () => {
         )}
 
         {/* 启用开关 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
           <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4'>
             <div className='flex-1 min-w-0'>
               <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -269,7 +269,7 @@ const TrustedNetworkConfig = () => {
                 disabled={saveMutation.isPending}
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
 
@@ -301,7 +301,7 @@ const TrustedNetworkConfig = () => {
                       type='button'
                       onClick={() => addCommonPrivateRange(label)}
                       disabled={settings.trustedIPs.includes(label)}
-                      className='px-2 sm:px-3 py-1.5 sm:py-1 text-xs bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed text-gray-700 dark:text-gray-300 rounded-lg transition-colors text-center'
+                      className='px-2 sm:px-3 py-1.5 sm:py-1 text-xs bg-gray-100 dark:bg-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.12] disabled:opacity-50 disabled:cursor-not-allowed text-gray-700 dark:text-gray-300 rounded-lg transition-colors text-center'
                     >
                       <span className='block sm:inline'>{label}</span>
                       <span className='block sm:inline sm:ml-1 text-gray-500 dark:text-gray-400'>
@@ -323,13 +323,13 @@ const TrustedNetworkConfig = () => {
                     value={newIP}
                     onChange={(e) => setNewIP(e.target.value)}
                     placeholder='192.168.0.0/16 或 2001:db8::/32'
-                    className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm'
+                    className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
                     onKeyDown={(e) => e.key === 'Enter' && addIP()}
                   />
                   <button
                     type='button'
                     onClick={addIP}
-                    className='px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg whitespace-nowrap'
+                    className='px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg whitespace-nowrap'
                   >
                     添加
                   </button>
@@ -342,7 +342,7 @@ const TrustedNetworkConfig = () => {
                   {settings.trustedIPs.map((ip, index) => (
                     <div
                       key={index}
-                      className='flex items-center justify-between bg-gray-50 dark:bg-gray-700 px-3 py-2 rounded gap-2'
+                      className='flex items-center justify-between bg-gray-50 dark:bg-white/[0.06] px-3 py-2 rounded gap-2'
                     >
                       <span className='text-gray-900 dark:text-gray-100 font-mono text-xs sm:text-sm break-all'>
                         {ip}
@@ -363,7 +363,7 @@ const TrustedNetworkConfig = () => {
               </p>
 
               {/* 使用说明 */}
-              <div className='bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-lg p-3'>
+              <div className='bg-gray-50 dark:bg-white/[0.02] border border-gray-200 dark:border-white/[0.08] rounded-lg p-3'>
                 <h4 className='text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2'>
                   使用说明
                 </h4>
@@ -373,7 +373,7 @@ const TrustedNetworkConfig = () => {
                   </li>
                   <li>
                     &bull; <strong>环境变量配置：</strong>设置{' '}
-                    <code className='bg-gray-200 dark:bg-gray-700 px-1 rounded text-[10px] sm:text-xs break-all'>
+                    <code className='bg-gray-200 dark:bg-white/[0.06] px-1 rounded text-[10px] sm:text-xs break-all'>
                       TRUSTED_NETWORK_IPS=192.168.0.0/16
                     </code>{' '}
                     （优先级更高）
@@ -392,7 +392,7 @@ const TrustedNetworkConfig = () => {
 
         {/* 禁止访客访问后台开关 */}
         <div
-          className={`border border-gray-200 dark:border-gray-700 rounded-lg p-4 ${
+          className={`border border-gray-200 dark:border-white/[0.08] rounded-lg p-4 ${
             !settings.enabled ? 'opacity-50' : ''
           }`}
         >
@@ -419,7 +419,7 @@ const TrustedNetworkConfig = () => {
                 disabled={!settings.enabled || saveMutation.isPending}
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-green-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 dark:peer-focus:ring-green-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
         </div>

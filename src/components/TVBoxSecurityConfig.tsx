@@ -348,7 +348,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
   };
 
   return (
-    <div className='bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 sm:p-6 overflow-hidden'>
+    <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6 overflow-hidden'>
       <div className='flex items-center gap-3 mb-6'>
         <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-blue-600 flex-shrink-0' />
         <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -359,7 +359,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
       {message && (
         <div className={`mb-4 p-4 rounded-lg flex items-center gap-2 ${
           message.type === 'success' 
-            ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+            ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-400'
             : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
         }`}>
           {message.type === 'success' ? (
@@ -373,7 +373,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
       <div className='space-y-6'>
         {/* Token验证 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
           <div className='flex items-start sm:items-center justify-between gap-3 mb-4'>
             <div className='min-w-0 flex-1'>
               <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -390,7 +390,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 onChange={(e) => setSecuritySettings(prev => ({ ...prev, enableAuth: e.target.checked }))}
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
 
@@ -407,7 +407,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                       type={showToken ? 'text' : 'password'}
                       value={securitySettings.token}
                       onChange={(e) => setSecuritySettings(prev => ({ ...prev, token: e.target.value }))}
-                      className='w-full sm:flex-1 min-w-0 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 text-sm'
+                      className='w-full sm:flex-1 min-w-0 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
                     />
                     <button
                       type="button"
@@ -446,7 +446,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         </div>
 
         {/* IP白名单 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
           <div className='flex items-start sm:items-center justify-between gap-3 mb-4'>
             <div className='min-w-0 flex-1'>
               <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -463,7 +463,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 onChange={(e) => setSecuritySettings(prev => ({ ...prev, enableIpWhitelist: e.target.checked }))}
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
 
@@ -475,13 +475,13 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                   value={newIP}
                   onChange={(e) => setNewIP(e.target.value)}
                   placeholder='192.168.1.100 或 2001:db8::1'
-                  className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100'
+                  className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100'
                   onKeyDown={(e) => e.key === 'Enter' && addIP()}
                 />
                 <button
                   type="button"
                   onClick={addIP}
-                  className='w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg whitespace-nowrap'
+                  className='w-full sm:w-auto px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg whitespace-nowrap'
                 >
                   添加
                 </button>
@@ -490,7 +490,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
               {securitySettings.allowedIPs.length > 0 && (
                 <div className='space-y-2'>
                   {securitySettings.allowedIPs.map((ip, index) => (
-                    <div key={index} className='flex items-center justify-between gap-2 bg-gray-50 dark:bg-gray-700 px-3 py-2 rounded'>
+                    <div key={index} className='flex items-center justify-between gap-2 bg-gray-50 dark:bg-white/[0.06] px-3 py-2 rounded'>
                       <span className='text-gray-900 dark:text-gray-100 break-all min-w-0 flex-1 text-sm'>{ip}</span>
                       <button
                         onClick={() => removeIP(index)}
@@ -511,7 +511,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         </div>
 
         {/* 频率限制 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
           <div className='flex items-start sm:items-center justify-between gap-3 mb-4'>
             <div className='min-w-0 flex-1'>
               <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -528,7 +528,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 onChange={(e) => setSecuritySettings(prev => ({ ...prev, enableRateLimit: e.target.checked }))}
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
 
@@ -543,7 +543,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 max='1000'
                 value={securitySettings.rateLimit}
                 onChange={(e) => setSecuritySettings(prev => ({ ...prev, rateLimit: parseInt(e.target.value) || 60 }))}
-                className='w-32 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100'
+                className='w-32 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100'
               />
               <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
                 建议设置30-60次，过低可能影响正常使用
@@ -553,7 +553,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         </div>
 
         {/* CDN代理配置 */}
-        <div className='border border-gray-200 dark:border-gray-700 rounded-lg p-4'>
+        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
           <div className='flex items-start sm:items-center justify-between gap-3 mb-4'>
             <div className='min-w-0 flex-1'>
               <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
@@ -570,7 +570,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 onChange={(e) => setProxySettings(prev => ({ ...prev, enabled: e.target.checked }))}
                 className='sr-only peer'
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
             </label>
           </div>
 
@@ -585,16 +585,16 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                   value={proxySettings.proxyUrl}
                   onChange={(e) => setProxySettings(prev => ({ ...prev, proxyUrl: e.target.value }))}
                   placeholder='https://your-worker.workers.dev'
-                  className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100'
+                  className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100'
                 />
                 <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
                   默认地址：https://corsapi.smone.workers.dev（支持自定义部署）
                 </p>
               </div>
 
-              <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3'>
+              <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3'>
                 <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
-                  💡 功能说明
+                  功能说明
                 </h4>
                 <ul className='text-xs text-blue-800 dark:text-blue-300 space-y-1'>
                   <li>• 通过Cloudflare全球CDN加速视频源API访问</li>
@@ -606,7 +606,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
               <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3'>
                 <h4 className='text-sm font-semibold text-yellow-900 dark:text-yellow-300 mb-2'>
-                  ⚠️ 部署说明
+                  部署说明
                 </h4>
                 <p className='text-xs text-yellow-800 dark:text-yellow-300'>
                   如需自定义部署，请参考：<a href='https://github.com/SzeMeng76/CORSAPI' target='_blank' rel='noopener noreferrer' className='underline hover:text-yellow-600'>CORSAPI项目</a>
@@ -617,13 +617,13 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         </div>
 
         {/* URL示例 */}
-        <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4'>
+        <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
           <h3 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
             TVBox配置URL
           </h3>
           <div className='space-y-2'>
             {/* URL显示区域 */}
-            <div className='bg-white dark:bg-gray-800 px-3 py-2 rounded border overflow-x-auto'>
+            <div className='bg-white dark:bg-[#14161c] px-3 py-2 rounded border overflow-x-auto'>
               <code className='block text-sm text-gray-900 dark:text-gray-100 break-all leading-relaxed'>
                 {generateExampleURL()}
               </code>
@@ -636,7 +636,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                   navigator.clipboard.writeText(generateExampleURL());
                   showMessage('success', 'URL已复制到剪贴板');
                 }}
-                className='px-2 sm:px-4 py-2 text-xs sm:text-sm bg-blue-100 dark:bg-blue-800 hover:bg-blue-200 dark:hover:bg-blue-700 text-blue-700 dark:text-blue-300 rounded-lg flex items-center justify-center gap-1 sm:gap-2 transition-colors'
+                className='px-2 sm:px-4 py-2 text-xs sm:text-sm bg-blue-100 dark:bg-white/[0.08] hover:bg-blue-200 dark:hover:bg-blue-700 text-blue-700 dark:text-blue-300 rounded-lg flex items-center justify-center gap-1 sm:gap-2 transition-colors'
               >
                 <Copy className='h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0' />
                 <span className='truncate'>复制</span>
@@ -653,7 +653,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
               <button
                 onClick={handleDiagnose}
                 disabled={isDiagnosing}
-                className='px-2 sm:px-4 py-2 text-xs sm:text-sm bg-purple-100 dark:bg-purple-800 hover:bg-purple-200 dark:hover:bg-purple-700 disabled:opacity-50 text-purple-700 dark:text-purple-300 rounded-lg flex items-center justify-center gap-1 sm:gap-2 transition-colors'
+                className='px-2 sm:px-4 py-2 text-xs sm:text-sm bg-purple-100 dark:bg-white/[0.08] hover:bg-purple-200 dark:hover:bg-purple-700 disabled:opacity-50 text-purple-700 dark:text-white/75 rounded-lg flex items-center justify-center gap-1 sm:gap-2 transition-colors'
               >
                 <svg className='h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' />
@@ -664,7 +664,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
           </div>
           
           <p className='text-xs text-blue-700 dark:text-blue-400 mt-3'>
-            💡 在TVBox中导入此URL即可使用。Base64格式请在URL后添加 &format=base64
+            在TVBox中导入此URL即可使用。Base64格式请在URL后添加 &format=base64
           </p>
         </div>
 
@@ -672,7 +672,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         {diagnoseResult && (
           <div className={`border rounded-lg p-4 ${
             diagnoseResult.pass
-              ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800'
+              ? 'bg-green-50 dark:bg-white/[0.03] border-green-200 dark:border-white/[0.08]'
               : 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'
           }`}>
             <div className='flex items-center gap-2 mb-3'>
@@ -739,9 +739,9 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
               {/* 配置URL */}
               {diagnoseResult.configUrl && (
-                <div className='mt-3 pt-3 border-t border-gray-200 dark:border-gray-700'>
+                <div className='mt-3 pt-3 border-t border-gray-200 dark:border-white/[0.08]'>
                   <div className='text-gray-600 dark:text-gray-400 mb-1'>配置URL:</div>
-                  <div className='text-xs text-gray-900 dark:text-gray-100 break-all bg-white dark:bg-gray-800 p-2 rounded font-mono'>
+                  <div className='text-xs text-gray-900 dark:text-gray-100 break-all bg-white dark:bg-[#14161c] p-2 rounded font-mono'>
                     {diagnoseResult.configUrl}
                   </div>
                 </div>
@@ -749,9 +749,9 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
               {/* Spider 信息 */}
               {diagnoseResult.spider && (
-                <div className='mt-3 pt-3 border-t border-gray-200 dark:border-gray-700'>
+                <div className='mt-3 pt-3 border-t border-gray-200 dark:border-white/[0.08]'>
                   <div className='text-gray-600 dark:text-gray-400 mb-1'>Spider JAR:</div>
-                  <div className='text-xs text-gray-900 dark:text-gray-100 break-all bg-white dark:bg-gray-800 p-2 rounded'>
+                  <div className='text-xs text-gray-900 dark:text-gray-100 break-all bg-white dark:bg-[#14161c] p-2 rounded'>
                     {diagnoseResult.spider}
                   </div>
                   <div className='mt-2 space-y-1'>
@@ -795,7 +795,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
                   {/* Spider Jar 状态（新增）*/}
                   {((diagnoseResult as any).spider_url || (diagnoseResult as any).spider_md5) && (
-                    <div className='mt-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-xs'>
+                    <div className='mt-2 p-2 bg-blue-50 dark:bg-white/[0.03] rounded text-xs'>
                       <div className='font-medium text-blue-800 dark:text-blue-200 mb-1'>Spider Jar 状态:</div>
                       <div className='space-y-0.5 text-blue-700 dark:text-blue-300'>
                         {(diagnoseResult as any).spider_url && (
@@ -822,7 +822,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
                   {/* 备用代理地址（新增）*/}
                   {(diagnoseResult as any).spider_backup && (
-                    <div className='mt-2 p-2 bg-gray-50 dark:bg-gray-800 rounded text-xs'>
+                    <div className='mt-2 p-2 bg-gray-50 dark:bg-[#14161c] rounded text-xs'>
                       <div className='text-gray-600 dark:text-gray-400 mb-1'>备用代理地址:</div>
                       <div className='text-gray-900 dark:text-gray-100 break-all font-mono'>
                         {(diagnoseResult as any).spider_backup}
@@ -848,11 +848,11 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         )}
 
         {/* 自定义 JAR URL 配置 */}
-        <div className='bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-700 rounded-lg p-4'>
-          <h3 className='text-sm font-semibold text-purple-900 dark:text-purple-300 mb-2'>
-            🔧 自定义 Spider JAR URL
+        <div className='bg-gradient-to-r from-purple-50 to-pink-50 dark:from-white/[0.03] dark:to-white/[0.02] border border-purple-200 dark:border-purple-700 rounded-lg p-4'>
+          <h3 className='text-sm font-semibold text-purple-900 dark:text-white/75 mb-2'>
+            自定义 Spider JAR URL
           </h3>
-          <p className='text-xs text-purple-700 dark:text-purple-300 mb-3'>
+          <p className='text-xs text-purple-700 dark:text-white/75 mb-3'>
             配置自定义 JAR 文件地址（如上传到国内网盘），所有请求将通过本地代理处理
           </p>
 
@@ -863,7 +863,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 value={customJarUrl}
                 onChange={(e) => setCustomJarUrl(e.target.value)}
                 placeholder='https://your-cdn.com/custom_spider.jar'
-                className='flex-1 px-3 py-2 border border-purple-300 dark:border-purple-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500'
+                className='flex-1 px-3 py-2 border border-purple-300 dark:border-purple-600 rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500'
               />
               <button
                 type='button'
@@ -879,7 +879,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
             {jarTestResult && (
               <div className={`p-3 rounded-lg border ${
                 jarTestResult.success
-                  ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-700'
+                  ? 'bg-green-50 dark:bg-white/[0.03] border-green-200 dark:border-green-700'
                   : 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-700'
               }`}>
                 <div className='flex items-start gap-2 mb-2'>
@@ -894,7 +894,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                         ? 'text-green-900 dark:text-green-300'
                         : 'text-red-900 dark:text-red-300'
                     }`}>
-                      {jarTestResult.success ? '✅ 测试成功' : '❌ 测试失败'}
+                      {jarTestResult.success ? '测试成功' : '❌ 测试失败'}
                     </p>
                     {jarTestResult.success && (
                       <div className='mt-2 space-y-1 text-xs'>
@@ -911,7 +911,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                         <div className='flex justify-between'>
                           <span className='text-gray-600 dark:text-gray-400'>代理状态:</span>
                           <span className='font-semibold text-gray-900 dark:text-white'>
-                            {jarTestResult.spiderSuccess === 'true' ? '✅ 成功' : '⚠️ 降级'}
+                            {jarTestResult.spiderSuccess === 'true' ? '成功' : '降级'}
                           </span>
                         </div>
                       </div>
@@ -926,9 +926,9 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
               </div>
             )}
 
-            <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded p-3'>
+            <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-blue-700 rounded p-3'>
               <p className='text-xs text-blue-700 dark:text-blue-300'>
-                💡 <strong>提示：</strong>留空则使用默认 JAR 源。配置后，TVBox 将通过 <code className='bg-blue-100 dark:bg-blue-800 px-1 rounded'>/api/proxy/spider.jar?url=你的URL</code> 访问
+                <strong>提示：</strong>留空则使用默认 JAR 源。配置后，TVBox 将通过 <code className='bg-blue-100 dark:bg-white/[0.08] px-1 rounded'>/api/proxy/spider.jar?url=你的URL</code> 访问
               </p>
             </div>
           </div>

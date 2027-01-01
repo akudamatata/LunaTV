@@ -505,43 +505,31 @@ export default function SourceTestModule() {
   };
 
   return (
-    <div className='max-w-7xl mx-auto p-3 sm:p-4 space-y-4 sm:space-y-6'>
-      {/* 标题 */}
-      <div className='text-center'>
-        <h1 className='text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2'>
-          源检测工具
-        </h1>
-        <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400'>
-          测试各个源的搜索功能和响应速度，查看搜索结果质量
-        </p>
-      </div>
-
-      {/* 搜索控制 */}
-      <div className='bg-white dark:bg-gray-800 rounded-lg p-4 sm:p-6 shadow-sm'>
-        <div className='flex flex-col gap-3 sm:gap-4'>
+    <div className='space-y-5'>
+      {/* 搜索控制（扁平无套娃，去掉重复居中标题） */}
+      <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+        <div className='flex flex-col gap-3'>
           <div className='flex-1'>
-            <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
+            <label className='block text-xs font-medium text-gray-600 dark:text-white/65 mb-1.5'>
               搜索关键词
             </label>
             <div className='relative'>
-              <MagnifyingGlassIcon className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+              <MagnifyingGlassIcon className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-white/40' />
               <input
                 type='text'
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
                 placeholder='输入要搜索的内容...'
-                className='w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg 
-                         bg-white dark:bg-gray-700 text-gray-900 dark:text-white
-                         focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+                className='w-full pl-9 pr-4 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
               />
             </div>
           </div>
 
-          <div className='flex flex-col sm:flex-row items-stretch sm:items-end gap-3'>
-            <label className='flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 px-1'>
+          <div className='flex flex-wrap items-center justify-between gap-3'>
+            <label className='inline-flex items-center gap-2 text-xs text-gray-600 dark:text-white/70 cursor-pointer'>
               <input
                 type='checkbox'
-                className='w-4 h-4 rounded border-gray-300 dark:border-gray-600'
+                className='w-4 h-4 rounded border-black/20 dark:border-white/20 accent-sky-500'
                 checked={onlyEnabled}
                 onChange={(e) => setOnlyEnabled(e.target.checked)}
               />
@@ -553,14 +541,12 @@ export default function SourceTestModule() {
               disabled={
                 isTestingAll || !searchKeyword.trim() || sources.length === 0
               }
-              className='px-4 sm:px-6 py-2.5 sm:py-2 bg-green-600 text-white rounded-lg hover:bg-green-700
-                       disabled:bg-gray-400 disabled:cursor-not-allowed
-                       flex items-center justify-center gap-2 whitespace-nowrap transition-colors'
+              className='px-4 py-2 rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors'
             >
               {isTestingAll ? (
-                <ArrowPathIcon className='w-4 h-4 animate-spin' />
+                <ArrowPathIcon className='w-3.5 h-3.5 animate-spin' />
               ) : (
-                <PlayIcon className='w-4 h-4' />
+                <PlayIcon className='w-3.5 h-3.5' />
               )}
               测试所有源
             </button>
@@ -570,7 +556,7 @@ export default function SourceTestModule() {
 
       {/* 统计信息 */}
       {testResults.size > 0 && (
-        <div className='bg-white dark:bg-gray-800 rounded-lg p-4 sm:p-6 shadow-sm'>
+        <div className='bg-white dark:bg-[#14161c] rounded-lg p-4 sm:p-6 shadow-sm'>
           <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4'>
             测试统计
           </h3>
@@ -618,7 +604,7 @@ export default function SourceTestModule() {
           </div>
 
           {/* 详细统计 */}
-          <div className='mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-200 dark:border-gray-700'>
+          <div className='mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-200 dark:border-white/[0.08]'>
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6'>
               <div>
                 <h4 className='text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
@@ -663,20 +649,20 @@ export default function SourceTestModule() {
         </div>
       )}
 
-      {/* 源列表 */}
-      <div className='bg-white dark:bg-gray-800 rounded-lg p-4 sm:p-6 shadow-sm'>
-        <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4'>
-          <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-white'>
+      {/* 源列表（扁平无套娃） */}
+      <div className='space-y-3'>
+        <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
+          <h3 className='text-sm font-semibold text-gray-900 dark:text-white'>
             源列表 ({sources.length} 个源)
           </h3>
-          <div className='flex items-center gap-2 sm:gap-3 flex-wrap'>
-            <label className='text-xs sm:text-sm text-gray-600 dark:text-gray-300'>
+          <div className='flex items-center gap-2 flex-wrap'>
+            <label className='text-xs text-gray-500 dark:text-white/50'>
               排序
             </label>
             <select
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as any)}
-              className='text-xs sm:text-sm border border-gray-300 dark:border-gray-600 rounded-lg px-2 sm:px-3 py-1.5 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+              className='text-xs border border-black/[0.08] dark:border-white/[0.1] rounded-xl px-3 py-1.5 bg-white dark:bg-[#16181e] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
             >
               <option value='default'>默认顺序</option>
               <option value='status'>状态</option>
@@ -689,28 +675,26 @@ export default function SourceTestModule() {
               onClick={() =>
                 setSortOrder((p) => (p === 'asc' ? 'desc' : 'asc'))
               }
-              className='text-xs sm:text-sm px-2 sm:px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors'
+              className='text-xs px-3 py-1.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/80 hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors'
               title='切换升序/降序'
             >
-              {sortOrder === 'asc' ? '↑ 升序' : '↓ 降序'}
+              {sortOrder === 'asc' ? '升序' : '降序'}
             </button>
           </div>
         </div>
 
-        <div className='space-y-3'>
+        <div className='rounded-xl border border-black/[0.06] dark:border-white/[0.07] bg-black/[0.015] dark:bg-white/[0.02] divide-y divide-black/[0.05] dark:divide-white/[0.06] overflow-hidden'>
           {getSortedSources().map((source) => {
             const result = testResults.get(source.key);
             return (
               <div
                 key={source.key}
-                className={`border rounded-lg p-4 transition-all hover:shadow-md ${
-                  source.disabled
-                    ? 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-700'
+                className={`px-4 py-3 transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.03] ${
+                  source.disabled ? 'opacity-60' : ''
                 }`}
               >
                 <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
-                  <div className='flex items-center gap-3 flex-1'>
+                  <div className='flex items-center gap-3 flex-1 min-w-0'>
                     {getStatusIcon(
                       result?.status || 'pending',
                       source.disabled
@@ -718,16 +702,16 @@ export default function SourceTestModule() {
                     <div className='flex-1 min-w-0'>
                       <div className='flex items-center gap-2 flex-wrap'>
                         <span
-                          className={`font-medium ${
+                          className={`text-sm font-medium ${
                             source.disabled
-                              ? 'text-gray-500 dark:text-gray-400'
-                              : 'text-gray-900 dark:text-white'
+                              ? 'text-gray-500 dark:text-white/45'
+                              : 'text-gray-900 dark:text-white/90'
                           }`}
                         >
-                          {source.name}
+                          {String(source.name || source.key).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                         </span>
                         {source.disabled && (
-                          <span className='px-2 py-1 text-xs bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded'>
+                          <span className='px-2 py-1 text-xs bg-gray-200 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400 rounded'>
                             已禁用
                           </span>
                         )}
@@ -811,8 +795,8 @@ export default function SourceTestModule() {
                       onClick={() => toggleSource(source)}
                       className={`px-3 py-2 sm:py-1 text-sm rounded-lg transition-colors ${
                         source.disabled
-                          ? 'bg-green-600 hover:bg-green-700 text-white'
-                          : 'bg-red-600 hover:bg-red-700 text-white'
+                          ? 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold'
+                          : 'bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-500 dark:text-rose-400'
                       }`}
                     >
                       {source.disabled ? '启用' : '禁用'}
@@ -822,7 +806,7 @@ export default function SourceTestModule() {
 
                 {/* 移动端结果信息显示 */}
                 {result && (
-                  <div className='mt-3 pt-3 border-t border-gray-200 dark:border-gray-700 md:hidden'>
+                  <div className='mt-3 pt-3 border-t border-gray-200 dark:border-white/[0.08] md:hidden'>
                     <div className='flex items-center justify-between text-sm'>
                       <div className='text-gray-600 dark:text-gray-400'>
                         {result.responseTime && `响应时间: ${result.responseTime}ms`}
@@ -883,18 +867,18 @@ export default function SourceTestModule() {
 
             {/* 侧边抽屉 */}
             <div
-              className={`fixed inset-y-0 right-0 z-1000 w-full sm:w-3/4 md:w-2/3 lg:w-3/5 xl:w-1/2 bg-white dark:bg-gray-800 shadow-2xl transition-transform duration-300 ease-in-out flex flex-col ${
+              className={`fixed inset-y-0 right-0 z-1000 w-full sm:w-3/4 md:w-2/3 lg:w-3/5 xl:w-1/2 bg-white dark:bg-[#14161c] shadow-2xl transition-transform duration-300 ease-in-out flex flex-col ${
                 isDrawerAnimating ? 'translate-x-0' : 'translate-x-full'
               }`}
             >
               {/* 头部 */}
-              <div className='flex justify-between items-center p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 sticky top-0 z-10 shadow-sm'>
+              <div className='flex justify-between items-center p-4 sm:p-6 border-b border-gray-200 dark:border-white/[0.08] bg-white dark:bg-[#14161c] sticky top-0 z-10 shadow-sm'>
                 <div className='flex-1 min-w-0 mr-4'>
                   <div className='flex items-center gap-2'>
                     <h3 className='text-lg sm:text-xl font-semibold text-gray-900 dark:text-white'>
                       搜索结果
                     </h3>
-                    <span className='px-2 py-1 text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full'>
+                    <span className='px-2 py-1 text-xs font-medium bg-blue-100 dark:bg-white/[0.035] text-blue-600 dark:text-blue-400 rounded-full'>
                       {selectedResults.length}
                     </span>
                   </div>
@@ -912,7 +896,7 @@ export default function SourceTestModule() {
                 </div>
                 <button
                   onClick={handleCloseDrawer}
-                  className='shrink-0 p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors'
+                  className='shrink-0 p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded-lg transition-colors'
                   title='关闭 (ESC)'
                 >
                   <XMarkIcon className='w-6 h-6' />
@@ -920,7 +904,7 @@ export default function SourceTestModule() {
               </div>
 
               {/* 内容区域 */}
-              <div className='flex-1 overflow-y-auto p-4 sm:p-6 bg-gray-50 dark:bg-gray-900'>
+              <div className='flex-1 overflow-y-auto p-4 sm:p-6 bg-gray-50 dark:bg-[#0b0c10]'>
                 {selectedResults.length > 0 ? (
                   <div className='grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4'>
                     {selectedResults.map((result, index) => (

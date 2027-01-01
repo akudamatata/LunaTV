@@ -199,9 +199,9 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
   return (
     <div className='space-y-6'>
       {/* 标题和说明 */}
-      <div className='border-b border-gray-200 dark:border-gray-700 pb-4'>
+      <div className='border-b border-gray-200 dark:border-white/[0.08] pb-4'>
         <h2 className='text-xl font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2'>
-          <KeyRound className='w-5 h-5 text-purple-500' />
+          <KeyRound className='w-5 h-5 text-sky-400' />
           OIDC 登录配置
         </h2>
         <p className='mt-2 text-sm text-gray-600 dark:text-gray-400'>
@@ -210,12 +210,12 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
       </div>
 
       {/* 模式切换 */}
-      <div className='flex gap-2 p-1 bg-gray-100 dark:bg-gray-800 rounded-lg'>
+      <div className='flex gap-2 p-1 bg-gray-100 dark:bg-[#14161c] rounded-lg'>
         <button
           onClick={() => setMode('legacy')}
           className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
             mode === 'legacy'
-              ? 'bg-white dark:bg-gray-700 text-purple-600 dark:text-purple-400 shadow-sm'
+              ? 'bg-white dark:bg-white/[0.06] text-sky-500 dark:text-sky-400 shadow-sm'
               : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
           }`}
         >
@@ -225,7 +225,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           onClick={() => setMode('multi')}
           className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
             mode === 'multi'
-              ? 'bg-white dark:bg-gray-700 text-purple-600 dark:text-purple-400 shadow-sm'
+              ? 'bg-white dark:bg-white/[0.06] text-sky-500 dark:text-sky-400 shadow-sm'
               : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
           }`}
         >
@@ -262,7 +262,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
             {localProviders.map((provider) => (
               <div
                 key={provider.id}
-                className='flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700'
+                className='flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-gray-50 dark:bg-white/[0.025] rounded-lg border border-gray-200 dark:border-white/[0.08]'
               >
                 <div className='flex-1 min-w-0'>
                   <div className='flex items-center gap-2 flex-wrap'>
@@ -270,7 +270,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
                     <span className={`px-2 py-0.5 text-xs rounded-full whitespace-nowrap ${
                       provider.enabled
                         ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400'
-                        : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                        : 'bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-400'
                     }`}>
                       {provider.enabled ? '已启用' : '已禁用'}
                     </span>
@@ -282,7 +282,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
                 <div className='flex gap-2 self-end sm:self-auto'>
                   <button
                     onClick={() => setEditingProvider(provider)}
-                    className='p-2 text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors'
+                    className='p-2 text-sky-500 dark:text-sky-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors'
                     title='编辑'
                   >
                     <Edit2 className='w-4 h-4' />
@@ -302,7 +302,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           {/* 添加 Provider 按钮 */}
           <button
             onClick={handleAddProvider}
-            className='w-full py-2.5 sm:py-3 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm sm:text-base text-gray-600 dark:text-gray-400 hover:border-purple-500 dark:hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors flex items-center justify-center gap-2 font-medium'
+            className='w-full py-2.5 sm:py-3 border-2 border-dashed border-gray-300 dark:border-white/[0.1] rounded-lg text-sm sm:text-base text-gray-600 dark:text-gray-400 hover:border-purple-500 dark:hover:border-purple-400 hover:text-sky-500 dark:hover:text-purple-400 transition-colors flex items-center justify-center gap-2 font-medium'
           >
             <Plus className='w-4 h-4 sm:w-5 sm:h-5' />
             添加新 Provider
@@ -313,7 +313,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
         <div className='space-y-6'>
 
       {/* 配置提示 */}
-      <div className='bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3 md:p-4'>
+      <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3 md:p-4'>
         <div className='flex gap-2 md:gap-3'>
           <AlertCircle className='w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5' />
           <div className='text-xs md:text-sm text-blue-800 dark:text-blue-200 space-y-2 overflow-x-auto'>
@@ -329,14 +329,14 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
               <li className='break-all'><strong>自建 Keycloak</strong>: <span className='text-xs'>https://your-domain/realms/your-realm</span></li>
             </ul>
             <p className='text-xs text-blue-600 dark:text-blue-300 mt-2'>
-              💡 填写 Issuer URL 后点击"自动发现"可自动获取端点配置
+              填写 Issuer URL 后点击"自动发现"可自动获取端点配置
             </p>
           </div>
         </div>
       </div>
 
       {/* 启用OIDC登录 */}
-      <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg'>
+      <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-white/[0.025] rounded-lg'>
         <div>
           <label htmlFor='enableLogin' className='text-sm font-medium text-gray-900 dark:text-gray-100'>
             启用 OIDC 登录
@@ -349,7 +349,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           type='button'
           onClick={() => setLocalConfig({ ...localConfig, enabled: !localConfig.enabled })}
           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 ${
-            localConfig.enabled ? 'bg-purple-600' : 'bg-gray-200 dark:bg-gray-700'
+            localConfig.enabled ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
           }`}
         >
           <span
@@ -361,7 +361,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
       </div>
 
       {/* 启用OIDC注册 */}
-      <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg'>
+      <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-white/[0.025] rounded-lg'>
         <div>
           <label htmlFor='enableRegistration' className='text-sm font-medium text-gray-900 dark:text-gray-100'>
             启用 OIDC 注册
@@ -374,7 +374,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           type='button'
           onClick={() => setLocalConfig({ ...localConfig, enableRegistration: !localConfig.enableRegistration })}
           className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 ${
-            localConfig.enableRegistration ? 'bg-purple-600' : 'bg-gray-200 dark:bg-gray-700'
+            localConfig.enableRegistration ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
           }`}
         >
           <span
@@ -397,7 +397,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
             placeholder='https://accounts.google.com'
             value={localConfig.issuer || ''}
             onChange={(e) => setLocalConfig({ ...localConfig, issuer: e.target.value })}
-            className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+            className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent'
           />
           <button
             type='button'
@@ -426,7 +426,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='https://accounts.google.com/o/oauth2/v2/auth'
           value={localConfig.authorizationEndpoint || ''}
           onChange={(e) => setLocalConfig({ ...localConfig, authorizationEndpoint: e.target.value })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
       </div>
 
@@ -441,7 +441,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='https://oauth2.googleapis.com/token'
           value={localConfig.tokenEndpoint || ''}
           onChange={(e) => setLocalConfig({ ...localConfig, tokenEndpoint: e.target.value })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
       </div>
 
@@ -456,7 +456,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='https://openidconnect.googleapis.com/v1/userinfo'
           value={localConfig.userInfoEndpoint || ''}
           onChange={(e) => setLocalConfig({ ...localConfig, userInfoEndpoint: e.target.value })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
       </div>
 
@@ -471,7 +471,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='your-client-id.apps.googleusercontent.com'
           value={localConfig.clientId || ''}
           onChange={(e) => setLocalConfig({ ...localConfig, clientId: e.target.value })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
       </div>
 
@@ -486,7 +486,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='••••••••••••••••'
           value={localConfig.clientSecret || ''}
           onChange={(e) => setLocalConfig({ ...localConfig, clientSecret: e.target.value })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
       </div>
 
@@ -501,7 +501,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
             type='text'
             readOnly
             value={typeof window !== 'undefined' ? `${window.location.origin}/api/auth/oidc/callback` : ''}
-            className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 cursor-default'
+            className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-gray-50 dark:bg-[#0b0c10] text-gray-700 dark:text-gray-300 cursor-default'
           />
           <button
             type='button'
@@ -512,7 +512,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
                 setTimeout(() => setMessage(null), 2000);
               }
             }}
-            className='absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 text-xs bg-purple-600 hover:bg-purple-700 text-white rounded transition-colors'
+            className='absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 text-xs bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded transition-colors'
           >
             复制
           </button>
@@ -533,7 +533,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='使用 Google 登录'
           value={localConfig.buttonText || ''}
           onChange={(e) => setLocalConfig({ ...localConfig, buttonText: e.target.value })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
         <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
           自定义登录按钮显示的文字，留空则根据提供商自动识别
@@ -552,7 +552,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
           placeholder='0'
           value={localConfig.minTrustLevel || 0}
           onChange={(e) => setLocalConfig({ ...localConfig, minTrustLevel: parseInt(e.target.value) || 0 })}
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
         />
         <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
           仅对 LinuxDo 有效，0 表示不限制。其他提供商请保持为 0
@@ -566,7 +566,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
         <div
           className={`flex items-center gap-2 p-4 rounded-lg ${
             message.type === 'success'
-              ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
+              ? 'bg-green-50 dark:bg-white/[0.03] border border-green-200 dark:border-white/[0.08]'
               : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800'
           }`}
         >
@@ -588,7 +588,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
       )}
 
       {/* 保存按钮 */}
-      <div className='flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700'>
+      <div className='flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-white/[0.08]'>
         <button
           onClick={handleSave}
           disabled={saving || !hasChanges}
@@ -677,15 +677,15 @@ function ProviderEditModal({
         />
 
         {/* 模态框内容 */}
-        <div className='relative bg-white dark:bg-gray-800 rounded-t-2xl md:rounded-xl shadow-2xl w-full md:w-auto md:min-w-[600px] md:max-w-2xl max-h-[90vh] flex flex-col overflow-hidden'>
+        <div className='relative bg-white dark:bg-[#14161c] rounded-t-2xl md:rounded-xl shadow-2xl w-full md:w-auto md:min-w-[600px] md:max-w-2xl max-h-[90vh] flex flex-col overflow-hidden'>
         {/* Header - Fixed */}
-        <div className='flex items-center justify-between p-4 md:p-6 border-b border-gray-200 dark:border-gray-700 shrink-0'>
+        <div className='flex items-center justify-between p-4 md:p-6 border-b border-gray-200 dark:border-white/[0.08] shrink-0'>
           <h3 className='text-lg md:text-xl font-semibold text-gray-900 dark:text-gray-100'>
             {provider.name === '新 Provider' ? '添加 Provider' : '编辑 Provider'}
           </h3>
           <button
             onClick={onCancel}
-            className='p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors'
+            className='p-2 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded-lg transition-colors'
             aria-label='关闭'
           >
             <svg className='w-5 h-5 text-gray-500 dark:text-gray-400' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
@@ -706,27 +706,27 @@ function ProviderEditModal({
               type='text'
               value={localProvider.id}
               onChange={(e) => setLocalProvider({ ...localProvider, id: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='google, github, linuxdo, custom, etc.'
             />
             <div className='mt-1 text-xs text-gray-500 dark:text-gray-400 space-y-2'>
               <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-2'>
-                <p className='font-semibold text-yellow-800 dark:text-yellow-200'>⚠️ ID 规则说明：</p>
+                <p className='font-semibold text-yellow-800 dark:text-yellow-200'>ID 规则说明：</p>
               </div>
               <div>
                 <strong>已知提供商（显示专属logo）- 必须使用以下固定ID：</strong><br />
-                • Google: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>google</code><br />
-                • GitHub: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>github</code><br />
-                • Microsoft: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>microsoft</code><br />
-                • Facebook: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>facebook</code><br />
-                • 微信: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>wechat</code><br />
-                • Apple: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>apple</code><br />
-                • LinuxDo: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>linuxdo</code>
+                • Google: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>google</code><br />
+                • GitHub: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>github</code><br />
+                • Microsoft: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>microsoft</code><br />
+                • Facebook: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>facebook</code><br />
+                • 微信: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>wechat</code><br />
+                • Apple: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>apple</code><br />
+                • LinuxDo: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>linuxdo</code>
               </div>
               <div>
                 <strong>自定义OIDC提供商（显示通用图标）：</strong><br />
                 • 每个提供商必须有<strong>唯一的ID</strong><br />
-                • 示例: <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>authing</code>, <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>keycloak-1</code>, <code className='px-1 py-0.5 bg-gray-200 dark:bg-gray-700 rounded'>keycloak-2</code><br />
+                • 示例: <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>authing</code>, <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>keycloak-1</code>, <code className='px-1 py-0.5 bg-gray-200 dark:bg-white/[0.06] rounded'>keycloak-2</code><br />
                 • 如果有多个Keycloak等，每个都要不同的ID
               </div>
             </div>
@@ -741,13 +741,13 @@ function ProviderEditModal({
               type='text'
               value={localProvider.name}
               onChange={(e) => setLocalProvider({ ...localProvider, name: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='Google'
             />
           </div>
 
           {/* Enabled Toggle */}
-          <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg'>
+          <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-white/[0.025] rounded-lg'>
             <div>
               <label className='text-sm font-medium text-gray-900 dark:text-gray-100'>启用此 Provider</label>
               <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>开启后，登录页面将显示此 Provider</p>
@@ -756,7 +756,7 @@ function ProviderEditModal({
               type='button'
               onClick={() => setLocalProvider({ ...localProvider, enabled: !localProvider.enabled })}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 ${
-                localProvider.enabled ? 'bg-purple-600' : 'bg-gray-200 dark:bg-gray-700'
+                localProvider.enabled ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
               }`}
             >
               <span
@@ -768,7 +768,7 @@ function ProviderEditModal({
           </div>
 
           {/* Enable Registration Toggle */}
-          <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg'>
+          <div className='flex items-center justify-between p-4 bg-gray-50 dark:bg-white/[0.025] rounded-lg'>
             <div>
               <label className='text-sm font-medium text-gray-900 dark:text-gray-100'>允许注册</label>
               <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>允许通过此 Provider 自动注册新用户</p>
@@ -777,7 +777,7 @@ function ProviderEditModal({
               type='button'
               onClick={() => setLocalProvider({ ...localProvider, enableRegistration: !localProvider.enableRegistration })}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 ${
-                localProvider.enableRegistration ? 'bg-purple-600' : 'bg-gray-200 dark:bg-gray-700'
+                localProvider.enableRegistration ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
               }`}
             >
               <span
@@ -798,7 +798,7 @@ function ProviderEditModal({
                 type='text'
                 value={localProvider.issuer}
                 onChange={(e) => setLocalProvider({ ...localProvider, issuer: e.target.value })}
-                className='flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+                className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent'
                 placeholder='https://accounts.google.com'
               />
               <button
@@ -826,7 +826,7 @@ function ProviderEditModal({
               type='text'
               value={localProvider.authorizationEndpoint}
               onChange={(e) => setLocalProvider({ ...localProvider, authorizationEndpoint: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='https://accounts.google.com/o/oauth2/v2/auth'
             />
           </div>
@@ -840,7 +840,7 @@ function ProviderEditModal({
               type='text'
               value={localProvider.tokenEndpoint}
               onChange={(e) => setLocalProvider({ ...localProvider, tokenEndpoint: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='https://oauth2.googleapis.com/token'
             />
           </div>
@@ -855,7 +855,7 @@ function ProviderEditModal({
                 type='text'
                 value={localProvider.userInfoEndpoint}
                 onChange={(e) => setLocalProvider({ ...localProvider, userInfoEndpoint: e.target.value })}
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
                 placeholder='https://openidconnect.googleapis.com/v1/userinfo'
               />
             </div>
@@ -871,7 +871,7 @@ function ProviderEditModal({
                 type='text'
                 value={localProvider.jwksUri || ''}
                 onChange={(e) => setLocalProvider({ ...localProvider, jwksUri: e.target.value })}
-                className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
                 placeholder='https://appleid.apple.com/auth/keys'
               />
               <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
@@ -889,7 +889,7 @@ function ProviderEditModal({
               type='text'
               value={localProvider.clientId}
               onChange={(e) => setLocalProvider({ ...localProvider, clientId: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='your-client-id.apps.googleusercontent.com'
             />
           </div>
@@ -903,7 +903,7 @@ function ProviderEditModal({
               type='password'
               value={localProvider.clientSecret}
               onChange={(e) => setLocalProvider({ ...localProvider, clientSecret: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='••••••••••••••••'
             />
           </div>
@@ -918,7 +918,7 @@ function ProviderEditModal({
                 type='text'
                 readOnly
                 value={typeof window !== 'undefined' ? `${window.location.origin}/api/auth/oidc/callback` : ''}
-                className='w-full px-3 py-2 pr-16 sm:pr-20 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 text-xs sm:text-sm cursor-default'
+                className='w-full px-3 py-2 pr-16 sm:pr-20 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-gray-50 dark:bg-[#0b0c10] text-gray-700 dark:text-gray-300 text-xs sm:text-sm cursor-default'
               />
               <button
                 type='button'
@@ -929,7 +929,7 @@ function ProviderEditModal({
                     setTimeout(() => setMessage(null), 2000);
                   }
                 }}
-                className='absolute right-2 top-1/2 -translate-y-1/2 px-2 sm:px-3 py-1 text-xs bg-purple-600 hover:bg-purple-700 text-white rounded transition-colors'
+                className='absolute right-2 top-1/2 -translate-y-1/2 px-2 sm:px-3 py-1 text-xs bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded transition-colors'
               >
                 复制
               </button>
@@ -948,7 +948,7 @@ function ProviderEditModal({
               type='text'
               value={localProvider.buttonText}
               onChange={(e) => setLocalProvider({ ...localProvider, buttonText: e.target.value })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='使用 Google 登录'
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
@@ -966,7 +966,7 @@ function ProviderEditModal({
               min='0'
               value={localProvider.minTrustLevel}
               onChange={(e) => setLocalProvider({ ...localProvider, minTrustLevel: parseInt(e.target.value) || 0 })}
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-purple-500 focus:border-transparent'
               placeholder='0'
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
@@ -979,7 +979,7 @@ function ProviderEditModal({
             <div
               className={`flex items-center gap-2 p-4 rounded-lg ${
                 message.type === 'success'
-                  ? 'bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800'
+                  ? 'bg-green-50 dark:bg-white/[0.03] border border-green-200 dark:border-white/[0.08]'
                   : 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800'
               }`}
             >
@@ -1003,16 +1003,16 @@ function ProviderEditModal({
         </div>
 
         {/* Footer - Fixed */}
-        <div className='flex gap-3 p-4 md:p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 shrink-0'>
+        <div className='flex gap-3 p-4 md:p-6 border-t border-gray-200 dark:border-white/[0.08] bg-gray-50 dark:bg-white/[0.025] shrink-0'>
           <button
             onClick={onCancel}
-            className='flex-1 px-4 md:px-6 py-2.5 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-gray-100 rounded-lg font-medium transition-colors'
+            className='flex-1 px-4 md:px-6 py-2.5 bg-gray-200 hover:bg-gray-300 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-900 dark:text-gray-100 rounded-lg font-medium transition-colors'
           >
             取消
           </button>
           <button
             onClick={() => onSave(localProvider)}
-            className='flex-1 px-4 md:px-6 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2'
+            className='flex-1 px-4 md:px-6 py-2.5 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg font-medium transition-colors flex items-center justify-center gap-2'
           >
             <Save className='w-4 h-4' />
             保存
