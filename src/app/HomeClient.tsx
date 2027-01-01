@@ -1278,7 +1278,7 @@ function HomeClient({ initialConfig }: {
             <>
               {/* Hero Banner 全屏沉浸剧照（直抵顶部透明导航栏下方，首屏完整露出 Hero + 第一行） */}
               {state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 && (
-                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-4'>
+                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-0'>
                   <HeroBanner
                     items={heroBannerItemsWithLogos}
                     autoPlayInterval={8000}
