@@ -235,7 +235,7 @@ export default function ReleaseCalendarPage() {
         {/* 页面标题 */}
         <div className="mb-6">
           <div className="flex items-center gap-2.5 mb-1.5">
-            <Calendar className="w-6 h-6 text-sky-400" strokeWidth={1.75} />
+            <Calendar className="w-6 h-6 text-gray-500 dark:text-white/60" strokeWidth={1.75} />
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">影视上映日程</h1>
           </div>
           <p className="text-sm text-gray-500 dark:text-white/50">
@@ -958,21 +958,21 @@ export default function ReleaseCalendarPage() {
 
             {/* 分页导航 */}
             {totalPages > 1 && (
-              <div className="flex justify-center mt-8 space-x-2">
+              <div className="flex justify-center items-center mt-8 gap-2">
                 <button
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 disabled:opacity-50 transition-colors"
+                  className="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-white/85 hover:bg-black/[0.09] dark:hover:bg-white/[0.14] disabled:opacity-35 transition-colors"
                 >
                   上一页
                 </button>
-                <span className="px-4 py-2 text-gray-600 dark:text-gray-400">
-                  第 {currentPage} 页，共 {totalPages} 页
+                <span className="px-3 py-1.5 text-xs text-gray-500 dark:text-white/50 tabular-nums">
+                  {currentPage} / {totalPages}
                 </span>
                 <button
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="px-4 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-600 disabled:opacity-50 transition-colors"
+                  className="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-black/[0.05] dark:bg-white/[0.08] text-gray-700 dark:text-white/85 hover:bg-black/[0.09] dark:hover:bg-white/[0.14] disabled:opacity-35 transition-colors"
                 >
                   下一页
                 </button>

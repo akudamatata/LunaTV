@@ -1561,7 +1561,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   onChange={(e) =>
                     setNewUser((prev) => ({ ...prev, username: e.target.value }))
                   }
-                  className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+                  className='px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
                 />
                 <input
                   type='password'
@@ -1570,7 +1570,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   onChange={(e) =>
                     setNewUser((prev) => ({ ...prev, password: e.target.value }))
                   }
-                  className='px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+                  className='px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
                 />
               </div>
               <div>
@@ -1582,7 +1582,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   onChange={(e) =>
                     setNewUser((prev) => ({ ...prev, userGroup: e.target.value }))
                   }
-                  className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+                  className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
                 >
                   <option value=''>无用户组（无限制）</option>
                   {userGroups.map((group) => (
@@ -5555,7 +5555,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
           onChange={(e) =>
             setSiteSettings((prev) => ({ ...prev, SiteName: e.target.value }))
           }
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+          className="w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none"
         />
       </div>
 
@@ -5575,7 +5575,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             }))
           }
           rows={3}
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+          className="w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none"
         />
       </div>
 
@@ -5987,8 +5987,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               }
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 ${
                 cronSettings.enableAutoRefresh
-                  ? 'bg-green-600'
-                  : 'bg-gray-300 dark:bg-gray-600'
+                  ? 'bg-sky-500'
+                  : 'bg-black/15 dark:bg-white/15'
               }`}
             >
               <span
@@ -6019,7 +6019,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                 maxRecordsPerRun: Number(e.target.value),
               }))
             }
-            className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+            className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
           />
           <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
             限制每次 Cron 任务处理的记录数量，避免一次性请求过多。
@@ -6040,8 +6040,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               }
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 ${
                 cronSettings.onlyRefreshRecent
-                  ? 'bg-green-600'
-                  : 'bg-gray-300 dark:bg-gray-600'
+                  ? 'bg-sky-500'
+                  : 'bg-black/15 dark:bg-white/15'
               }`}
             >
               <span
@@ -6056,9 +6056,9 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
           </p>
         </div>
 
-        {/* 最近活跃天数 */}
+        {/* 最近活跃天数（与上方主输入框左侧对齐） */}
         {cronSettings.onlyRefreshRecent && (
-          <div className='mb-4 ml-4'>
+          <div className='mb-4'>
             <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
               最近活跃天数
             </label>
@@ -6073,7 +6073,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
                   recentDays: Number(e.target.value),
                 }))
               }
-              className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+              className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
             />
             <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
               定义"最近活跃"的天数范围，只更新此时间范围内的记录。
@@ -6095,8 +6095,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               }
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 ${
                 cronSettings.onlyRefreshOngoing
-                  ? 'bg-green-600'
-                  : 'bg-gray-300 dark:bg-gray-600'
+                  ? 'bg-sky-500'
+                  : 'bg-black/15 dark:bg-white/15'
               }`}
             >
               <span
@@ -6127,7 +6127,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               SearchDownstreamMaxPage: Number(e.target.value),
             }))
           }
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
         />
       </div>
 
@@ -6146,7 +6146,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               SiteInterfaceCacheTime: Number(e.target.value),
             }))
           }
-          className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+          className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
         />
       </div>
 
@@ -6302,7 +6302,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               setSiteSettings((prev) => ({ ...prev, TMDBApiKey: e.target.value }))
             }
             placeholder='请输入TMDB API Key'
-            className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+            className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
           />
           <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
             用于首页全屏高清剧照、片名透明 Logo 以及演员搜索。若已在容器环境变量中配置 <code>TMDB_API_KEY</code>，此处留空也会自动回退读取环境变量。
@@ -6319,7 +6319,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             onChange={(e) =>
               setSiteSettings((prev) => ({ ...prev, TMDBLanguage: e.target.value }))
             }
-            className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
+            className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
           >
             <option value='zh-CN'>中文（简体）</option>
             <option value='zh-TW'>中文（繁体）</option>

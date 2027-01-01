@@ -439,7 +439,7 @@ export default function TVBoxConfigPage() {
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <Tv className="w-6 h-6 text-sky-400" strokeWidth={1.75} />
+              <Tv className="w-6 h-6 text-gray-500 dark:text-white/60" strokeWidth={1.75} />
               <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
                 TVBox 配置
               </h1>
@@ -736,69 +736,69 @@ export default function TVBoxConfigPage() {
           </div>
         </div>
 
-        {/* 配置诊断 - 多标签页 */}
-        <div className="mb-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+        {/* 配置诊断 - 多标签页（统一深空灰玻璃） */}
+        <div className="mb-6 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] overflow-hidden">
           {/* 标签页头部 */}
-          <div className="border-b border-gray-200 dark:border-gray-700">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 pb-0">
+          <div className="border-b border-black/[0.06] dark:border-white/[0.07]">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-5 pb-3">
               <div className="flex items-center gap-2">
-                <Activity className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+                <Activity className="w-4 h-4 text-gray-500 dark:text-white/55" strokeWidth={1.75} />
+                <h2 className="text-base font-semibold tracking-tight text-gray-900 dark:text-white">
                   配置诊断
                 </h2>
               </div>
               <button
                 onClick={handleRefreshJar}
                 disabled={refreshingJar}
-                className="w-full sm:w-auto px-4 py-2 bg-green-500 hover:bg-green-600 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors text-sm"
+                className="w-full sm:w-auto px-3.5 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] disabled:opacity-40 text-gray-800 dark:text-white/85 font-medium transition-colors text-xs"
               >
                 {refreshingJar ? '刷新中...' : '刷新 JAR'}
               </button>
             </div>
 
             {/* 标签导航 */}
-            <div className="flex gap-2 px-4 overflow-x-auto scrollbar-hide">
+            <div className="flex gap-1 px-4 overflow-x-auto scrollbar-hide">
               <button
                 onClick={() => setActiveTab('basic')}
-                className={`flex-shrink-0 px-4 py-2 font-medium transition-colors border-b-2 whitespace-nowrap ${
+                className={`flex-shrink-0 px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors border-b-2 whitespace-nowrap ${
                   activeTab === 'basic'
-                    ? 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-400'
-                    : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-300'
+                    ? 'text-gray-900 dark:text-white border-sky-400'
+                    : 'text-gray-500 dark:text-white/45 border-transparent hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
                 基础诊断
               </button>
               <button
                 onClick={() => setActiveTab('smart-health')}
-                className={`flex-shrink-0 px-4 py-2 font-medium transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${
+                className={`flex-shrink-0 px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'smart-health'
-                    ? 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-400'
-                    : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-300'
+                    ? 'text-gray-900 dark:text-white border-sky-400'
+                    : 'text-gray-500 dark:text-white/45 border-transparent hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                <Heart className="w-4 h-4" />
+                <Heart className="w-3.5 h-3.5" strokeWidth={1.75} />
                 智能健康
               </button>
               <button
                 onClick={() => setActiveTab('jar-fix')}
-                className={`flex-shrink-0 px-4 py-2 font-medium transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${
+                className={`flex-shrink-0 px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'jar-fix'
-                    ? 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-400'
-                    : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-300'
+                    ? 'text-gray-900 dark:text-white border-sky-400'
+                    : 'text-gray-500 dark:text-white/45 border-transparent hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                <Wrench className="w-4 h-4" />
+                <Wrench className="w-3.5 h-3.5" strokeWidth={1.75} />
                 源修复
               </button>
               <button
                 onClick={() => setActiveTab('deep-diagnostic')}
-                className={`flex-shrink-0 px-4 py-2 font-medium transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${
+                className={`flex-shrink-0 px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors border-b-2 flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'deep-diagnostic'
-                    ? 'text-blue-600 dark:text-blue-400 border-blue-600 dark:border-blue-400'
-                    : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:hover:text-gray-300'
+                    ? 'text-gray-900 dark:text-white border-sky-400'
+                    : 'text-gray-500 dark:text-white/45 border-transparent hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                <Search className="w-4 h-4" />
+                <Search className="w-3.5 h-3.5" strokeWidth={1.75} />
                 深度诊断
               </button>
             </div>
@@ -816,7 +816,7 @@ export default function TVBoxConfigPage() {
                   <button
                     onClick={handleDiagnose}
                     disabled={diagnosing}
-                    className="w-full sm:w-auto px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex-shrink-0"
+                    className="w-full sm:w-auto px-4 py-2 bg-gray-900 hover:opacity-90 dark:bg-white dark:text-gray-950 disabled:opacity-40 text-white rounded-full font-medium transition-colors flex-shrink-0"
                   >
                     {diagnosing ? '诊断中...' : '开始诊断'}
                   </button>
@@ -1084,7 +1084,7 @@ export default function TVBoxConfigPage() {
                   <button
                     onClick={handleSmartHealthCheck}
                     disabled={smartHealthLoading}
-                    className="w-full sm:w-auto px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex-shrink-0"
+                    className="w-full sm:w-auto px-4 py-2 bg-gray-900 hover:opacity-90 dark:bg-white dark:text-gray-950 disabled:opacity-40 text-white rounded-full font-medium transition-colors flex-shrink-0"
                   >
                     {smartHealthLoading ? '检查中...' : '开始检查'}
                   </button>
@@ -1262,7 +1262,7 @@ export default function TVBoxConfigPage() {
                   <button
                     onClick={handleJarFix}
                     disabled={jarFixLoading}
-                    className="w-full sm:w-auto px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex-shrink-0"
+                    className="w-full sm:w-auto px-4 py-2 bg-gray-900 hover:opacity-90 dark:bg-white dark:text-gray-950 disabled:opacity-40 text-white rounded-full font-medium transition-colors flex-shrink-0"
                   >
                     {jarFixLoading ? '诊断中...' : '开始诊断'}
                   </button>
@@ -1491,7 +1491,7 @@ export default function TVBoxConfigPage() {
                   <button
                     onClick={handleDeepDiagnostic}
                     disabled={deepDiagnosticLoading}
-                    className="w-full sm:w-auto px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex-shrink-0"
+                    className="w-full sm:w-auto px-4 py-2 bg-gray-900 hover:opacity-90 dark:bg-white dark:text-gray-950 disabled:opacity-40 text-white rounded-full font-medium transition-colors flex-shrink-0"
                   >
                     {deepDiagnosticLoading ? '诊断中...' : '开始诊断'}
                   </button>
@@ -1792,11 +1792,11 @@ export default function TVBoxConfigPage() {
         </div>
 
         {/* 快速开始 */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+        <div className="rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 mb-5">
+          <h2 className="text-base font-semibold tracking-tight mb-3 text-gray-900 dark:text-white">
             快速开始
           </h2>
-          <ol className="text-sm text-gray-600 dark:text-gray-400 space-y-2 list-decimal list-inside">
+          <ol className="text-xs sm:text-sm text-gray-500 dark:text-white/55 space-y-2 list-decimal list-inside">
             <li>复制上方配置链接</li>
             <li>打开 TVBox → 设置 → 配置地址</li>
             <li>粘贴链接并确认导入</li>
@@ -1805,29 +1805,29 @@ export default function TVBoxConfigPage() {
         </div>
 
         {/* 核心特性 */}
-        <div className="bg-linear-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-6 mb-6 border border-blue-200 dark:border-blue-700">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+        <div className="rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 mb-5">
+          <h2 className="text-base font-semibold tracking-tight mb-4 text-gray-900 dark:text-white">
             核心特性
           </h2>
-          <div className="grid md:grid-cols-2 gap-4 text-sm">
+          <div className="grid md:grid-cols-2 gap-5 text-xs sm:text-sm">
             <div className="space-y-2">
-              <h3 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <Shield className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <h3 className="font-medium text-gray-900 dark:text-white flex items-center gap-2">
+                <Shield className="w-4 h-4 text-gray-400 dark:text-white/50" strokeWidth={1.75} />
                 智能 Spider 管理
               </h3>
-              <ul className="text-gray-600 dark:text-gray-400 space-y-1 ml-6">
-                <li>• 自动探测多源（国内CDN + GitHub）</li>
+              <ul className="text-gray-500 dark:text-white/50 space-y-1 ml-6">
+                <li>• 自动探测多源（国内 CDN + GitHub）</li>
                 <li>• 智能重试 + 失败源记录</li>
                 <li>• 动态缓存（成功 4h / 失败 10min）</li>
                 <li>• JAR 文件验证 + 真实 MD5</li>
               </ul>
             </div>
             <div className="space-y-2">
-              <h3 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                <Heart className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              <h3 className="font-medium text-gray-900 dark:text-white flex items-center gap-2">
+                <Heart className="w-4 h-4 text-gray-400 dark:text-white/50" strokeWidth={1.75} />
                 智能诊断系统
               </h3>
-              <ul className="text-gray-600 dark:text-gray-400 space-y-1 ml-6">
+              <ul className="text-gray-500 dark:text-white/50 space-y-1 ml-6">
                 <li>• 网络环境智能检测</li>
                 <li>• JAR 源健康评分</li>
                 <li>• 文件头验证 + MD5 校验</li>
@@ -1838,35 +1838,35 @@ export default function TVBoxConfigPage() {
         </div>
 
         {/* 常见问题 */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+        <div className="rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6">
+          <h2 className="text-base font-semibold tracking-tight mb-4 text-gray-900 dark:text-white">
             常见问题
           </h2>
-          <div className="space-y-4 text-sm">
+          <div className="space-y-3.5 text-xs sm:text-sm">
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Q: Spider JAR 加载失败怎么办？</h3>
-              <p className="text-gray-600 dark:text-gray-400">A: 依次使用"智能健康"→"源修复"→"深度诊断"，系统会自动检测问题并给出解决方案</p>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-0.5">Q: Spider JAR 加载失败怎么办？</h3>
+              <p className="text-gray-500 dark:text-white/50">A: 依次使用“智能健康”→“源修复”→“深度诊断”，系统会自动检测问题并给出解决方案</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Q: 各个诊断功能有什么区别？</h3>
-              <p className="text-gray-600 dark:text-gray-400">A: 基础诊断看配置信息、智能健康看整体状态、源修复给优化建议、深度诊断含文件验证和MD5校验</p>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-0.5">Q: 各个诊断功能有什么区别？</h3>
+              <p className="text-gray-500 dark:text-white/50">A: 基础诊断看配置信息、智能健康看整体状态、源修复给优化建议、深度诊断含文件验证和 MD5 校验</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Q: 源切换卡顿怎么办？</h3>
-              <p className="text-gray-600 dark:text-gray-400">A: 使用快速模式（移除超时配置，优化切换速度）</p>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-0.5">Q: 源切换卡顿怎么办？</h3>
+              <p className="text-gray-500 dark:text-white/50">A: 使用快速模式（移除超时配置，优化切换速度）</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Q: TVBox 报错或不兼容？</h3>
-              <p className="text-gray-600 dark:text-gray-400">A: 切换到精简模式（仅核心配置，提高兼容性）</p>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-0.5">Q: TVBox 报错或不兼容？</h3>
+              <p className="text-gray-500 dark:text-white/50">A: 切换到精简模式（仅核心配置，提高兼容性）</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Q: 如何更新配置？</h3>
-              <p className="text-gray-600 dark:text-gray-400">A: TVBox → 设置 → 配置地址 → 刷新，配置即时生效</p>
+              <h3 className="font-medium text-gray-900 dark:text-white mb-0.5">Q: 如何更新配置？</h3>
+              <p className="text-gray-500 dark:text-white/50">A: TVBox → 设置 → 配置地址 → 刷新，配置即时生效</p>
             </div>
             {securityConfig?.enableAuth && (
               <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Q: Token 认证相关？</h3>
-                <p className="text-gray-600 dark:text-gray-400">A: 配置链接已自动包含 Token，请勿泄露给他人</p>
+                <h3 className="font-medium text-gray-900 dark:text-white mb-0.5">Q: Token 认证相关？</h3>
+                <p className="text-gray-500 dark:text-white/50">A: 配置链接已自动包含 Token，请勿泄露给他人</p>
               </div>
             )}
           </div>

@@ -198,65 +198,50 @@ function LoginPageClient() {
   };
 
   return (
-    <div translate="no" className='fixed inset-0 z-50 flex items-center justify-center px-3 sm:px-4 py-8 sm:py-0 overflow-hidden bg-gradient-to-br from-purple-100 via-blue-50 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900'>
-      {/* Bing 每日壁纸背景 */}
+    <div translate="no" className='fixed inset-0 z-50 flex items-center justify-center px-4 py-8 overflow-hidden bg-[#09090b]'>
+      {/* TMDB 4K 影院剧照 / Bing UHD 高清背景（无紫雾模糊遮罩） */}
       {bingWallpaper && (
         <div
-          className='absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 animate-ken-burns'
+          className='absolute inset-0 bg-cover bg-[center_22%] bg-no-repeat transition-opacity duration-1000 contrast-[1.04] saturate-[1.06]'
           style={{ backgroundImage: `url(${bingWallpaper})` }}
         />
       )}
 
-      {/* 渐变叠加层 */}
-      <div className='absolute inset-0 bg-gradient-to-br from-purple-600/40 via-blue-600/30 to-pink-500/40 dark:from-purple-900/50 dark:via-blue-900/40 dark:to-pink-900/50' />
-      <div className='absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/30' />
+      {/* 克制影院暗角 */}
+      <div className='absolute inset-0 bg-black/45' />
+      <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/40' />
 
-      <div className='absolute top-3 right-3 sm:top-4 sm:right-4 z-20'>
+      <div className='absolute top-4 right-4 z-20'>
         <ThemeToggle />
       </div>
-      <div className='relative z-10 w-full max-w-md rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white/95 via-white/85 to-white/75 dark:from-zinc-900/95 dark:via-zinc-900/85 dark:to-zinc-900/75 backdrop-blur-2xl shadow-[0_20px_80px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_80px_rgba(0,0,0,0.6)] p-6 sm:p-10 border border-white/50 dark:border-zinc-700/50 animate-fade-in hover:shadow-[0_25px_100px_rgba(0,0,0,0.4)] transition-shadow duration-500'
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-        }}
-      >
-        {/* Fallback for browsers without backdrop-filter support */}
-        <style jsx>{`
-          @supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
-            div {
-              background-color: transparent !important;
-            }
-          }
-        `}</style>
-        {/* 装饰性光效 */}
-        <div className='absolute -top-20 -left-20 w-40 h-40 bg-gradient-to-br from-purple-400/30 to-pink-400/30 rounded-full blur-3xl animate-pulse' />
-        <div className='absolute -bottom-20 -right-20 w-40 h-40 bg-gradient-to-br from-blue-400/30 to-cyan-400/30 rounded-full blur-3xl animate-pulse' style={{ animationDelay: '1s' }} />
 
+      {/* Apple 极简深色毛玻璃登录卡 */}
+      <div className='relative z-10 w-full max-w-sm rounded-3xl bg-white/90 dark:bg-[#111216]/75 backdrop-blur-2xl shadow-2xl shadow-black/50 p-7 sm:p-8 border border-black/[0.08] dark:border-white/[0.12]'>
         {/* 标题区域 */}
-        <div className='text-center mb-6 sm:mb-8'>
-          <div className='inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 mb-3 sm:mb-4 rounded-xl sm:rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 shadow-lg shadow-green-500/50 dark:shadow-green-500/30'>
-            <Sparkles className='w-6 h-6 sm:w-8 sm:h-8 text-white' />
-          </div>
-          <h1 className='text-transparent bg-clip-text bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 dark:from-green-400 dark:via-emerald-400 dark:to-teal-400 tracking-tight text-3xl sm:text-4xl font-extrabold mb-2 drop-shadow-sm'>
+        <div className='text-center mb-7'>
+          <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
             {siteName}
           </h1>
-          <p className='text-gray-600 dark:text-gray-400 text-xs sm:text-sm font-medium'>欢迎回来，请登录您的账户</p>
+          <p className='mt-1.5 text-xs sm:text-sm text-gray-500 dark:text-white/50'>
+            欢迎回来，请登录您的账户
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className='space-y-4 sm:space-y-6'>
+        <form onSubmit={handleSubmit} className='space-y-4'>
           {shouldAskUsername && (
             <div className='group'>
-              <label htmlFor='username' className='block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2'>
+              <label htmlFor='username' className='block text-xs font-medium text-gray-600 dark:text-white/60 mb-1.5'>
                 用户名
               </label>
               <div className='relative'>
-                <div className='absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none'>
-                  <User className='h-4 w-4 sm:h-5 sm:w-5 text-gray-400 dark:text-gray-500 group-focus-within:text-green-500 transition-colors' />
+                <div className='absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none'>
+                  <User className='h-4 w-4 text-gray-400 dark:text-white/40 group-focus-within:text-sky-400 transition-colors' strokeWidth={1.75} />
                 </div>
                 <input
                   id='username'
                   type='text'
                   autoComplete='username'
-                  className='block w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3.5 rounded-lg sm:rounded-xl border-0 text-gray-900 dark:text-gray-100 shadow-sm ring-2 ring-white/60 dark:ring-white/10 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400 focus:outline-none text-sm sm:text-base bg-white/80 dark:bg-zinc-800/80 backdrop-blur transition-all duration-300 hover:shadow-md'
+                  className='block w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/35 focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500/50 focus:outline-none text-sm bg-black/[0.03] dark:bg-white/[0.06] transition-colors'
                   placeholder='请输入用户名'
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -266,18 +251,18 @@ function LoginPageClient() {
           )}
 
           <div className='group'>
-            <label htmlFor='password' className='block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2'>
+            <label htmlFor='password' className='block text-xs font-medium text-gray-600 dark:text-white/60 mb-1.5'>
               密码
             </label>
             <div className='relative'>
-              <div className='absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none'>
-                <Lock className='h-4 w-4 sm:h-5 sm:w-5 text-gray-400 dark:text-gray-500 group-focus-within:text-green-500 transition-colors' />
+              <div className='absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none'>
+                <Lock className='h-4 w-4 text-gray-400 dark:text-white/40 group-focus-within:text-sky-400 transition-colors' strokeWidth={1.75} />
               </div>
               <input
                 id='password'
                 type='password'
                 autoComplete='current-password'
-                className='block w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-3.5 rounded-lg sm:rounded-xl border-0 text-gray-900 dark:text-gray-100 shadow-sm ring-2 ring-white/60 dark:ring-white/10 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-green-500 dark:focus:ring-green-400 focus:outline-none text-sm sm:text-base bg-white/80 dark:bg-zinc-800/80 backdrop-blur transition-all duration-300 hover:shadow-md'
+                className='block w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.1] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/35 focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500/50 focus:outline-none text-sm bg-black/[0.03] dark:bg-white/[0.06] transition-colors'
                 placeholder='请输入访问密码'
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -286,39 +271,30 @@ function LoginPageClient() {
           </div>
 
           {error && (
-            <div role='alert' className='flex items-center gap-2 p-2.5 sm:p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 animate-shake-in'>
-              <AlertCircle className='h-4 w-4 text-red-600 dark:text-red-400 shrink-0' />
-              <p className='text-xs sm:text-sm text-red-600 dark:text-red-400'>{error}</p>
+            <div role='alert' className='flex items-center gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25'>
+              <AlertCircle className='h-4 w-4 text-rose-400 shrink-0' />
+              <p className='text-xs text-rose-400'>{error}</p>
             </div>
           )}
 
-          {/* 登录按钮 */}
+          {/* 主登录按钮（Apple 纯白反色胶囊） */}
           <button
             type='submit'
-            disabled={
-              !password || loading || (shouldAskUsername && !username)
-            }
-            className='group relative inline-flex w-full justify-center items-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 py-2.5 sm:py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-green-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-green-500/40 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-lg overflow-hidden active:scale-95'
+            disabled={!password || loading || (shouldAskUsername && !username)}
+            className='mt-2 inline-flex w-full justify-center items-center gap-2 rounded-full bg-gray-900 text-white dark:bg-white dark:text-gray-950 hover:opacity-90 py-2.5 text-sm font-medium transition-opacity disabled:cursor-not-allowed disabled:opacity-40 active:scale-[0.98]'
           >
-            <span className='absolute inset-0 w-full h-full bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000' />
-            <Lock className='h-4 w-4 sm:h-5 sm:w-5' />
-            {loading ? '登录中...' : '立即登录'}
+            {loading ? '登录中...' : '登录'}
           </button>
 
-          {/* 注册链接 - 仅在非 localStorage 模式下显示 */}
+          {/* 次要注册入口 */}
           {shouldAskUsername && (
-            <div className='mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-700'>
-              <p className='text-center text-gray-600 dark:text-gray-400 text-xs sm:text-sm mb-2.5 sm:mb-3'>
-                还没有账户？
-              </p>
+            <div className='pt-3 text-center'>
               <Link
                 href='/register'
                 prefetch={true}
-                className='group flex items-center justify-center gap-1.5 sm:gap-2 w-full px-4 sm:px-6 py-2 sm:py-2.5 rounded-lg bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-800/50 text-green-700 dark:text-green-400 text-xs sm:text-sm font-semibold hover:from-green-100 hover:to-emerald-100 dark:hover:from-green-900/30 dark:hover:to-emerald-900/30 hover:border-green-300 dark:hover:border-green-700 transition-all duration-300 hover:shadow-md hover:scale-[1.02] active:scale-100'
+                className='inline-flex items-center gap-1 text-xs text-gray-500 dark:text-white/45 hover:text-gray-900 dark:hover:text-white transition-colors'
               >
-                <UserPlus className='w-3.5 h-3.5 sm:w-4 sm:h-4' />
-                <span>立即注册</span>
-                <span className='inline-block transition-transform group-hover:translate-x-1'>→</span>
+                <span>还没有账户？立即注册</span>
               </Link>
             </div>
           )}

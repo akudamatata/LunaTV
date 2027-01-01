@@ -1,80 +1,84 @@
 import { NextResponse } from 'next/server';
+import { getConfig } from '@/lib/config';
+import { applyCorsProxy } from '@/lib/tmdb.client';
 
-// 使用 10 分钟缓存，平衡随机性和性能
-export const revalidate = 600; // 10 分钟
+export const runtime = 'nodejs';
+export const revalidate = 600;
 
 export async function GET() {
+  // 1. 优先使用 TMDB 本周热门电影原图 (original) 剧照，与影院首页风格统一
   try {
-    // 随机选择壁纸来源：70% Bing, 30% Lorem Picsum
-    const useBing = Math.random() < 0.7;
-
-    if (useBing) {
-      // Bing 随机壁纸（从过去 0-7 天中随机选择）
-      const randomIdx = Math.floor(Math.random() * 8);
-      const response = await fetch(
-        `https://www.bing.com/HPImageArchive.aspx?format=js&idx=${randomIdx}&n=1&mkt=zh-CN`,
-        {
-          // 使用 Next.js 缓存，10 分钟重新验证
-          next: { revalidate: 600 }
-        }
+    const config = await getConfig();
+    const apiKey = config.SiteConfig?.TMDBApiKey || process.env.TMDB_API_KEY;
+    if (apiKey) {
+      const res = await fetch(
+        applyCorsProxy(
+          `https://api.themoviedb.org/3/trending/movie/week?api_key=${apiKey}&language=zh-CN`,
+          config
+        ),
+        { next: { revalidate: 3600 }, signal: AbortSignal.timeout(5000) }
       );
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch Bing wallpaper');
-      }
-
-      const data = await response.json();
-
-      if (data.images && data.images[0]) {
-        const imageUrl = `https://www.bing.com${data.images[0].url}`;
-
-        return NextResponse.json({
-          url: imageUrl,
-          copyright: data.images[0].copyright,
-          title: data.images[0].title,
-          source: 'bing',
-        }, {
-          headers: {
-            'Cache-Control': 'public, max-age=600, s-maxage=600',
-            'CDN-Cache-Control': 'public, s-maxage=600',
-            'Vercel-CDN-Cache-Control': 'public, s-maxage=600',
-          },
-        });
+      if (res.ok) {
+        const data = await res.json();
+        const candidates = (data.results || []).filter(
+          (m: { backdrop_path?: string; vote_average?: number }) =>
+            Boolean(m.backdrop_path) && (m.vote_average || 0) >= 6.5
+        );
+        if (candidates.length > 0) {
+          const picked = candidates[Math.floor(Math.random() * Math.min(10, candidates.length))];
+          const imageUrl = applyCorsProxy(
+            `https://image.tmdb.org/t/p/original${picked.backdrop_path}`,
+            config
+          );
+          return NextResponse.json(
+            {
+              url: imageUrl,
+              title: picked.title || picked.original_title || 'Featured Cinema',
+              source: 'tmdb',
+            },
+            {
+              headers: {
+                'Cache-Control': 'public, max-age=600, s-maxage=600',
+              },
+            }
+          );
+        }
       }
     }
-
-    // 如果 Bing 失败或选择了 Lorem Picsum
-    // Lorem Picsum 随机壁纸（高质量，1920x1080）
-    const loremUrl = `https://picsum.photos/1920/1080?random=${Date.now()}`;
-
-    return NextResponse.json({
-      url: loremUrl,
-      copyright: 'Lorem Picsum - Free random images',
-      title: 'Random Photo',
-      source: 'picsum',
-    }, {
-      headers: {
-        'Cache-Control': 'public, max-age=600, s-maxage=600',
-        'CDN-Cache-Control': 'public, s-maxage=600',
-        'Vercel-CDN-Cache-Control': 'public, s-maxage=600',
-      },
-    });
   } catch (error) {
-    console.error('Error fetching wallpaper:', error);
-
-    // 如果出错，返回 Lorem Picsum 作为备用
-    const loremUrl = `https://picsum.photos/1920/1080?random=${Date.now()}`;
-    return NextResponse.json({
-      url: loremUrl,
-      copyright: 'Lorem Picsum - Free random images',
-      title: 'Random Photo',
-      source: 'picsum',
-    }, {
-      headers: {
-        'Cache-Control': 'public, max-age=600, s-maxage=600',
-        'CDN-Cache-Control': 'public, s-maxage=600',
-        'Vercel-CDN-Cache-Control': 'public, s-maxage=600',
-      },
-    });
+    console.warn('TMDB login wallpaper fallback to Bing UHD:', error);
   }
+
+  // 2. 兜底：微软 Bing 4K UHD 原图（移除低清 Picsum）
+  try {
+    const randomIdx = Math.floor(Math.random() * 8);
+    const response = await fetch(
+      `https://www.bing.com/HPImageArchive.aspx?format=js&idx=${randomIdx}&n=1&mkt=zh-CN`,
+      { next: { revalidate: 600 }, signal: AbortSignal.timeout(5000) }
+    );
+    if (response.ok) {
+      const data = await response.json();
+      if (data.images && data.images[0]) {
+        const rawUrl: string = data.images[0].url;
+        const uhdUrl = rawUrl.replace('_1920x1080.jpg', '_UHD.jpg');
+        return NextResponse.json(
+          {
+            url: `https://www.bing.com${uhdUrl}`,
+            copyright: data.images[0].copyright,
+            title: data.images[0].title,
+            source: 'bing-uhd',
+          },
+          {
+            headers: {
+              'Cache-Control': 'public, max-age=600, s-maxage=600',
+            },
+          }
+        );
+      }
+    }
+  } catch (error) {
+    console.error('Error fetching Bing UHD wallpaper:', error);
+  }
+
+  return NextResponse.json({ url: '', source: 'none' });
 }

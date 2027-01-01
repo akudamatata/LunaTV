@@ -252,8 +252,8 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
         style={{ touchAction: 'none' }}
       />
 
-      {/* 设置面板（macOS System Settings 双栏弹窗） */}
-      <div className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-3xl h-[min(580px,86vh)] bg-white/97 dark:bg-[#131418]/96 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] shadow-2xl z-1001 flex flex-col overflow-hidden'>
+      {/* 设置面板（macOS System Settings 双栏弹窗，一屏完整展示无滚动条） */}
+      <div className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-3xl h-[min(650px,90vh)] bg-white/97 dark:bg-[#131418]/96 rounded-2xl border border-black/[0.06] dark:border-white/[0.08] shadow-2xl z-1001 flex flex-col overflow-hidden'>
         {/* 顶部标题栏 */}
         <div className='flex items-center justify-between px-5 py-3.5 border-b border-black/[0.06] dark:border-white/[0.07] shrink-0'>
           <div className='flex items-center gap-3'>
@@ -308,7 +308,7 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
 
           {/* 右侧内容区 */}
           <div
-            className='flex-1 p-5 overflow-y-auto'
+            className='flex-1 p-4 sm:p-5 overflow-y-auto'
             data-panel-content
             style={{ touchAction: 'pan-y', overscrollBehavior: 'contain' }}
           >
@@ -539,7 +539,7 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
             )}
 
             {activeTab === 'playback' && (
-              <div className='space-y-4'>
+              <div className='space-y-3'>
                 {/* 播放缓冲优化 */}
                 <div className='p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.07] space-y-3'>
                   <div>

@@ -5883,22 +5883,25 @@ function PlayPageClient() {
             <div className='absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black' />
           </div>
         )}
-        {/* 第一行：影片标题（小屏幕用，大屏幕在 PlayInfoPanel 里） */}
-        <div className='py-1 lg:hidden'>
-          <h1 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
-            {videoTitle || '影片标题'}
+        {/* 顶部紧凑影院信息条（左：片名/集数/来源，右：磁力/收起选集 — 消除上方 37px 死黑空带） */}
+        <div className='flex items-center justify-between gap-3'>
+          <div className='flex items-center gap-2 min-w-0'>
+            <h1 className='text-base sm:text-lg font-semibold tracking-tight text-gray-900 dark:text-white truncate'>
+              {tmdbData?.title || videoTitle || '影片标题'}
+            </h1>
             {totalEpisodes > 1 && (
-              <span className='text-gray-500 dark:text-gray-400'>
-                {` > ${detail?.episodes_titles?.[currentEpisodeIndex] || `第 ${currentEpisodeIndex + 1} 集`}`}
+              <span className='text-xs text-gray-500 dark:text-white/50 truncate shrink-0'>
+                {detail?.episodes_titles?.[currentEpisodeIndex] || `第 ${currentEpisodeIndex + 1} 集`}
               </span>
             )}
-          </h1>
-        </div>
-        {/* 第二行：播放器和选集 */}
-        <div className='space-y-2'>
-          {/* 折叠控制 */}
-          <div className='flex justify-end items-center gap-2 sm:gap-3'>
-            {/* 动漫磁力搜索按钮 */}
+            {detail?.source_name && (
+              <span className='hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] bg-black/[0.05] dark:bg-white/[0.07] text-gray-600 dark:text-white/60 shrink-0'>
+                {String(detail.source_name).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
+              </span>
+            )}
+          </div>
+
+          <div className='flex items-center gap-2 shrink-0'>
             {videoTitle && (() => {
               const typeName = detail?.type_name?.toLowerCase() || '';
               const isAnime = typeName.includes('动漫') ||
@@ -5913,32 +5916,31 @@ function PlayPageClient() {
                     setShowResourceModal(true);
                     setAcgTriggerSearch(prev => !prev);
                   }}
-                  className='inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-white/[0.08] dark:text-gray-200 dark:hover:bg-white/[0.14] border border-gray-200/70 dark:border-white/10 transition-colors'
+                  className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full bg-black/[0.05] text-gray-700 hover:bg-black/[0.09] dark:bg-white/[0.07] dark:text-white/80 dark:hover:bg-white/[0.12] border border-black/[0.06] dark:border-white/[0.09] transition-colors'
                 >
                   动漫磁力
                 </button>
               ) : null;
             })()}
 
-            {/* 折叠控制按钮 - 仅在 lg 及以上屏幕显示 */}
             <CollapseButton
               isCollapsed={isEpisodeSelectorCollapsed}
               onToggle={() => setIsEpisodeSelectorCollapsed(!isEpisodeSelectorCollapsed)}
             />
           </div>
+        </div>
 
-          <div
-            className={`grid gap-4 lg:h-[560px] xl:h-[680px] 2xl:h-[780px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isEpisodeSelectorCollapsed
+        {/* 一体化 16:9 影院舞台（播放器 + 右侧选集在同一圆角容器内，仅 1px 细线分隔，零黑边、零割裂缝） */}
+        <div
+          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-[#0b0c10] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl shadow-black/40 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isEpisodeSelectorCollapsed
               ? 'grid-cols-1'
-              : 'grid-cols-1 md:grid-cols-4'
-              }`}
-          >
-            {/* 播放器（Selene 沉浸无框风格） */}
-            <div
-              className={`h-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-2xl overflow-hidden bg-black shadow-2xl shadow-black/40 border border-gray-200/50 dark:border-white/[0.06] ${isEpisodeSelectorCollapsed ? 'col-span-1' : 'md:col-span-3'
-                }`}
-            >
-              <div className='relative w-full h-[300px] lg:h-full'>
+              : 'grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px]'
+          }`}
+        >
+          {/* 左侧 16:9 播放器 */}
+          <div className='h-full bg-black overflow-hidden'>
+            <div className='relative w-full aspect-video lg:aspect-auto lg:h-full'>
                 <div
                   ref={artRef}
                   className='bg-black w-full h-full overflow-hidden'
@@ -6066,7 +6068,6 @@ function PlayPageClient() {
               />
             </div>
           </div>
-        </div>
 
         {/* 详情展示 */}
         <PlayInfoPanel

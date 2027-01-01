@@ -438,7 +438,7 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
   );
 
   return (
-    <div className='md:ml-2 p-3.5 sm:p-4 h-full rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] flex flex-col border border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
+    <div className='p-3.5 sm:p-4 h-full bg-white dark:bg-[#0e1015] flex flex-col border-t lg:border-t-0 lg:border-l border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
       {/* 顶部 Apple Segmented Control（选集 | 换源） */}
       <div className='flex items-center p-1 mb-3 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] shrink-0'>
         {totalEpisodes > 1 && (
@@ -693,175 +693,86 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                     return (
                       <div
                         key={`${source.source}-${source.id}`}
-                        onClick={() =>
-                          !isCurrentSource && handleSourceClick(source)
-                        }
-                        className={`group flex items-start gap-2.5 px-3 py-2.5 rounded-xl transition-colors select-none duration-200 relative overflow-hidden active:scale-[0.99] ${
+                        onClick={() => !isCurrentSource && handleSourceClick(source)}
+                        className={`group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl transition-colors select-none duration-150 ${
                           isCurrentSource
-                            ? 'bg-sky-500/[0.1] border border-sky-500/45'
-                            : 'bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] cursor-pointer border border-black/[0.05] dark:border-white/[0.07]'
+                            ? 'bg-sky-500/[0.1] border border-sky-500/40'
+                            : 'bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] cursor-pointer border border-black/[0.05] dark:border-white/[0.06]'
                         }`}
                       >
-                        {/* 当前源标记 */}
-                        {isCurrentSource && (
-                          <div className='absolute top-2.5 right-2.5 z-10'>
-                            <span className='inline-flex items-center gap-1 bg-sky-500/15 text-sky-500 dark:text-sky-400 border border-sky-400/25 text-[10px] px-2 py-0.5 rounded-full font-medium'>
-                              <span className='w-1.5 h-1.5 rounded-full bg-sky-400' />
-                              当前源
+                        {/* 左侧：干净片源名称为主标题（去掉重复海报与重复剧名） */}
+                        <div className='min-w-0 flex-1'>
+                          <div className='flex items-center gap-2 min-w-0'>
+                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isCurrentSource ? 'bg-sky-400' : 'bg-gray-300 dark:bg-white/25'}`} />
+                            <span className='text-sm font-medium text-gray-900 dark:text-white/90 truncate'>
+                              {String(source.source_name || source.source).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                             </span>
-                          </div>
-                        )}
-
-                        {/* 悬浮光效 */}
-                        {!isCurrentSource && (
-                          <div className='absolute inset-0 bg-linear-to-r from-transparent via-white/0 to-transparent group-hover:via-white/30 dark:group-hover:via-white/5 transition-all duration-500 pointer-events-none'></div>
-                        )}
-
-                        {/* 封面 */}
-                        <div className='shrink-0 w-10 h-16 sm:w-12 sm:h-20 bg-linear-to-br from-gray-300 to-gray-200 dark:from-gray-600 dark:to-gray-700 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-all duration-200'>
-                          {source.episodes && source.episodes.length > 0 && (
-                            <img
-                              src={processImageUrl(source.poster)}
-                              alt={source.title}
-                              className='w-full h-full object-cover'
-                              onError={(e) => {
-                                const target = e.target as HTMLImageElement;
-                                target.style.display = 'none';
-                              }}
-                            />
-                          )}
-                        </div>
-
-                        {/* 信息区域 */}
-                        <div className='flex-1 min-w-0 flex flex-col justify-between h-16 sm:h-20 relative'>
-                          {/* 标题 - 顶部 */}
-                          <div className='flex items-start gap-2 sm:gap-3 h-5 sm:h-6'>
-                            <div className='flex-1 min-w-0 relative group/title'>
-                              <h3 className='font-medium text-sm sm:text-base truncate text-gray-900 dark:text-gray-100 leading-none'>
-                                {source.title}
-                              </h3>
-                              {/* 标题级别的 tooltip - 第一个元素不显示 */}
-                              {index !== 0 && (
-                                <div className='absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-1 bg-gray-800 text-white text-xs rounded-md shadow-lg opacity-0 invisible group-hover/title:opacity-100 group-hover/title:visible transition-all duration-200 ease-out delay-100 whitespace-nowrap z-500 pointer-events-none'>
-                                  {source.title}
-                                  <div className='absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-800'></div>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* 源名称和集数信息 - 垂直居中 */}
-                          <div className='flex items-center justify-between gap-2'>
-                            <span className='text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 border border-gray-500/60 rounded text-gray-700 dark:text-gray-300'>
-                              {source.source_name}
-                            </span>
-                            {source.episodes.length > 1 && (
-                              <span className='text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 font-medium'>
-                                {source.episodes.length} 集
+                            {isCurrentSource && (
+                              <span className='px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-sky-500/15 text-sky-500 dark:text-sky-400 shrink-0'>
+                                当前
                               </span>
                             )}
                           </div>
-
-                          {/* 网络信息 - 底部 */}
-                          <div className='flex items-end h-5 sm:h-6'>
+                          <div className='mt-0.5 pl-3.5 flex items-center gap-2 text-[11px] text-gray-500 dark:text-white/45 tabular-nums'>
+                            {source.episodes.length > 1 && <span>{source.episodes.length} 集</span>}
                             {(() => {
                               const sourceKey = `${source.source}-${source.id}`;
                               const videoInfo = videoInfoMap.get(sourceKey);
                               const isTesting = testingSourceKeys.has(sourceKey);
-
-                              if (isTesting) {
+                              if (isTesting) return <span className='text-sky-400'>测速中...</span>;
+                              if (videoInfo?.hasError || videoInfo?.status === 'failed') {
+                                return <span className='text-rose-400'>不可用</span>;
+                              }
+                              if (videoInfo && !videoInfo.hasError) {
                                 return (
-                                  <div className='text-blue-600 dark:text-blue-400 font-medium text-[10px] sm:text-xs animate-pulse'>
-                                    正在测速...
-                                  </div>
+                                  <>
+                                    {videoInfo.loadSpeed && videoInfo.loadSpeed !== '未知' && (
+                                      <span className='text-emerald-400/90'>{videoInfo.loadSpeed}</span>
+                                    )}
+                                    {videoInfo.pingTime > 0 && (
+                                      <span>{videoInfo.pingTime}ms</span>
+                                    )}
+                                  </>
                                 );
                               }
-
-                              if (videoInfo) {
-                                if (videoInfo.hasError || videoInfo.status === 'failed') {
-                                  return (
-                                    <div className='text-red-500/90 dark:text-red-400 font-medium text-[10px] sm:text-xs' title={videoInfo.message}>
-                                      {videoInfo.message || '测速失败'}
-                                    </div>
-                                  );
-                                } else if (!videoInfo.hasError) {
-                                  return (
-                                    <div className='flex items-end gap-2 sm:gap-3'>
-                                      <div className='text-green-600 dark:text-green-400 font-medium text-[10px] sm:text-xs'>
-                                        {videoInfo.loadSpeed}
-                                      </div>
-                                      <div className='text-orange-600 dark:text-orange-400 font-medium text-[10px] sm:text-xs'>
-                                        {videoInfo.pingTime}ms
-                                      </div>
-                                    </div>
-                                  );
-                                }
-                              }
-
                               return null;
                             })()}
                           </div>
+                        </div>
 
-                          {/* 质量徽章 - 右下角绝对定位 */}
+                        {/* 右侧：清晰度 / 连通状态微标 */}
+                        <div className='shrink-0'>
                           {(() => {
                             const sourceKey = `${source.source}-${source.id}`;
                             const videoInfo = videoInfoMap.get(sourceKey);
                             const isTesting = testingSourceKeys.has(sourceKey);
-
-                            // 正在测试中
                             if (isTesting) {
-                              return (
-                                <div className='absolute bottom-0 right-0 flex items-center gap-1 bg-blue-500/10 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded text-xs shrink-0'>
-                                  <RefreshCw className='w-3 h-3 animate-spin' />
-                                  <span>检测中</span>
-                                </div>
-                              );
+                              return <RefreshCw className='w-3.5 h-3.5 animate-spin text-sky-400' />;
                             }
-
                             if (videoInfo) {
                               if (videoInfo.hasError || videoInfo.status === 'failed') {
                                 return (
-                                  <div className='absolute bottom-0 right-0 bg-red-500/10 dark:bg-red-400/20 text-red-600 dark:text-red-400 px-2 py-0.5 rounded text-xs shrink-0 min-w-[60px] text-center'>
-                                    检测失败
-                                  </div>
+                                  <span className='px-2 py-0.5 rounded-full text-[10px] bg-rose-500/10 text-rose-400'>
+                                    失败
+                                  </span>
                                 );
-                              } else if (videoInfo.quality !== '未知') {
-                                // 根据分辨率设置不同颜色和图标
-                                const is4K = videoInfo.quality === '4K';
-                                const is2K = videoInfo.quality === '2K';
-                                const is1080p = videoInfo.quality === '1080p';
-                                const is720p = videoInfo.quality === '720p';
-
-                                let bgColor = 'bg-gray-500/10 dark:bg-gray-400/20';
-                                let textColor = 'text-gray-600 dark:text-gray-400';
-
-                                if (is4K || is2K) {
-                                  bgColor = 'bg-purple-500/10 dark:bg-purple-400/20';
-                                  textColor = 'text-purple-600 dark:text-purple-400';
-                                } else if (is1080p || is720p) {
-                                  bgColor = 'bg-green-500/10 dark:bg-green-400/20';
-                                  textColor = 'text-green-600 dark:text-green-400';
-                                } else if (videoInfo.quality === '480p' || videoInfo.quality === 'SD') {
-                                  bgColor = 'bg-yellow-500/10 dark:bg-yellow-400/20';
-                                  textColor = 'text-yellow-600 dark:text-yellow-400';
-                                }
-
+                              }
+                              if (videoInfo.quality && videoInfo.quality !== '未知') {
                                 return (
-                                  <div className={`absolute bottom-0 right-0 flex items-center gap-1 ${bgColor} ${textColor} px-2 py-0.5 rounded text-xs shrink-0 font-semibold`}>
-                                    <Wifi className='w-3 h-3' />
-                                    <span>{videoInfo.quality}</span>
-                                  </div>
+                                  <span className='px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/[0.06] dark:bg-white/[0.08] text-gray-700 dark:text-white/80 tabular-nums'>
+                                    {videoInfo.quality}
+                                  </span>
                                 );
-                              } else if (videoInfo.status === 'ok' || videoInfo.playable) {
+                              }
+                              if (videoInfo.status === 'ok' || videoInfo.playable) {
                                 return (
-                                  <div className='absolute bottom-0 right-0 flex items-center gap-1 bg-green-500/10 dark:bg-green-400/20 text-green-600 dark:text-green-400 px-2 py-0.5 rounded text-xs shrink-0'>
-                                    <Wifi className='w-3 h-3' />
-                                    <span>已连通</span>
-                                  </div>
+                                  <span className='inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-400'>
+                                    <Wifi className='w-2.5 h-2.5' />
+                                    可用
+                                  </span>
                                 );
                               }
                             }
-
                             return null;
                           })()}
                         </div>

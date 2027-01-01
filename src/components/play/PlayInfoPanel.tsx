@@ -101,113 +101,93 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
   const episodeText = totalEpisodes > 1 ? (episodeName || `第 ${currentEpisodeIndex + 1} 集`) : null;
 
   return (
-    <div className="rounded-2xl overflow-hidden bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
+    <div className="pt-2 space-y-5">
+      {/* ── 无框影院详情头（左竖版海报 + 右 Logo/单行元数据/唯一简介/收藏，彻底去重去割裂） ── */}
+      <section className="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
+        {posterUrl && (
+          <div className="hidden sm:block w-28 md:w-32 shrink-0 overflow-hidden rounded-xl border border-black/[0.08] dark:border-white/[0.1] shadow-lg">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={posterUrl} alt={title} className="w-full aspect-[2/3] object-cover" />
+          </div>
+        )}
 
-      {/* ── 紧凑影院头图（告别 620px 重复超大 Hero） ── */}
-      {bgUrl && (
-        <section className="relative overflow-hidden min-h-[240px] sm:min-h-[280px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={bgUrl} alt={title}
-            className="absolute inset-0 w-full h-full object-cover object-[50%_22%]" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-black/45 to-transparent" />
-
-          {/* 右下角竖版海报 */}
-          {posterUrl && (
-            <div className="hidden lg:block absolute bottom-4 right-5 w-24 xl:w-28 overflow-hidden rounded-xl border border-white/15 shadow-2xl z-10">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={posterUrl} alt={title} className="w-full aspect-[2/3] object-cover" />
-            </div>
+        <div className="flex-1 min-w-0 space-y-3">
+          {/* 标题 / TMDB Logo */}
+          {tmdbLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={tmdbLogo}
+              alt={title}
+              className="max-h-12 sm:max-h-16 w-auto max-w-[70%] object-contain"
+            />
+          ) : (
+            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-gray-900 dark:text-white leading-tight">
+              {title}
+            </h2>
           )}
 
-          {/* 内容区 — 右边留出海报宽度 */}
-          <div className="relative z-10 flex flex-col justify-end gap-2.5 p-5 sm:p-6 min-h-[240px] sm:min-h-[280px] lg:pr-36 xl:pr-40">
-
-            {/* 标签行（克制毛玻璃微标） */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {sourceName && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15">
-                  {String(sourceName).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
-                </span>
-              )}
-              {(detail?.year || year) && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15 tabular-nums">
-                  {detail?.year || year}
-                </span>
-              )}
-              {displayRating && displayRating > 0 && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-amber-400 border border-white/15 font-medium tabular-nums">
-                  ★ {displayRating.toFixed(1)}
-                </span>
-              )}
-              {bangumiDetails?.rating?.score && !tmdbRating && parseFloat(bangumiDetails.rating.score) > 0 && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-amber-400 border border-white/15 font-medium tabular-nums">
-                  ★ {parseFloat(bangumiDetails.rating.score).toFixed(1)}
-                </span>
-              )}
-              {detail?.class && String(detail.class) !== '0' && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15">
-                  {detail.class}
-                </span>
-              )}
-              {episodeText && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15">
-                  {episodeText}
-                </span>
-              )}
-              {tmdbNumberOfSeasons && tmdbNumberOfSeasons > 1 && (
-                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15 tabular-nums">
-                  共 {tmdbNumberOfSeasons} 季
-                </span>
-              )}
-            </div>
-
-            {/* 标题 — 有 TMDB logo 就显示图片，没有就显示文字 */}
-            {tmdbLogo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={tmdbLogo} alt={title}
-                className="max-h-16 sm:max-h-20 md:max-h-28 w-auto max-w-[60%] object-contain drop-shadow-lg" />
-            ) : (
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-tight line-clamp-2">
-                {title}
-              </h1>
+          {/* 单行精简元数据 */}
+          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-white/55">
+            {displayRating && displayRating > 0 && (
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-400 tabular-nums">
+                ★ {displayRating.toFixed(1)}
+              </span>
             )}
-
-            {/* 简介 — TMDB 优先 */}
-            {overview && (
-              <p className="text-sm text-white/80 leading-relaxed line-clamp-2 md:line-clamp-3 max-w-2xl">
-                {overview}
-              </p>
+            {(detail?.year || year) && (
+              <span className="tabular-nums">{detail?.year || year}</span>
             )}
-
-            {/* 按钮行 — 收藏 */}
-            <div className="flex flex-wrap gap-2.5">
-              <button
-                onClick={onToggleFavorite}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/35 bg-white/12 text-white font-medium text-sm hover:bg-white/20 transition-colors"
-                aria-label={favorited ? '取消收藏' : '加入收藏'}
-              >
-                <Heart className={`size-4 transition-colors ${favorited ? 'fill-rose-500 text-rose-500' : ''}`} />
-                {favorited ? '已加入收藏' : '加入收藏'}
-              </button>
-            </div>
+            {detail?.class && String(detail.class) !== '0' && (
+              <span>{detail.class}</span>
+            )}
+            {tmdbNumberOfSeasons && tmdbNumberOfSeasons > 1 && (
+              <span className="tabular-nums">共 {tmdbNumberOfSeasons} 季</span>
+            )}
+            {episodeText && (
+              <span className="px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-gray-700 dark:text-white/75">
+                {episodeText}
+              </span>
+            )}
+            {sourceName && (
+              <span className="px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.07] text-gray-700 dark:text-white/75">
+                {String(sourceName).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
+              </span>
+            )}
           </div>
-        </section>
-      )}
 
-      {/* ── Tab 导航 ── */}
+          {/* 唯一一段精选简介 */}
+          {overview && (
+            <p className="text-sm text-gray-600 dark:text-white/65 leading-relaxed line-clamp-3 max-w-3xl">
+              {overview}
+            </p>
+          )}
+
+          {/* 收藏操作 */}
+          <div className="pt-0.5">
+            <button
+              onClick={onToggleFavorite}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-black/[0.06] dark:border-white/[0.1] text-gray-800 dark:text-white/90 font-medium text-xs transition-colors"
+              aria-label={favorited ? '取消收藏' : '加入收藏'}
+            >
+              <Heart className={`w-3.5 h-3.5 transition-colors ${favorited ? 'fill-rose-500 text-rose-500' : ''}`} />
+              {favorited ? '已收藏' : '加入收藏'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Tab 导航（无框分割线） ── */}
       {visibleTabs.length > 1 && (
-        <div className="border-b border-gray-200 dark:border-gray-700 px-2">
-          <div ref={tabListRef} className="relative flex">
+        <div className="border-b border-black/[0.06] dark:border-white/[0.08]">
+          <div ref={tabListRef} className="relative flex gap-1">
             {visibleTabs.map(tab => (
               <button
                 key={tab.key}
                 data-tab={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className={`px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors ${
                   activeTab === tab.key
                     ? 'text-gray-900 dark:text-white'
-                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                    : 'text-gray-500 dark:text-white/45 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -224,7 +204,7 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
       )}
 
       {/* ── Tab 内容 ── */}
-      <div className="p-4 sm:p-6">
+      <div>
         {activeTab === 'overview' && (
           <OverviewTab
             detail={detail} year={year} movieDetails={movieDetails}
@@ -263,35 +243,12 @@ function OverviewTab({ detail, year, movieDetails, bangumiDetails, shortdramaDet
     && detail && detail.source !== 'shortdrama';
 
   return (
-    <div className="space-y-4 text-sm">
-      {/* 关键信息行 */}
-      <div className="flex flex-wrap items-center gap-2">
-        {detail?.class && String(detail.class) !== '0' && (
-          <span className="text-green-600 dark:text-green-400 font-semibold">{detail.class}</span>
-        )}
-        {(detail?.year || year) && (
-          <span className="text-gray-600 dark:text-gray-400">{detail?.year || year}</span>
-        )}
-        {detail?.source_name && (
-          <span className="border border-gray-400/50 dark:border-gray-600 px-2 py-0.5 rounded text-gray-600 dark:text-gray-400">
-            {detail.source_name}
-          </span>
-        )}
-        {detail?.type_name && <span className="text-gray-600 dark:text-gray-400">{detail.type_name}</span>}
-      </div>
-
-      {/* 简介 — 始终用豆瓣数据 */}
-      {(shortdramaDetails?.desc || bangumiDetails?.summary || movieDetails?.plot_summary || detail?.desc) && (
-        <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-          {movieDetails?.plot_summary || bangumiDetails?.summary || shortdramaDetails?.desc || detail?.desc}
-        </p>
-      )}
-
+    <div className="space-y-3 text-sm">
       {/* 加载中 */}
       {showDetails && (loadingMovieDetails || loadingBangumiDetails) && !movieDetails && !bangumiDetails && (
         <div className="animate-pulse space-y-2">
-          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-48" />
-          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-32" />
+          <div className="h-4 bg-black/[0.06] dark:bg-white/[0.08] rounded w-48" />
+          <div className="h-4 bg-black/[0.06] dark:bg-white/[0.08] rounded w-32" />
         </div>
       )}
 
@@ -346,29 +303,29 @@ function OverviewTab({ detail, year, movieDetails, bangumiDetails, shortdramaDet
           {movieDetails.first_aired && (
             <div><span className="font-semibold text-gray-700 dark:text-gray-300">{movieDetails.episodes ? '首播' : '上映'}: </span><span className="text-gray-600 dark:text-gray-400">{movieDetails.first_aired}</span></div>
           )}
-          <div className="flex flex-wrap gap-2 pt-1">
+          <div className="flex flex-wrap gap-1.5 pt-1">
             {movieDetails.countries?.slice(0, 2).map((c: string, i: number) => (
-              <span key={i} className="bg-blue-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">{c}</span>
+              <span key={i} className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs">{c}</span>
             ))}
             {movieDetails.languages?.slice(0, 2).map((l: string, i: number) => (
-              <span key={i} className="bg-purple-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">{l}</span>
+              <span key={i} className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs">{l}</span>
             ))}
-            {movieDetails.episodes && <span className="bg-green-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">共{movieDetails.episodes}集</span>}
-            {movieDetails.episode_length && <span className="bg-orange-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">单集{movieDetails.episode_length}分钟</span>}
-            {movieDetails.movie_duration && <span className="bg-red-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">{movieDetails.movie_duration}分钟</span>}
+            {movieDetails.episodes && <span className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs tabular-nums">共 {movieDetails.episodes} 集</span>}
+            {movieDetails.episode_length && <span className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs tabular-nums">单集 {movieDetails.episode_length} 分钟</span>}
+            {movieDetails.movie_duration && <span className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs tabular-nums">{movieDetails.movie_duration} 分钟</span>}
           </div>
         </div>
       )}
 
       {/* 短剧 */}
       {(detail?.source === 'shortdrama' || shortdramaDetails) && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {(shortdramaDetails?.episodes || detail?.episodes)?.length && (
-            <span className="bg-blue-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">共{(shortdramaDetails?.episodes || detail?.episodes)?.length}集</span>
+            <span className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs tabular-nums">共 {(shortdramaDetails?.episodes || detail?.episodes)?.length} 集</span>
           )}
-          <span className="bg-green-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">短剧</span>
+          <span className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs">短剧</span>
           {(shortdramaDetails?.year || detail?.year) && (
-            <span className="bg-purple-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">{shortdramaDetails?.year || detail?.year}年</span>
+            <span className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs tabular-nums">{shortdramaDetails?.year || detail?.year} 年</span>
           )}
         </div>
       )}
