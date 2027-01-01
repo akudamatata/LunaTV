@@ -506,9 +506,7 @@ async function processSelectedResult(selectedResult: any, episode?: string | nul
       if (targetUrl) {
         // 根据URL判断平台
         let platform = 'unknown';
-        if (targetUrl.includes('bilibili.com')) {
-          platform = 'bilibili_caiji';
-        } else if (targetUrl.includes('v.qq.com') || targetUrl.includes('qq.com')) {
+        if (targetUrl.includes('v.qq.com') || targetUrl.includes('qq.com')) {
           platform = 'tencent_caiji';
         } else if (targetUrl.includes('iqiyi.com')) {
           platform = 'iqiyi_caiji';
@@ -719,39 +717,6 @@ async function extractPlatformUrls(doubanId: string, episode?: string | null): P
       });
     }
 
-    // B站链接提取（直接链接）
-    const biliMatches = html.match(/https:\/\/www\.bilibili\.com\/video\/[^"'\s]+/g);
-    if (biliMatches && biliMatches.length > 0) {
-      console.log(`📺 找到B站直接链接: ${biliMatches[0]}`);
-      urls.push({
-        platform: 'bilibili', 
-        url: biliMatches[0].split('?')[0],
-      });
-    }
-
-    // B站链接提取（豆瓣跳转链接）
-    const biliDoubanMatches = html.match(/play_link:\s*"[^"]*bilibili\.com[^"]*"/g);
-    if (biliDoubanMatches && biliDoubanMatches.length > 0) {
-      console.log(`📱 找到 ${biliDoubanMatches.length} 个B站豆瓣链接`);
-      
-      // 如果指定了集数，尝试找到对应集数的链接
-      let selectedMatch = biliDoubanMatches[0]; // 默认使用第一个
-      if (episode && biliDoubanMatches.length > 1) {
-        const episodeNum = parseInt(episode);
-        if (episodeNum > 0 && episodeNum <= biliDoubanMatches.length) {
-          selectedMatch = biliDoubanMatches[episodeNum - 1];
-          console.log(`🎯 选择第${episode}集B站豆瓣链接`);
-        }
-      }
-      
-      const urlMatch = selectedMatch.match(/https?%3A%2F%2F[^"&]*bilibili\.com[^"&]*/);
-      if (urlMatch) {
-        const decodedUrl = decodeURIComponent(urlMatch[0]).split('?')[0];
-        console.log(`🔗 B站豆瓣链接: ${decodedUrl}`);
-        urls.push({ platform: 'bilibili_douban', url: decodedUrl });
-      }
-    }
-
     // 转换移动版链接为PC版链接（弹幕库API需要PC版）
     const convertedUrls = urls.map(urlObj => {
       let convertedUrl = urlObj.url;
@@ -775,14 +740,6 @@ async function extractPlatformUrls(doubanId: string, episode?: string | null): P
       if (convertedUrl.includes('m.v.qq.com/')) {
         convertedUrl = convertedUrl.replace('m.v.qq.com', 'v.qq.com');
         console.log(`🔄 腾讯移动版转PC版: ${convertedUrl}`);
-      }
-      
-      // B站移动版转PC版
-      if (convertedUrl.includes('m.bilibili.com/')) {
-        convertedUrl = convertedUrl.replace('m.bilibili.com', 'www.bilibili.com');
-        // 移除豆瓣来源参数
-        convertedUrl = convertedUrl.split('?')[0];
-        console.log(`🔄 B站移动版转PC版: ${convertedUrl}`);
       }
       
       return { ...urlObj, url: convertedUrl };

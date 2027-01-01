@@ -52,7 +52,7 @@ const skipPaths = [
   '/api/login', '/api/register', '/api/logout', '/api/cron',
   '/api/server-config', '/api/tvbox', '/api/tvbox-config',
   '/api/live/merged', '/api/parse', '/api/bing-wallpaper',
-  '/api/proxy/', '/api/telegram/', '/api/auth/oidc/',
+  '/api/proxy/', '/api/auth/oidc/',
   '/api/watch-room/', '/api/cache/', '/api/client-log',
 ];
 

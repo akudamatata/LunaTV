@@ -485,19 +485,6 @@ export async function configSelfCheck(adminConfig: AdminConfig): Promise<AdminCo
     adminConfig.LiveConfig = [];
   }
   
-  // 确保网盘搜索配置有默认值
-  if (!adminConfig.NetDiskConfig) {
-    adminConfig.NetDiskConfig = {
-      enabled: true,                                    // 默认启用
-      pansouUrl: 'https://so.252035.xyz',               // 默认公益服务
-      timeout: 30,                                      // 默认30秒超时
-      enabledCloudTypes: ['baidu', 'aliyun', 'quark'], // 默认只启用百度、阿里、夸克三大主流网盘
-      token: '',
-      username: '',
-      password: '',
-    };
-  }
-
   // 确保AI推荐配置有默认值
   if (!adminConfig.AIRecommendConfig) {
     adminConfig.AIRecommendConfig = {
@@ -507,18 +494,6 @@ export async function configSelfCheck(adminConfig: AdminConfig): Promise<AdminCo
       model: 'gpt-3.5-turbo',                          // 默认模型
       temperature: 0.7,                                // 默认温度
       maxTokens: 3000                                  // 默认最大token数
-    };
-  }
-
-  // 确保YouTube配置有默认值
-  if (!adminConfig.YouTubeConfig) {
-    adminConfig.YouTubeConfig = {
-      enabled: false,                                   // 默认关闭
-      apiKey: '',                                       // 默认为空，需要管理员配置
-      enableDemo: true,                                 // 默认启用演示模式
-      maxResults: 25,                                   // 默认每页25个结果
-      enabledRegions: ['US', 'CN', 'JP', 'KR', 'GB', 'DE', 'FR'], // 默认启用的地区
-      enabledCategories: ['Film & Animation', 'Music', 'Gaming', 'News & Politics', 'Entertainment'] // 默认启用的分类
     };
   }
 
@@ -553,14 +528,6 @@ export async function configSelfCheck(adminConfig: AdminConfig): Promise<AdminCo
       onlyRefreshRecent: true,                          // 仅刷新最近活跃的记录
       recentDays: 30,                                   // 最近 30 天内活跃
       onlyRefreshOngoing: true,                         // 仅刷新连载中的剧集
-    };
-  }
-
-  // 确保 Bilibili 配置有默认值
-  if (!adminConfig.BilibiliConfig) {
-    adminConfig.BilibiliConfig = {
-      enabled: true,                                    // 默认启用（无需API Key）
-      loginStatus: 'not_logged_in',                     // 默认未登录
     };
   }
 
@@ -841,7 +808,7 @@ export async function setCachedConfig(config: AdminConfig) {
 // 特殊功能权限检查
 export async function hasSpecialFeaturePermission(
   username: string,
-  feature: 'ai-recommend' | 'youtube-search',
+  feature: 'ai-recommend',
   providedConfig?: AdminConfig
 ): Promise<boolean> {
   try {
@@ -857,7 +824,7 @@ export async function hasSpecialFeaturePermission(
     // 如果用户不在配置中，检查是否是新注册用户
     if (!userConfig) {
       // 新注册用户默认无特殊功能权限，但不阻止基本访问
-      // 这里返回false是正确的，因为新用户默认不应该有AI/YouTube权限
+      // 这里返回false是正确的，因为新用户默认不应该有AI权限
       return false;
     }
 

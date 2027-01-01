@@ -34,7 +34,6 @@ import SectionTitle from '@/components/SectionTitle';
 import ShortDramaCard from '@/components/ShortDramaCard';
 import SkeletonCard from '@/components/SkeletonCard';
 import { useSite } from '@/components/SiteProvider';
-import { TelegramWelcomeModal } from '@/components/TelegramWelcomeModal';
 import VideoCard from '@/components/VideoCard';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 
@@ -820,9 +819,6 @@ function HomeClient({ initialConfig }: {
           <CinematicLoadingFallback />
         </div>
       )}
-
-      {/* Telegram 新用户欢迎弹窗 */}
-      <TelegramWelcomeModal />
 
       <div className='overflow-visible -mt-6 md:mt-0 pb-32 md:pb-safe-bottom'>
         {/* 欢迎横幅 - 现代化精简设计 */}

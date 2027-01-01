@@ -2073,7 +2073,6 @@ function LivePageClient() {
                        videoUrl.toLowerCase().includes('/flv') ||
                        videoUrl.includes('/douyu/') ||    // 斗鱼源
                        videoUrl.includes('/huya/') ||     // 虎牙源
-                       videoUrl.includes('/bilibili/') || // B站源
                        videoUrl.includes('/yy/');         // YY源
 
       // 🚀 智能选择直连或代理模式

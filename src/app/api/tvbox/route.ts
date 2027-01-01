@@ -617,7 +617,7 @@ export async function GET(request: NextRequest) {
           type: 1,
           url: `${baseUrl}/api/parse?url=`,
           ext: {
-            flag: ["qiyi", "qq", "letv", "sohu", "youku", "mgtv", "bilibili", "wasu", "xigua", "1905"]
+            flag: ["qiyi", "qq", "letv", "sohu", "youku", "mgtv", "wasu", "xigua", "1905"]
           }
         }
       ],
@@ -625,9 +625,9 @@ export async function GET(request: NextRequest) {
       // 播放标识
       flags: [
         "youku", "qq", "iqiyi", "qiyi", "letv", "sohu", "tudou", "pptv",
-        "mgtv", "wasu", "bilibili", "le", "duoduozy", "renrenmi", "xigua",
+        "mgtv", "wasu", "le", "duoduozy", "renrenmi", "xigua",
         "优酷", "腾讯", "爱奇艺", "奇艺", "乐视", "搜狐", "土豆", "PPTV",
-        "芒果", "华数", "哔哩", "1905"
+        "芒果", "华数", "1905"
       ],
 
       // IJK播放器优化配置（软解码 + 硬解码）
@@ -929,7 +929,7 @@ export async function GET(request: NextRequest) {
         ],
         flags: [
           'youku', 'qq', 'iqiyi', 'qiyi', 'letv', 'sohu', 'tudou', 'pptv',
-          'mgtv', 'wasu', 'bilibili', 'renrenmi',
+          'mgtv', 'wasu', 'renrenmi',
         ],
         // 影视仓专用播放规则
         rules: [

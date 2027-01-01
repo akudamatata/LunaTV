@@ -50,25 +50,6 @@ export interface AdminConfig {
       tvboxEnabledSources?: string[]; // TVBox 可访问的源（为空则返回所有源）
       showAdultContent?: boolean; // 用户级别的成人内容显示控制
       oidcSub?: string; // OIDC的唯一标识符(sub字段)
-      embyConfig?: {
-        sources: Array<{
-          key: string;                       // 唯一标识
-          name: string;                      // 显示名称
-          enabled: boolean;                  // 是否启用
-          ServerURL: string;                 // Emby服务器地址
-          ApiKey?: string;                   // API Key（推荐方式）
-          Username?: string;                 // 用户名
-          Password?: string;                 // 密码
-          UserId?: string;                   // 用户ID
-          AuthToken?: string;                // 认证令牌
-          Libraries?: string[];              // 媒体库ID
-          removeEmbyPrefix?: boolean;        // 移除/emby前缀
-          appendMediaSourceId?: boolean;     // 拼接MediaSourceId参数
-          transcodeMp4?: boolean;            // 转码mp4
-          proxyPlay?: boolean;               // 视频播放代理
-          embyAuthorizationHeader?: string;  // 自定义 X-Emby-Authorization 头
-        }>;
-      };
     }[];
     Tags?: {
       name: string;
@@ -105,15 +86,6 @@ export interface AdminConfig {
     channelNumber?: number;
     disabled?: boolean;
   }[];
-  NetDiskConfig?: {
-    enabled: boolean;                    // 是否启用网盘搜索
-    pansouUrl: string;                   // PanSou服务地址
-    timeout: number;                     // 请求超时时间(秒)
-    enabledCloudTypes: string[];         // 启用的网盘类型
-    token?: string;                      // PanSou Bearer Token（可选）
-    username?: string;                   // PanSou 登录用户名（可选）
-    password?: string;                   // PanSou 登录密码（可选）
-  };
   AIRecommendConfig?: {
     enabled: boolean;                    // 是否启用AI推荐功能
     apiUrl: string;                      // OpenAI兼容API地址
@@ -125,14 +97,6 @@ export interface AdminConfig {
     enableOrchestrator?: boolean;        // 是否启用智能协调器（意图分析+联网搜索）
     enableWebSearch?: boolean;           // 是否启用联网搜索
     tavilyApiKeys?: string[];            // Tavily API Keys（支持多个轮询，1000次/月免费）
-  };
-  YouTubeConfig?: {
-    enabled: boolean;                    // 是否启用YouTube搜索功能
-    apiKey: string;                      // YouTube Data API v3密钥
-    enableDemo: boolean;                 // 是否启用演示模式
-    maxResults: number;                  // 每页最大搜索结果数
-    enabledRegions: string[];            // 启用的地区代码列表
-    enabledCategories: string[];         // 启用的视频分类列表
   };
   TVBoxSecurityConfig?: {
     enableAuth: boolean;                 // 是否启用Token验证
@@ -149,15 +113,6 @@ export interface AdminConfig {
   VideoProxyConfig?: {
     enabled: boolean;                    // 是否为普通视频源启用Cloudflare Worker代理
     proxyUrl: string;                    // Cloudflare Worker代理地址（例如：https://corsapi.smone.workers.dev）
-  };
-  TelegramAuthConfig?: {
-    enabled: boolean;                    // 是否启用Telegram登录
-    botToken: string;                    // Telegram Bot Token
-    botUsername: string;                 // Telegram Bot Username
-    autoRegister: boolean;               // 是否自动注册新用户
-    buttonSize: 'large' | 'medium' | 'small'; // 按钮大小
-    showAvatar: boolean;                 // 是否显示用户头像
-    requestWriteAccess: boolean;         // 是否请求发送消息权限
   };
   // 旧的单 Provider 配置（保留用于向后兼容）
   OIDCAuthConfig?: {
@@ -223,55 +178,7 @@ export interface AdminConfig {
     customToken: string;                 // 自定义API Token
     timeout: number;                     // 请求超时时间（秒），默认15
   };
-  EmbyConfig?: {
-    // 多源配置
-    Sources?: Array<{
-      key: string;                       // 唯一标识，如 'emby1', 'emby2'
-      name: string;                      // 显示名称，如 '家庭Emby', '公司Emby'
-      enabled: boolean;                  // 是否启用
-      ServerURL: string;                 // Emby服务器地址
-      ApiKey?: string;                   // API Key（推荐方式）
-      Username?: string;                 // 用户名（或使用API Key）
-      Password?: string;                 // 密码
-      UserId?: string;                   // 用户ID（登录后获取）
-      AuthToken?: string;                // 认证令牌（用户名密码登录后获取）
-      Libraries?: string[];              // 要显示的媒体库ID（可选，默认全部）
-      LastSyncTime?: number;             // 最后同步时间戳
-      ItemCount?: number;                // 媒体项数量
-      isDefault?: boolean;               // 是否为默认源（用于向后兼容）
-      isPublic?: boolean;                // 是否对所有用户开放（公共源）
-      // 高级流媒体选项
-      removeEmbyPrefix?: boolean;        // 播放链接移除/emby前缀
-      appendMediaSourceId?: boolean;     // 拼接MediaSourceId参数
-      transcodeMp4?: boolean;            // 转码mp4
-      proxyPlay?: boolean;               // 视频播放代理开关
-      embyAuthorizationHeader?: string;  // 自定义 X-Emby-Authorization 头
-    }>;
-  };
   CustomSpiderJar?: string;              // 自定义 Spider JAR URL（全局配置）
-  BilibiliConfig?: {
-    enabled: boolean;                    // 是否启用B站功能
-    // 登录信息（可选）
-    sessdata?: string;                   // SESSDATA Cookie
-    bili_jct?: string;                   // bili_jct Cookie
-    buvid3?: string;                     // buvid3 设备标识
-    dedeuserid?: string;                 // DedeUserID
-    // 登录状态
-    loginStatus?: 'not_logged_in' | 'logged_in' | 'expired';
-    loginTime?: number;                  // 登录时间戳
-    expireTime?: number;                 // Cookie 过期时间戳
-    // 用户信息
-    userInfo?: {
-      mid: number;                       // 用户ID
-      username: string;                  // 用户名
-      face: string;                      // 头像URL
-      isVip: boolean;                    // 是否大会员
-      vipType: number;                   // 会员类型 1:月度 2:年度
-      vipExpireDate: number;             // 会员到期时间戳
-    };
-    // 最后检查时间
-    lastCheckTime?: number;
-  };
   HomePageConfig?: {
     showHeroBanner: boolean;
     showContinueWatching: boolean;

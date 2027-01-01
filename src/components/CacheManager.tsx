@@ -22,9 +22,6 @@ interface CacheStats {
   tmdb: { count: number; size: number; types: Record<string, number> };
   bangumi: { count: number; size: number; types: Record<string, number> };
   danmu: { count: number; size: number };
-  netdisk: { count: number; size: number };
-  youtube: { count: number; size: number };
-  bilibili: { count: number; size: number };
   search: { count: number; size: number };
   other: { count: number; size: number };
   total: { count: number; size: number };
@@ -35,9 +32,6 @@ interface CacheStats {
     shortdrama: string;
     tmdb: string;
     danmu: string;
-    netdisk: string;
-    youtube: string;
-    bilibili: string;
     search: string;
     other: string;
     total: string;
@@ -87,27 +81,6 @@ const CACHE_TYPES: CacheType[] = [
     description: '外部弹幕API获取的弹幕内容缓存',
     icon: DocumentTextIcon,
     color: 'text-blue-600 bg-blue-100'
-  },
-  {
-    key: 'netdisk',
-    name: '网盘搜索',
-    description: '网盘搜索结果缓存（百度、阿里、夸克等）',
-    icon: FolderIcon,
-    color: 'text-purple-600 bg-purple-100'
-  },
-  {
-    key: 'youtube',
-    name: 'YouTube搜索',
-    description: 'YouTube视频搜索结果缓存（API和演示模式）',
-    icon: VideoCameraIcon,
-    color: 'text-red-600 bg-red-100'
-  },
-  {
-    key: 'bilibili',
-    name: 'Bilibili搜索',
-    description: 'Bilibili视频和番剧搜索结果缓存',
-    icon: VideoCameraIcon,
-    color: 'text-pink-600 bg-pink-100'
   }
 ];
 
@@ -186,7 +159,7 @@ export default function CacheManager() {
 
   // 清理所有缓存
   const clearAllCache = async () => {
-    if (!confirm('⚠️ 确定要清理所有缓存吗？这将清除豆瓣、短剧、TMDB、弹幕、网盘搜索、YouTube搜索等所有缓存数据。')) {
+    if (!confirm('⚠️ 确定要清理所有缓存吗？这将清除豆瓣、短剧、TMDB、弹幕等所有缓存数据。')) {
       return;
     }
     await clearCache('all');

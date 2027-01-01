@@ -211,8 +211,7 @@ export async function fetchTavilySearch(
             'douban.com',
             'imdb.com',
             'themoviedb.org',
-            'mtime.com',
-            'bilibili.com'
+            'mtime.com'
           ],
           max_results: options?.maxResults || 5,
         }),

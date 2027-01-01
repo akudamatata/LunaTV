@@ -30,7 +30,6 @@ interface AIRecommendModalProps {
 
 interface ExtendedAIMessage extends AIMessage {
   recommendations?: MovieRecommendation[];
-  youtubeVideos?: any[];
   videoLinks?: any[];
   type?: string;
 }
@@ -41,7 +40,6 @@ interface MessageItemProps {
   index: number;
   handleTitleClick: (title: string) => void;
   handleMovieSelect: (movie: MovieRecommendation) => void;
-  handleYouTubeVideoSelect: (video: any) => void;
   handleVideoLinkPlay: (video: any) => void;
   playingVideoId: string | null;
   setPlayingVideoId: (id: string | null) => void;
@@ -52,7 +50,6 @@ const MessageItem = memo(({
   index,
   handleTitleClick,
   handleMovieSelect,
-  handleYouTubeVideoSelect,
   handleVideoLinkPlay,
   playingVideoId,
   setPlayingVideoId
@@ -219,68 +216,6 @@ const MessageItem = memo(({
                   </p>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* YouTube视频推荐卡片 */}
-      {message.role === 'assistant' && message.youtubeVideos && message.youtubeVideos.length > 0 && (
-        <div className="mt-3 space-y-2 max-w-[80%]">
-          <div className="text-xs text-gray-500 dark:text-gray-400 mb-2 flex items-center justify-between">
-            <div className="flex items-center">
-              <span className="bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-400 px-2 py-1 rounded-full text-xs font-medium mr-2">
-                📺 点击播放
-              </span>
-              YouTube视频推荐
-            </div>
-            <span className="text-gray-400 dark:text-gray-500">
-              {message.youtubeVideos.length} 个视频
-            </span>
-          </div>
-          {message.youtubeVideos.map((video, idx) => (
-            <div key={idx} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-              {playingVideoId === video.id ? (
-                <div className="relative">
-                  <div className="aspect-video">
-                    <iframe
-                      src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
-                      className="w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      title={video.title}
-                    />
-                  </div>
-                  <button
-                    onClick={() => setPlayingVideoId(null)}
-                    className="absolute top-2 right-2 bg-black/50 text-white rounded-full p-1 hover:bg-black/70 transition-opacity"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                  <div className="p-3">
-                    <h4 className="font-medium text-gray-900 dark:text-white text-sm">{video.title}</h4>
-                    <p className="text-xs text-red-600 dark:text-red-400 mt-1">{video.channelTitle}</p>
-                  </div>
-                </div>
-              ) : (
-                <div onClick={() => handleYouTubeVideoSelect(video)} className="p-3 cursor-pointer hover:shadow-md hover:border-red-300 dark:hover:border-red-600 transition-all">
-                  <div className="flex items-start gap-3">
-                    <div className="relative">
-                      <img src={video.thumbnail} alt={video.title} className="w-16 h-12 object-cover rounded shrink-0" />
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/30 rounded">
-                        <div className="bg-red-600 text-white rounded-full p-1">
-                          <Play className="w-3 h-3" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-medium text-gray-900 dark:text-white text-sm line-clamp-2">{video.title}</h4>
-                      <p className="text-xs text-red-600 dark:text-red-400 mt-1">{video.channelTitle}</p>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-2">{video.description}</p>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           ))}
         </div>
@@ -547,10 +482,8 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
         : `你好！我是 **AI 智能助手**，支持以下功能：
 
 - 🎬 **影视剧推荐** - 推荐电影、电视剧、动漫等
-- 🔗 **视频链接解析** - 解析 YouTube 链接并播放
-- 📺 **视频内容搜索** - 搜索相关视频内容
 
-💡 **提示**：直接告诉我你想看什么类型的内容，或发送 YouTube 链接给我解析！`;
+💡 **提示**：直接告诉我你想看什么类型的内容！`;
 
       const welcomeMsg: ExtendedAIMessage = {
         role: 'assistant',
@@ -630,10 +563,6 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
     router.push(`/search?q=${searchQuery}`);
     onClose();
   }, [router, onClose]);
-
-  const handleYouTubeVideoSelect = useCallback((video: any) => {
-    setPlayingVideoId(prev => prev === video.id ? null : video.id);
-  }, []);
 
   const handleVideoLinkPlay = useCallback((video: any) => {
     if (video.playable && video.embedUrl) {
@@ -769,7 +698,6 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
           content: finalContent,
           timestamp: new Date().toISOString(),
           recommendations: response.recommendations || extractedRecommendations,
-          youtubeVideos: response.youtubeVideos || [],
           videoLinks: response.videoLinks || [],
           type: response.type || 'normal',
         };
@@ -834,10 +762,8 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
       content: `你好！我是 **AI 智能助手**，支持以下功能：
 
 - 🎬 **影视剧推荐** - 推荐电影、电视剧、动漫等
-- 🔗 **视频链接解析** - 解析 YouTube 链接并播放
-- 📺 **视频内容搜索** - 搜索相关视频内容
 
-💡 **提示**：直接告诉我你想看什么类型的内容，或发送 YouTube 链接给我解析！`,
+💡 **提示**：直接告诉我你想看什么类型的内容！`,
       timestamp: new Date().toISOString()
     };
     setMessages([welcomeMessage]);
@@ -864,7 +790,7 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
             </div>
             <div>
               <h2 className="text-xl font-bold text-white drop-shadow-sm">AI 智能助手</h2>
-              <p className="text-blue-50/90 text-sm font-medium">影视推荐 · 视频解析 · YouTube搜索</p>
+              <p className="text-blue-50/90 text-sm font-medium">智能影视推荐</p>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -901,7 +827,7 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
               <p className="text-gray-600 dark:text-gray-400 mb-6">
                 {context?.title
                   ? '选择快捷操作或直接输入你的问题'
-                  : '支持影视推荐、YouTube链接解析和视频搜索推荐'
+                  : '支持智能影视推荐'
                 }
               </p>
 
@@ -978,7 +904,6 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
               index={index}
               handleTitleClick={handleTitleClick}
               handleMovieSelect={handleMovieSelect}
-              handleYouTubeVideoSelect={handleYouTubeVideoSelect}
               handleVideoLinkPlay={handleVideoLinkPlay}
               playingVideoId={playingVideoId}
               setPlayingVideoId={setPlayingVideoId}
@@ -1040,7 +965,7 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="输入影视推荐类型、YouTube搜索内容或直接粘贴YouTube链接..."
+                placeholder="输入你想看的影视类型或描述..."
                 className="w-full p-3 border border-gray-300/50 dark:border-gray-600/50 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-gray-50 dark:focus:bg-gray-800 resize-none transition-all duration-200 shadow-sm"
                 rows={2}
                 disabled={isPending}
@@ -1060,7 +985,7 @@ export default function AIRecommendModal({ isOpen, onClose, context, welcomeMess
           <div className="mt-3 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
             <span className="flex items-center gap-1">
               <Sparkles className="h-3 w-3" />
-              支持影视推荐、YouTube链接解析和视频搜索
+              支持智能影视推荐
             </span>
             <span className="opacity-75">按 Enter 发送，Shift+Enter 换行</span>
           </div>

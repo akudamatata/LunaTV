@@ -34,14 +34,12 @@ import AcgSearch from '@/components/AcgSearch';
 import DanmuManualMatchModal, { type DanmuManualSelection } from '@/components/DanmuManualMatchModal';
 import DownloadEpisodeSelector from '@/components/download/DownloadEpisodeSelector';
 import EpisodeSelector from '@/components/EpisodeSelector';
-import NetDiskSearchResults from '@/components/NetDiskSearchResults';
 import PageLayout from '@/components/PageLayout';
 import BackToTopButton from '@/components/play/BackToTopButton';
 import CollapseButton from '@/components/play/CollapseButton';
 import DanmuSettingsPanel from '@/components/play/DanmuSettingsPanel';
 import DownloadButtons from '@/components/play/DownloadButtons';
 import LoadingScreen from '@/components/play/LoadingScreen';
-import NetDiskButton from '@/components/play/NetDiskButton';
 import OwnerChangeDialog from '@/components/play/OwnerChangeDialog';
 import PlayErrorDisplay from '@/components/play/PlayErrorDisplay';
 import PlayInfoPanel from '@/components/play/PlayInfoPanel';
@@ -257,13 +255,8 @@ function PlayPageClient() {
   const [shortdramaDetails, setShortdramaDetails] = useState<any>(null);
   const [loadingShortdramaDetails, setLoadingShortdramaDetails] = useState(false);
 
-  // 网盘搜索状态
-  const [netdiskResults, setNetdiskResults] = useState<{ [key: string]: any[] } | null>(null);
-  const [netdiskLoading, setNetdiskLoading] = useState(false);
-  const [netdiskError, setNetdiskError] = useState<string | null>(null);
-  const [netdiskTotal, setNetdiskTotal] = useState(0);
-  const [showNetdiskModal, setShowNetdiskModal] = useState(false);
-  const [netdiskResourceType, setNetdiskResourceType] = useState<'netdisk' | 'acg'>('netdisk'); // 资源类型
+  // 资源搜索（ACG 动漫磁力）模态框状态
+  const [showResourceModal, setShowResourceModal] = useState(false);
 
   // ACG 动漫磁力搜索状态
   const [acgTriggerSearch, setAcgTriggerSearch] = useState<boolean>();
@@ -375,7 +368,7 @@ function PlayPageClient() {
   const websrModeRef = useRef(websrMode);
   const websrContentTypeRef = useRef(websrContentType);
   const websrNetworkSizeRef = useRef(websrNetworkSize);
-  const netdiskModalContentRef = useRef<HTMLDivElement>(null);
+  const resourceModalContentRef = useRef<HTMLDivElement>(null);
 
   // 获取服务器配置（下载功能开关）
   useEffect(() => {
@@ -522,15 +515,6 @@ function PlayPageClient() {
     searchParams.get('source') || ''
   );
   const [currentId, setCurrentId] = useState(searchParams.get('id') || '');
-
-  // 解析 source 参数以获取 embyKey（仅用于 API 调用）
-  const parseSourceForApi = (source: string): { source: string; embyKey?: string } => {
-    if (source.startsWith('emby_')) {
-      const key = source.substring(5);
-      return { source: 'emby', embyKey: key };
-    }
-    return { source };
-  };
 
   // 短剧ID（用于获取详情显示，不影响源搜索）
   const [shortdramaId] = useState(searchParams.get('shortdrama_id') || '');
@@ -1359,34 +1343,6 @@ function PlayPageClient() {
     return queryWords.every(word => resultTitle.includes(word));
   };
 
-  // 网盘搜索函数
-  const handleNetDiskSearch = async (query: string) => {
-    if (!query.trim()) return;
-
-    setNetdiskLoading(true);
-    setNetdiskError(null);
-    setNetdiskResults(null);
-    setNetdiskTotal(0);
-
-    try {
-      const response = await fetch(`/api/netdisk/search?q=${encodeURIComponent(query.trim())}`);
-      const data = await response.json();
-
-      if (data.success) {
-        setNetdiskResults(data.data.merged_by_type || {});
-        setNetdiskTotal(data.data.total || 0);
-        console.log(`网盘搜索完成: "${query}" - ${data.data.total || 0} 个结果`);
-      } else {
-        setNetdiskError(data.error || '网盘搜索失败');
-      }
-    } catch (error: any) {
-      console.error('网盘搜索请求失败:', error);
-      setNetdiskError('网盘搜索请求失败，请稍后重试');
-    } finally {
-      setNetdiskLoading(false);
-    }
-  };
-
   // 处理演员点击事件
   const handleCelebrityClick = async (celebrityName: string) => {
     // 如果点击的是已选中的演员，则收起
@@ -1945,147 +1901,9 @@ function PlayPageClient() {
     setIsAudioTrackSwitching(false);
   }, []);
 
-  // 从 detail 中加载音轨信息（useEffect 监听）
+  // 重置音轨状态（HLS 音轨由播放时动态加载）
   useEffect(() => {
-    const isEmbySource = detail?.source === 'emby' || detail?.source?.startsWith('emby_');
-
-    if (!isEmbySource || !detail) {
-      resetAudioTrackState();
-      return;
-    }
-
-    console.log('🎵 音轨加载检查:', {
-      isEmbySource,
-      hasDetail: !!detail,
-      source: detail?.source,
-      audioStreams: (detail as any)?.private_audio_streams,
-      currentEpisodeIndex,
-    });
-
-    // 处理音轨数据的辅助函数
-    const processAudioTracks = (rawTracks: any[]) => {
-      const mappedTracks = rawTracks
-        .map((stream: any, index: number) => {
-          const parsedIndex = Number(stream.index);
-          if (!Number.isFinite(parsedIndex) || parsedIndex < 0) {
-            return null;
-          }
-
-          return {
-            index: Math.floor(parsedIndex),
-            name: resolveAudioTrackName(stream.display_title, stream.language, index),
-            language: stream.language,
-            codec: stream.codec,
-            isDefault: Boolean(stream.is_default),
-          };
-        })
-        .filter((track: any): track is typeof audioTracks[0] => Boolean(track))
-        .sort((a, b) => a.index - b.index);
-
-      console.log('🎵 映射后的音轨:', mappedTracks);
-
-      if (mappedTracks.length < 2) {
-        resetAudioTrackState();
-        return;
-      }
-
-      setAudioTracks(mappedTracks);
-
-      const activeUrl = videoUrl || detail.episodes?.[currentEpisodeIndex] || detail.episodes?.[0] || '';
-      let selectedTrackIndex = parseAudioStreamIndexFromUrl(activeUrl);
-      if (selectedTrackIndex < 0) {
-        selectedTrackIndex = mappedTracks.find(t => t.isDefault)?.index ?? mappedTracks[0].index;
-      }
-      setCurrentAudioTrack(selectedTrackIndex);
-
-      console.log('🎵 当前选中音轨:', selectedTrackIndex);
-
-      // 应用用户偏好 - 仅更新状态，不触发URL变更
-      // URL变更由换集逻辑或用户手动切换音轨时处理
-      const preferredLang = loadPreferredAudioLang();
-      if (!preferredLang) return;
-
-      const preferredTrack = mappedTracks.find(
-        t => normalizeAudioLang(t.language) === preferredLang
-      );
-
-      if (preferredTrack && preferredTrack.index !== selectedTrackIndex) {
-        console.log('🎵 找到偏好音轨，更新选择状态:', preferredTrack.name);
-        setCurrentAudioTrack(preferredTrack.index);
-        // 注意：不调用setVideoUrl()，避免触发initPlayer
-        // 换集时，updateVideoUrl会处理音轨参数
-        // 用户手动切换音轨时，handleAudioTrackSelect会处理
-      }
-    };
-
-    // 对于剧集，需要动态获取当前集的音轨
-    const isSeriesWithEpisodes = detail.episodes && detail.episodes.length > 1;
-
-    if (isSeriesWithEpisodes) {
-      // 剧集：从当前播放的 episode URL 中提取 itemId，然后动态获取音轨
-      const currentEpisodeUrl = detail.episodes[currentEpisodeIndex];
-      if (!currentEpisodeUrl) {
-        resetAudioTrackState();
-        return;
-      }
-
-      // 从 URL 中提取 itemId (格式: /Videos/{itemId}/stream?...)
-      const itemIdMatch = currentEpisodeUrl.match(/\/Videos\/([^\/]+)\//);
-      if (!itemIdMatch) {
-        console.warn('🎵 无法从 episode URL 提取 itemId:', currentEpisodeUrl);
-        resetAudioTrackState();
-        return;
-      }
-
-      const episodeItemId = itemIdMatch[1];
-      const embyKey = detail.source.startsWith('emby_') ? detail.source.substring(5) : undefined;
-
-      console.log('🎵 剧集模式：动态获取音轨', { episodeItemId, embyKey, currentEpisodeIndex });
-
-      // 动态获取当前集的音轨
-      const fetchEpisodeAudioStreams = async () => {
-        try {
-          const embyKeyParam = embyKey ? `&embyKey=${embyKey}` : '';
-          const response = await fetch(`/api/emby/audio-streams?itemId=${episodeItemId}${embyKeyParam}`);
-
-          if (!response.ok) {
-            console.error('🎵 获取剧集音轨失败:', response.status);
-            resetAudioTrackState();
-            return;
-          }
-
-          const data = await response.json();
-          const rawTracks = data.audioStreams || [];
-          console.log('🎵 剧集音轨数据:', rawTracks);
-
-          if (rawTracks.length < 2) {
-            console.log('🎵 音轨数量不足2条，不显示音轨按钮');
-            resetAudioTrackState();
-            return;
-          }
-
-          processAudioTracks(rawTracks);
-        } catch (error) {
-          console.error('🎵 获取剧集音轨异常:', error);
-          resetAudioTrackState();
-        }
-      };
-
-      fetchEpisodeAudioStreams();
-      return;
-    }
-
-    // 电影：直接使用 detail 中的音轨数据
-    const rawTracks = (detail as any).private_audio_streams || [];
-    console.log('🎵 电影音轨数据:', rawTracks);
-
-    if (rawTracks.length < 2) {
-      console.log('🎵 音轨数量不足2条，不显示音轨按钮');
-      resetAudioTrackState();
-      return;
-    }
-
-    processAudioTracks(rawTracks);
+    resetAudioTrackState();
   }, [currentEpisodeIndex, detail, resetAudioTrackState]);
 
   // 处理音轨切换
@@ -2104,27 +1922,6 @@ function PlayPageClient() {
         console.warn('切换HLS音轨失败:', error);
       }
       return;
-    }
-
-    // Emby音轨切换（通过URL参数）
-    if (!detail || !detail.source || !(detail.source === 'emby' || detail.source.startsWith('emby_'))) {
-      return;
-    }
-
-    if (track.index === currentAudioTrackRef.current) return;
-
-    const currentTime = artPlayerRef.current?.currentTime || 0;
-    resumeTimeRef.current = currentTime;
-    setCurrentAudioTrack(track.index);
-    savePreferredAudioLang(track.language);
-    setIsAudioTrackSwitching(true);
-
-    // 直接修改URL参数，不需要重新请求API
-    const nextUrl = appendAudioStreamIndex(videoUrl, track.index);
-    if (nextUrl && nextUrl !== videoUrl) {
-      setVideoUrl(nextUrl);
-    } else {
-      setIsAudioTrackSwitching(false);
     }
   };
 
@@ -2230,19 +2027,7 @@ function PlayPageClient() {
       }
     } else {
       // 普通视频格式
-      let newUrl = episodeData || '';
-
-      // ✅ 关键修复：对于Emby源，如果有偏好音轨，添加AudioStreamIndex参数
-      const isEmbySource = detailData.source === 'emby' || detailData.source?.startsWith('emby_');
-      if (isEmbySource && newUrl && currentAudioTrackRef.current >= 0) {
-        newUrl = appendAudioStreamIndex(newUrl, currentAudioTrackRef.current);
-        console.log('🎵 换集时应用音轨参数:', currentAudioTrackRef.current);
-      }
-
-      // ☁️ Emby 源需要自定义鉴权头，不走 Cloudflare Worker 代理；其余源套一层加速
-      if (!isEmbySource) {
-        newUrl = applyVideoPlayProxy(newUrl);
-      }
+      let newUrl = applyVideoPlayProxy(episodeData || '');
 
       if (newUrl !== videoUrl) {
         setVideoUrl(newUrl);
@@ -2902,7 +2687,7 @@ function PlayPageClient() {
             `/api/shortdrama/detail?id=${id}&episode=1${titleParam}`
           );
         } else {
-          // 所有其他源（包括 Emby）统一使用 /api/detail
+          // 统一使用 /api/detail
           // 添加 title 参数用于搜索匹配
           const titleParam = title ? `&title=${encodeURIComponent(title)}` : '';
           detailResponse = await fetch(
@@ -3208,15 +2993,6 @@ function PlayPageClient() {
         );
         if (target) {
           detailData = target;
-
-          // 如果是 emby 源且 episodes 为空，需要调用 detail 接口获取完整信息
-          if ((detailData.source === 'emby' || detailData.source.startsWith('emby_')) && (!detailData.episodes || detailData.episodes.length === 0)) {
-            console.log('[Play] Emby source has no episodes, fetching detail...');
-            const detailSources = await fetchSourceDetail(currentSource, currentId, searchTitle || videoTitle);
-            if (detailSources.length > 0) {
-              detailData = detailSources[0];
-            }
-          }
         } else {
           setError('未找到匹配结果');
           setLoading(false);
@@ -3232,22 +3008,8 @@ function PlayPageClient() {
         setLoadingStage('preferring');
         setLoadingMessage('⚡ 正在优选最佳播放源...');
 
-        // 过滤掉 emby 源，它们不参与测速
-        const sourcesToTest = sourcesInfo.filter(s => {
-          // 检查是否为 emby 源（包括 emby 和 emby_xxx 格式）
-          if (s.source === 'emby' || s.source.startsWith('emby_')) return false;
-          return true;
-        });
-
-        const excludedSources = sourcesInfo.filter(s =>
-          s.source === 'emby' || s.source.startsWith('emby_')
-        );
-
-        if (sourcesToTest.length > 0) {
-          detailData = await preferBestSource(sourcesToTest);
-        } else if (excludedSources.length > 0) {
-          // 如果只有 emby 源，直接使用第一个
-          detailData = excludedSources[0];
+        if (sourcesInfo.length > 0) {
+          detailData = await preferBestSource(sourcesInfo);
         } else {
           detailData = sourcesInfo[0];
         }
@@ -3260,15 +3022,6 @@ function PlayPageClient() {
       }
 
       console.log(detailData.source, detailData.id);
-
-      // 如果是 emby 源且 episodes 为空，需要调用 detail 接口获取完整信息
-      if ((detailData.source === 'emby' || detailData.source.startsWith('emby_')) && (!detailData.episodes || detailData.episodes.length === 0)) {
-        console.log('[Play] Emby source has no episodes, fetching detail...');
-        const detailSources = await fetchSourceDetail(detailData.source, detailData.id, detailData.title || videoTitleRef.current);
-        if (detailSources.length > 0) {
-          detailData = detailSources[0];
-        }
-      }
 
       setNeedPrefer(false);
       setCurrentSource(detailData.source);
@@ -3502,24 +3255,7 @@ function PlayPageClient() {
         return;
       }
 
-      // 如果是 emby 源且 episodes 为空，需要调用 detail 接口获取完整信息
-      let detailToUse = newDetail;
-      if ((newDetail.source === 'emby' || newDetail.source.startsWith('emby_')) && (!newDetail.episodes || newDetail.episodes.length === 0)) {
-        console.log('[Play] Emby source has no episodes after switch, fetching detail...');
-        try {
-          const { source: apiSource, embyKey } = parseSourceForApi(newSource);
-          const embyKeyParam = embyKey ? `&embyKey=${embyKey}` : '';
-          const detailResponse = await fetch(`/api/emby/detail?id=${newId}${embyKeyParam}`);
-          if (detailResponse.ok) {
-            const detailSources = (await detailResponse.json()) as SearchResult[];
-            if (detailSources.length > 0) {
-              detailToUse = detailSources[0];
-            }
-          }
-        } catch (err) {
-          console.error('[Play] Failed to fetch Emby detail:', err);
-        }
-      }
+      const detailToUse = newDetail;
 
       // 🔥 换源时保持当前集数不变（除非新源集数不够）
       let targetIndex = currentEpisodeIndex;
@@ -4592,7 +4328,7 @@ function PlayPageClient() {
               }
               // 🧭 直连失败时，最后尝试走本站第一方 m3u8 代理——常见于上游要求
               // 特定 Referer/UA 或不返回 CORS 头，浏览器直连必然失败。
-              if (!(video as any)._firstPartyProxyFallbackDone && !isFirstPartyM3u8Proxy(activeUrl) && !activeUrl.includes('/api/emby/play/')) {
+              if (!(video as any)._firstPartyProxyFallbackDone && !isFirstPartyM3u8Proxy(activeUrl)) {
                 (video as any)._firstPartyProxyFallbackDone = true;
                 const proxiedUrl = applyFirstPartyM3u8Proxy(activeUrl);
                 console.warn('直连错误，降级为第一方代理:', proxiedUrl);
@@ -6225,15 +5961,27 @@ function PlayPageClient() {
         <div className='space-y-2'>
           {/* 折叠控制 */}
           <div className='flex justify-end items-center gap-2 sm:gap-3'>
-            {/* 网盘资源按钮 */}
-            <NetDiskButton
-              videoTitle={videoTitle}
-              netdiskLoading={netdiskLoading}
-              netdiskTotal={netdiskTotal}
-              netdiskResults={netdiskResults}
-              onSearch={handleNetDiskSearch}
-              onOpenModal={() => setShowNetdiskModal(true)}
-            />
+            {/* 动漫磁力搜索按钮 */}
+            {videoTitle && (() => {
+              const typeName = detail?.type_name?.toLowerCase() || '';
+              const isAnime = typeName.includes('动漫') ||
+                typeName.includes('动画') ||
+                typeName.includes('anime') ||
+                typeName.includes('番剧') ||
+                typeName.includes('日剧') ||
+                typeName.includes('韩剧');
+              return isAnime ? (
+                <button
+                  onClick={() => {
+                    setShowResourceModal(true);
+                    setAcgTriggerSearch(prev => !prev);
+                  }}
+                  className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 dark:bg-purple-900/30 dark:text-purple-300 dark:hover:bg-purple-900/50 transition-colors'
+                >
+                  🎌 动漫磁力
+                </button>
+              ) : null;
+            })()}
 
             {/* 下载按钮 - 使用独立组件优化性能 */}
             <DownloadButtons
@@ -6697,11 +6445,11 @@ function PlayPageClient() {
       )}
       </PageLayout>
 
-      {/* 网盘资源模态框 */}
-      {showNetdiskModal && (
+      {/* 动漫磁力资源模态框 */}
+      {showResourceModal && (
         <div
           className='fixed inset-0 z-9999 bg-black/50 flex items-end md:items-center justify-center p-0 md:p-4'
-          onClick={() => setShowNetdiskModal(false)}
+          onClick={() => setShowResourceModal(false)}
         >
           <div
             className='bg-white dark:bg-gray-800 rounded-t-2xl md:rounded-2xl w-full md:max-w-4xl max-h-[85vh] md:max-h-[90vh] flex flex-col shadow-2xl'
@@ -6709,12 +6457,12 @@ function PlayPageClient() {
           >
             {/* 头部 - Fixed */}
             <div className='shrink-0 border-b border-gray-200 dark:border-gray-700 p-4 sm:p-6'>
-              <div className='flex items-center justify-between mb-3'>
+              <div className='flex items-center justify-between'>
                 <div className='flex items-center gap-2 sm:gap-3'>
-                  <div className='text-2xl sm:text-3xl'>📁</div>
+                  <div className='text-2xl sm:text-3xl'>🎌</div>
                   <div>
                     <h3 className='text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200'>
-                      资源搜索
+                      动漫磁力搜索
                     </h3>
                     {videoTitle && (
                       <p className='text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5'>
@@ -6722,138 +6470,39 @@ function PlayPageClient() {
                       </p>
                     )}
                   </div>
-                  {netdiskLoading && netdiskResourceType === 'netdisk' && (
-                    <span className='inline-block ml-2'>
-                      <span className='inline-block h-4 w-4 sm:h-5 sm:w-5 border-2 border-gray-300 border-t-blue-500 rounded-full animate-spin'></span>
-                    </span>
-                  )}
-                  {netdiskTotal > 0 && netdiskResourceType === 'netdisk' && (
-                    <span className='inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 ml-2'>
-                      {netdiskTotal} 个资源
-                    </span>
-                  )}
                 </div>
                 <button
-                  onClick={() => setShowNetdiskModal(false)}
+                  onClick={() => setShowResourceModal(false)}
                   className='rounded-lg p-1.5 sm:p-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors active:scale-95'
                   aria-label='关闭'
                 >
                   <X className='h-5 w-5 sm:h-6 sm:w-6 text-gray-500' />
                 </button>
               </div>
-
-              {/* 资源类型切换器 - 仅当是动漫时显示 */}
-              {(() => {
-                const typeName = detail?.type_name?.toLowerCase() || '';
-                const isAnime = typeName.includes('动漫') ||
-                               typeName.includes('动画') ||
-                               typeName.includes('anime') ||
-                               typeName.includes('番剧') ||
-                               typeName.includes('日剧') ||
-                               typeName.includes('韩剧');
-
-                console.log('[NetDisk] type_name:', detail?.type_name, 'isAnime:', isAnime);
-
-                return isAnime && (
-                  <div className='flex items-center gap-2'>
-                    <span className='text-xs sm:text-sm text-gray-600 dark:text-gray-400'>资源类型：</span>
-                    <div className='flex gap-2'>
-                      <button
-                        onClick={() => {
-                          setNetdiskResourceType('netdisk');
-                          setNetdiskResults(null);
-                          setNetdiskError(null);
-                        }}
-                        className={`px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-all ${
-                          netdiskResourceType === 'netdisk'
-                            ? 'bg-blue-500 text-white border-blue-500 shadow-md'
-                            : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-600'
-                        }`}
-                      >
-                        💾 网盘资源
-                      </button>
-                      <button
-                        onClick={() => {
-                          setNetdiskResourceType('acg');
-                          setNetdiskResults(null);
-                          setNetdiskError(null);
-                          if (videoTitle) {
-                            setAcgTriggerSearch(prev => !prev);
-                          }
-                        }}
-                        className={`px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition-all ${
-                          netdiskResourceType === 'acg'
-                            ? 'bg-purple-500 text-white border-purple-500 shadow-md'
-                            : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 dark:hover:bg-gray-600'
-                        }`}
-                      >
-                        🎌 动漫磁力
-                      </button>
-                    </div>
-                  </div>
-                );
-              })()}
             </div>
 
             {/* 内容区 - Scrollable */}
-            <div ref={netdiskModalContentRef} className='flex-1 overflow-y-auto p-4 sm:p-6 relative'>
-              {/* 根据资源类型显示不同的内容 */}
-              {netdiskResourceType === 'netdisk' ? (
-                <>
-                  {videoTitle && !netdiskLoading && !netdiskResults && !netdiskError && (
-                    <div className='flex flex-col items-center justify-center py-12 sm:py-16 text-center'>
-                      <div className='text-5xl sm:text-6xl mb-4'>📁</div>
-                      <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400'>
-                        点击搜索按钮开始查找网盘资源
-                      </p>
-                      <button
-                        onClick={() => handleNetDiskSearch(videoTitle)}
-                        disabled={netdiskLoading}
-                        className='mt-4 px-4 sm:px-6 py-2 sm:py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors disabled:opacity-50 text-sm sm:text-base font-medium'
-                      >
-                        开始搜索
-                      </button>
-                    </div>
-                  )}
+            <div ref={resourceModalContentRef} className='flex-1 overflow-y-auto p-4 sm:p-6 relative'>
+              <AcgSearch
+                keyword={videoTitle || ''}
+                triggerSearch={acgTriggerSearch}
+                onError={(error) => console.error('ACG搜索失败:', error)}
+              />
 
-                  <NetDiskSearchResults
-                    results={netdiskResults}
-                    loading={netdiskLoading}
-                    error={netdiskError}
-                    total={netdiskTotal}
-                  />
-
-                </>
-              ) : (
-                /* ACG 动漫磁力搜索 */
-                <AcgSearch
-                  keyword={videoTitle || ''}
-                  triggerSearch={acgTriggerSearch}
-                  onError={(error) => console.error('ACG搜索失败:', error)}
-                />
-              )}
-
-              {/* 返回顶部按钮 - 统一放在外层，适用于所有资源类型 */}
-              {((netdiskResourceType === 'netdisk' && netdiskTotal > 10) ||
-                (netdiskResourceType === 'acg')) && (
-                <button
-                  onClick={() => {
-                    if (netdiskModalContentRef.current) {
-                      netdiskModalContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-                    }
-                  }}
-                  className={`sticky bottom-6 left-full -ml-14 sm:bottom-8 sm:-ml-16 w-11 h-11 sm:w-12 sm:h-12 ${
-                    netdiskResourceType === 'acg'
-                      ? 'bg-purple-500 hover:bg-purple-600'
-                      : 'bg-blue-500 hover:bg-blue-600'
-                  } text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center active:scale-95 z-50 group`}
-                  aria-label='返回顶部'
-                >
-                  <svg className='w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-y-[-2px] transition-transform' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                    <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2.5} d='M5 10l7-7m0 0l7 7m-7-7v18' />
-                  </svg>
-                </button>
-              )}
+              {/* 返回顶部按钮 */}
+              <button
+                onClick={() => {
+                  if (resourceModalContentRef.current) {
+                    resourceModalContentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className='sticky bottom-6 left-full -ml-14 sm:bottom-8 sm:-ml-16 w-11 h-11 sm:w-12 sm:h-12 bg-purple-500 hover:bg-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center active:scale-95 z-50 group'
+                aria-label='返回顶部'
+              >
+                <svg className='w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-y-[-2px] transition-transform' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                  <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2.5} d='M5 10l7-7m0 0l7 7m-7-7v18' />
+                </svg>
+              </button>
             </div>
           </div>
         </div>

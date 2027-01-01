@@ -2,7 +2,7 @@
 
 'use client';
 
-import { AlertCircle, CheckCircle, User, Lock, Sparkles, UserPlus, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle, User, Lock, Sparkles, UserPlus } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -86,12 +86,6 @@ function LoginPageClient() {
   const shouldAskUsername = process.env.NEXT_PUBLIC_STORAGE_TYPE !== 'localstorage';
   const [bingWallpaper, setBingWallpaper] = useState<string>('');
 
-  // Telegram Magic Link 状态
-  const [telegramLoading, setTelegramLoading] = useState(false);
-  const [telegramDeepLink, setTelegramDeepLink] = useState('');
-  const [telegramEnabled, setTelegramEnabled] = useState(false);
-  const [telegramUsername, setTelegramUsername] = useState('');
-
   // OIDC 登录状态
   const [oidcProviders, setOidcProviders] = useState<Array<{
     id: string;
@@ -122,21 +116,14 @@ function LoginPageClient() {
     fetchBingWallpaper();
   }, []);
 
-  // 获取 Telegram Magic Link 配置
+  // 获取服务器配置（OIDC）
   useEffect(() => {
-    const fetchTelegramConfig = async () => {
+    const fetchServerConfig = async () => {
       try {
         console.log('[Login] Fetching server config...');
         const response = await fetch('/api/server-config');
         const data = await response.json();
         console.log('[Login] Server config received:', data);
-        console.log('[Login] TelegramAuthConfig:', data.TelegramAuthConfig);
-        if (data.TelegramAuthConfig?.enabled) {
-          console.log('[Login] Telegram is enabled!');
-          setTelegramEnabled(true);
-        } else {
-          console.log('[Login] Telegram is NOT enabled');
-        }
 
         // 检查 OIDC 配置
         console.log('[Login] OIDCConfig:', data.OIDCConfig);
@@ -161,7 +148,7 @@ function LoginPageClient() {
       }
     };
 
-    fetchTelegramConfig();
+    fetchServerConfig();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -209,47 +196,6 @@ function LoginPageClient() {
       setLoading(false);
     }
   };
-
-  // 生成 Telegram 登录链接
-  const handleTelegramLogin = async () => {
-    console.log('[Frontend] Telegram login clicked');
-    setError(null);
-
-    // 验证 Telegram 用户名
-    if (!telegramUsername || telegramUsername.trim() === '') {
-      setError('请输入您的 Telegram 用户名');
-      return;
-    }
-
-    setTelegramLoading(true);
-
-    try {
-      console.log('[Frontend] Generating deep link for user:', telegramUsername);
-      const res = await fetch('/api/telegram/send-magic-link', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ telegramUsername: telegramUsername.trim() }),
-      });
-
-      const data = await res.json();
-      console.log('[Frontend] API response:', { ok: res.ok, status: res.status, data });
-
-      if (res.ok && data.deepLink) {
-        setTelegramDeepLink(data.deepLink);
-        // 自动打开 Telegram
-        window.open(data.deepLink, '_blank');
-      } else {
-        setError(data.error || '生成链接失败，请重试');
-      }
-    } catch (error) {
-      console.error('[Frontend] Error:', error);
-      setError('网络错误，请稍后重试');
-    } finally {
-      setTelegramLoading(false);
-    }
-  };
-
-
 
   return (
     <div translate="no" className='fixed inset-0 z-50 flex items-center justify-center px-3 sm:px-4 py-8 sm:py-0 overflow-hidden bg-gradient-to-br from-purple-100 via-blue-50 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900'>
@@ -377,67 +323,6 @@ function LoginPageClient() {
             </div>
           )}
         </form>
-
-        {/* Telegram Magic Link 登录 */}
-        {telegramEnabled && (
-          <div className='mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-700'>
-            <p className='text-center text-gray-600 dark:text-gray-400 text-xs sm:text-sm mb-3 sm:mb-4'>
-              或使用 Telegram 登录
-            </p>
-
-            {/* Telegram 用户名输入 */}
-            <div className='mb-3 sm:mb-4'>
-              <label className='block text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2'>
-                Telegram 用户名
-              </label>
-              <div className='relative'>
-                <div className='absolute inset-y-0 left-0 pl-2.5 sm:pl-3 flex items-center pointer-events-none'>
-                  <Send className='h-4 w-4 sm:h-5 sm:w-5 text-gray-400' />
-                </div>
-                <input
-                  type='text'
-                  value={telegramUsername}
-                  onChange={(e) => setTelegramUsername(e.target.value)}
-                  placeholder='输入您的 Telegram 用户名'
-                  className='block w-full pl-9 sm:pl-10 pr-2.5 sm:pr-3 py-2.5 sm:py-3 border border-gray-300 dark:border-gray-600 rounded-lg sm:rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white text-sm sm:text-base transition-all'
-                  disabled={telegramLoading}
-                />
-              </div>
-              <p className='mt-1.5 sm:mt-2 text-[11px] sm:text-xs text-gray-500 dark:text-gray-400'>
-                💡 输入您的 Telegram 用户名（不含 @）
-              </p>
-            </div>
-
-            <button
-              onClick={handleTelegramLogin}
-              disabled={telegramLoading || !telegramUsername.trim()}
-              className='group relative inline-flex w-full justify-center items-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 py-2.5 sm:py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-blue-500/30 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-lg overflow-hidden active:scale-95'
-            >
-              <span className='absolute inset-0 w-full h-full bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000' />
-              <Send className='h-4 w-4 sm:h-5 sm:w-5' />
-              {telegramLoading ? '正在打开 Telegram...' : '通过 Telegram 登录'}
-            </button>
-
-            {telegramDeepLink && (
-              <div className='mt-3 sm:mt-4 p-3 sm:p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50'>
-                <p className='text-xs sm:text-sm text-blue-800 dark:text-blue-200 mb-1.5 sm:mb-2'>
-                  📱 已在新标签页打开 Telegram
-                </p>
-                <p className='text-[11px] sm:text-xs text-blue-600 dark:text-blue-300'>
-                  如果没有自动打开，请点击{' '}
-                  <a
-                    href={telegramDeepLink}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='underline font-semibold'
-                  >
-                    这里
-                  </a>
-                </p>
-              </div>
-            )}
-          </div>
-        )}
 
         {/* OIDC 登录 */}
         {oidcEnabled && shouldAskUsername && (

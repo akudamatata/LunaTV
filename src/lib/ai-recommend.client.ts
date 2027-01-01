@@ -33,7 +33,6 @@ export interface AIChatResponse {
     total_tokens: number;
   };
   recommendations?: MovieRecommendation[];
-  youtubeVideos?: any[];
   videoLinks?: any[];
   type?: string;
 }
@@ -98,7 +97,6 @@ export async function sendAIRecommendMessage(
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let fullContent = '';
-    let youtubeVideos: any[] = [];
     let videoLinks: any[] = [];
 
     try {
@@ -126,12 +124,6 @@ export async function sendAIRecommendMessage(
                 onStream(json.text); // 回调每个chunk
               }
 
-              // 🎥 处理YouTube视频数据
-              if (json.type === 'youtube_data' && json.youtubeVideos) {
-                youtubeVideos = json.youtubeVideos;
-                console.log('✅ 收到YouTube视频数据:', youtubeVideos.length, '个视频');
-              }
-
               // 🔗 处理视频链接数据
               if (json.type === 'video_links' && json.videoLinks) {
                 videoLinks = json.videoLinks;
@@ -147,7 +139,7 @@ export async function sendAIRecommendMessage(
       reader.releaseLock();
     }
 
-    // 返回完整响应（兼容原有格式，包含YouTube数据）
+    // 返回完整响应（兼容原有格式）
     return {
       choices: [{
         message: {
@@ -155,7 +147,6 @@ export async function sendAIRecommendMessage(
           content: fullContent
         }
       }],
-      youtubeVideos,
       videoLinks
     } as AIChatResponse;
   }

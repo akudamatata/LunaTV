@@ -90,7 +90,6 @@ export default async function RootLayout({
   let enableWebLive = false;
   let customAdFilterVersion = 0;
   let aiRecommendEnabled = false;
-  let embyEnabled = false;
   let videoProxyEnabled = false;
   let videoProxyUrl = '';
   let customCategories = [] as {
@@ -119,12 +118,6 @@ export default async function RootLayout({
     enableWebLive = config.SiteConfig.EnableWebLive ?? false;
     customAdFilterVersion = config.SiteConfig?.CustomAdFilterVersion || 0;
     aiRecommendEnabled = config.AIRecommendConfig?.enabled ?? false;
-    // 检查是否启用了 Emby 功能（支持多源）
-    embyEnabled = !!(
-      config.EmbyConfig?.Sources &&
-      config.EmbyConfig.Sources.length > 0 &&
-      config.EmbyConfig.Sources.some(s => s.enabled && s.ServerURL)
-    );
     videoProxyEnabled = config.VideoProxyConfig?.enabled ?? false;
     videoProxyUrl = config.VideoProxyConfig?.proxyUrl || '';
   }
@@ -144,8 +137,6 @@ export default async function RootLayout({
     ENABLE_WEB_LIVE: enableWebLive,
     CUSTOM_AD_FILTER_VERSION: customAdFilterVersion,
     AI_RECOMMEND_ENABLED: aiRecommendEnabled,
-    EMBY_ENABLED: embyEnabled,
-    PRIVATE_LIBRARY_ENABLED: embyEnabled,
     VIDEO_PROXY_ENABLED: videoProxyEnabled,
     VIDEO_PROXY_URL: videoProxyUrl,
     // 禁用预告片：Vercel 自动检测，或用户手动设置 DISABLE_HERO_TRAILER=true

@@ -16,7 +16,7 @@ const PARSERS: Parser[] = [
   {
     name: 'M3U8.TV解析',
     url: 'https://jx.m3u8.tv/jiexi/?url=',
-    platforms: ['qq', 'iqiyi', 'youku', 'mgtv', 'bilibili', 'pptv'],
+    platforms: ['qq', 'iqiyi', 'youku', 'mgtv', 'pptv'],
     priority: 1,
     timeout: 15000,
     status: 'active' // ✅ 测试可用，支持多平台
@@ -24,7 +24,7 @@ const PARSERS: Parser[] = [
   {
     name: '星空解析',
     url: 'https://jx.xmflv.com/?url=',
-    platforms: ['qq', 'iqiyi', 'youku', 'mgtv', 'bilibili'],
+    platforms: ['qq', 'iqiyi', 'youku', 'mgtv'],
     priority: 2,
     timeout: 15000,
     status: 'active' // ✅ 测试可用，HLS解析
@@ -40,7 +40,7 @@ const PARSERS: Parser[] = [
   {
     name: '爱豆解析',
     url: 'https://jx.aidouer.net/?url=',
-    platforms: ['qq', 'iqiyi', 'youku', 'bilibili', 'mgtv'],
+    platforms: ['qq', 'iqiyi', 'youku', 'mgtv'],
     priority: 4,
     timeout: 15000,
     status: 'active' // ✅ 重定向到77flv，可用
@@ -48,7 +48,7 @@ const PARSERS: Parser[] = [
   {
     name: '77FLV解析',
     url: 'https://jx.77flv.cc/?url=',
-    platforms: ['qq', 'iqiyi', 'youku', 'mgtv', 'bilibili'],
+    platforms: ['qq', 'iqiyi', 'youku', 'mgtv'],
     priority: 5,
     timeout: 15000,
     status: 'active' // ✅ 多个接口都重定向到这里，应该是可用的
@@ -63,7 +63,6 @@ function detectPlatform(url: string): string {
   if (urlLower.includes('iqiyi.com') || urlLower.includes('qiyi.com')) return 'iqiyi';
   if (urlLower.includes('youku.com')) return 'youku';
   if (urlLower.includes('mgtv.com')) return 'mgtv';
-  if (urlLower.includes('bilibili.com')) return 'bilibili';
   if (urlLower.includes('sohu.com')) return 'sohu';
   if (urlLower.includes('letv.com') || urlLower.includes('le.com')) return 'letv';
   if (urlLower.includes('pptv.com')) return 'pptv';
