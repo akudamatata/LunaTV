@@ -526,15 +526,26 @@ export default function SourceTestModule() {
           </div>
 
           <div className='flex flex-wrap items-center justify-between gap-3'>
-            <label className='inline-flex items-center gap-2 text-xs text-gray-600 dark:text-white/70 cursor-pointer'>
-              <input
-                type='checkbox'
-                className='w-4 h-4 rounded border-black/20 dark:border-white/20 accent-sky-500'
-                checked={onlyEnabled}
-                onChange={(e) => setOnlyEnabled(e.target.checked)}
-              />
-              仅测试启用源
-            </label>
+            <div className='inline-flex items-center gap-2.5'>
+              <button
+                type='button'
+                role='switch'
+                aria-checked={onlyEnabled}
+                onClick={() => setOnlyEnabled(!onlyEnabled)}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                  onlyEnabled ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                }`}
+              >
+                <span
+                  className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                    onlyEnabled ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
+                />
+              </button>
+              <span className='text-xs font-medium text-gray-700 dark:text-white/75'>
+                仅测试启用源
+              </span>
+            </div>
 
             <button
               onClick={handleTestAll}

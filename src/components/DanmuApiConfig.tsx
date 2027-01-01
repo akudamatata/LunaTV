@@ -152,257 +152,215 @@ const DanmuApiConfig = ({ config, refreshConfig }: DanmuApiConfigProps) => {
   };
 
   return (
-    <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
-      <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
-        <MessageSquare className='h-5 w-5 sm:h-6 sm:w-6 text-sky-500' />
-        <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
-          弹幕API配置
-        </h2>
-      </div>
-
+    <div className='space-y-5'>
       {message && (
         <div
-          className={`mb-4 p-4 rounded-lg flex items-center gap-2 ${
+          className={`px-4 py-3 rounded-xl text-xs border flex items-center gap-2 ${
             message.type === 'success'
-              ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-400'
-              : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
+              ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20'
+              : 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-500/20'
           }`}
         >
           {message.type === 'success' ? (
-            <CheckCircle className='h-5 w-5' />
+            <CheckCircle className='h-4 w-4 shrink-0' />
           ) : (
-            <AlertCircle className='h-5 w-5' />
+            <AlertCircle className='h-4 w-4 shrink-0' />
           )}
-          {message.text}
+          <span>{message.text}</span>
         </div>
       )}
 
-      <div className='space-y-6'>
-        {/* 功能说明 */}
-        <div className='bg-purple-50 dark:bg-white/[0.03] border border-purple-200 dark:border-white/[0.08] rounded-lg p-4'>
-          <h4 className='text-sm font-semibold text-purple-900 dark:text-white/75 mb-2'>
-            功能说明
-          </h4>
-          <p className='text-xs text-purple-800 dark:text-white/75 mb-2'>
-            弹幕API用于从B站、腾讯、爱奇艺、优酷等平台获取弹幕数据。默认使用官方提供的弹幕服务，
-            你也可以自行部署弹幕API服务获得更好的稳定性。
-          </p>
-          <a
-            href='https://github.com/huangxd-/danmu_api'
-            target='_blank'
-            rel='noopener noreferrer'
-            className='inline-flex items-center gap-1 text-xs text-sky-500 dark:text-sky-400 hover:underline'
+      {/* 功能说明（扁平无套娃） */}
+      <div className='rounded-xl px-4 py-3 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] space-y-1.5'>
+        <p className='text-xs text-gray-600 dark:text-white/65 leading-relaxed'>
+          弹幕 API 用于从 B 站、腾讯、爱奇艺、优酷等平台获取弹幕数据。默认使用官方弹幕服务，也可自行部署以获得更高稳定性。
+        </p>
+        <a
+          href='https://github.com/huangxd-/danmu_api'
+          target='_blank'
+          rel='noopener noreferrer'
+          className='inline-flex items-center gap-1 text-xs font-medium text-sky-500 dark:text-sky-400 hover:text-sky-400 transition-colors'
+        >
+          <ExternalLink className='h-3 w-3' />
+          弹幕 API 开源项目（支持 Vercel 一键部署）
+        </a>
+      </div>
+
+      {/* 启用开关组（像素级统一 Apple Sky Blue Switch） */}
+      <div className='rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] divide-y divide-black/[0.05] dark:divide-white/[0.06]'>
+        <div className='flex items-center justify-between gap-4 px-4 py-3.5'>
+          <div className='min-w-0'>
+            <div className='text-sm font-medium text-gray-900 dark:text-white'>启用弹幕功能</div>
+            <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>启用后播放器可加载外部弹幕数据</p>
+          </div>
+          <button
+            type='button'
+            role='switch'
+            aria-checked={settings.enabled}
+            onClick={() => setSettings((prev) => ({ ...prev, enabled: !prev.enabled }))}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+              settings.enabled ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+            }`}
           >
-            <ExternalLink className='h-3 w-3' />
-            弹幕API开源项目 (支持Vercel一键部署)
-          </a>
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                settings.enabled ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
+            />
+          </button>
         </div>
 
-        {/* 启用开关 */}
-        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4'>
-          <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4'>
-            <div className='flex-1 min-w-0'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100'>
-                启用弹幕功能
-              </h3>
-              <p className='text-xs sm:text-sm text-gray-600 dark:text-gray-400'>
-                启用后播放器可以加载外部弹幕数据
-              </p>
+        {settings.enabled && (
+          <div className='flex items-center justify-between gap-4 px-4 py-3.5'>
+            <div className='min-w-0'>
+              <div className='text-sm font-medium text-gray-900 dark:text-white'>使用自定义 API</div>
+              <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>关闭则使用默认弹幕服务</p>
             </div>
-            <label className='relative inline-flex items-center cursor-pointer flex-shrink-0'>
-              <input
-                type='checkbox'
-                checked={settings.enabled}
-                onChange={(e) =>
-                  setSettings((prev) => ({
-                    ...prev,
-                    enabled: e.target.checked,
-                  }))
-                }
-                className='sr-only peer'
+            <button
+              type='button'
+              role='switch'
+              aria-checked={settings.useCustomApi}
+              onClick={() => setSettings((prev) => ({ ...prev, useCustomApi: !prev.useCustomApi }))}
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                settings.useCustomApi ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+              }`}
+            >
+              <span
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                  settings.useCustomApi ? 'translate-x-5' : 'translate-x-0.5'
+                }`}
               />
-              <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
-            </label>
+            </button>
+          </div>
+        )}
+      </div>
+
+      {settings.enabled && (
+        <div className='space-y-4'>
+          {/* 当前使用的 API & 默认服务信息 */}
+          <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] space-y-2.5 text-xs'>
+            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-1'>
+              <span className='text-gray-500 dark:text-white/45'>当前生效 API</span>
+              <code className='px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.07] text-gray-900 dark:text-white/90 font-mono break-all'>
+                {getCurrentApiConfig().url}
+              </code>
+            </div>
+            <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-1 pt-2 border-t border-black/[0.05] dark:border-white/[0.06]'>
+              <span className='text-gray-500 dark:text-white/45'>默认服务 / Token</span>
+              <div className='flex flex-wrap items-center gap-1.5'>
+                <code className='px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.07] text-gray-700 dark:text-white/75 font-mono break-all'>
+                  {DEFAULT_DANMU_API_URL}
+                </code>
+                <code className='px-2 py-0.5 rounded-md bg-black/[0.05] dark:bg-white/[0.07] text-gray-700 dark:text-white/75 font-mono'>
+                  {DEFAULT_DANMU_API_TOKEN}
+                </code>
+              </div>
+            </div>
           </div>
 
-          {settings.enabled && (
-            <div className='space-y-4'>
-              {/* 当前使用的 API */}
-              <div className='bg-gray-50 dark:bg-white/[0.02] rounded-lg p-3'>
-                <div className='text-xs text-gray-500 dark:text-gray-400 mb-1'>当前使用的API</div>
-                <div className='font-mono text-sm text-gray-900 dark:text-gray-100 break-all'>
-                  {getCurrentApiConfig().url}
-                </div>
-              </div>
-
-              {/* 使用自定义 API 开关 */}
-              <div className='flex items-center justify-between'>
-                <div>
-                  <h4 className='text-sm font-medium text-gray-900 dark:text-gray-100'>
-                    使用自定义API
-                  </h4>
-                  <p className='text-xs text-gray-500 dark:text-gray-400'>
-                    关闭则使用默认弹幕服务
-                  </p>
-                </div>
-                <label className='relative inline-flex items-center cursor-pointer'>
-                  <input
-                    type='checkbox'
-                    checked={settings.useCustomApi}
-                    onChange={(e) =>
-                      setSettings((prev) => ({
-                        ...prev,
-                        useCustomApi: e.target.checked,
-                      }))
-                    }
-                    className='sr-only peer'
-                  />
-                  <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-purple-300 dark:peer-focus:ring-purple-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
-                </label>
-              </div>
-
-              {/* 自定义 API 配置 */}
-              {settings.useCustomApi && (
-                <div className='space-y-4 border-t border-gray-200 dark:border-white/[0.08] pt-4'>
-                  <div>
-                    <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
-                      API 地址
-                    </label>
-                    <input
-                      type='url'
-                      value={settings.customApiUrl}
-                      onChange={(e) =>
-                        setSettings((prev) => ({
-                          ...prev,
-                          customApiUrl: e.target.value,
-                        }))
-                      }
-                      placeholder='https://your-danmu-api.vercel.app'
-                      className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
-                    />
-                  </div>
-
-                  <div>
-                    <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
-                      API Token
-                    </label>
-                    <input
-                      type='text'
-                      value={settings.customToken}
-                      onChange={(e) =>
-                        setSettings((prev) => ({
-                          ...prev,
-                          customToken: e.target.value,
-                        }))
-                      }
-                      placeholder='your-token'
-                      className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
-                    />
-                    <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
-                      部署弹幕API时设置的 TOKEN 值
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* 超时设置 */}
+          {/* 自定义 API 配置 */}
+          {settings.useCustomApi && (
+            <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
               <div>
-                <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
-                  请求超时时间 (秒)
+                <label className='block text-xs font-medium text-gray-600 dark:text-white/65 mb-1.5'>
+                  API 地址
                 </label>
                 <input
-                  type='number'
-                  min={5}
-                  max={60}
-                  value={settings.timeout}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    // 允许空值输入，方便用户清空后重新输入
-                    if (val === '') {
-                      setSettings((prev) => ({ ...prev, timeout: '' as unknown as number }));
-                      return;
-                    }
-                    const num = parseInt(val);
-                    if (!isNaN(num)) {
-                      setSettings((prev) => ({ ...prev, timeout: num }));
-                    }
-                  }}
-                  onBlur={() => {
-                    // 失去焦点时验证范围
-                    const current = settings.timeout;
-                    const num = typeof current === 'number' && !isNaN(current) ? current : 30;
-                    setSettings((prev) => ({
-                      ...prev,
-                      timeout: Math.max(5, Math.min(60, num)),
-                    }));
-                  }}
-                  className='w-24 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 text-sm'
+                  type='url'
+                  value={settings.customApiUrl}
+                  onChange={(e) => setSettings((prev) => ({ ...prev, customApiUrl: e.target.value }))}
+                  placeholder='https://your-danmu-api.vercel.app'
+                  className='w-full px-3 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
                 />
-                <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
-                  范围 5-60 秒，建议 30 秒
-                </p>
               </div>
 
-              {/* 测试连接 */}
-              <div className='border-t border-gray-200 dark:border-white/[0.08] pt-4'>
-                <button
-                  type='button'
-                  onClick={testConnection}
-                  disabled={isTesting}
-                  className='px-4 py-2 bg-gray-100 dark:bg-white/[0.06] hover:bg-gray-200 dark:hover:bg-white/[0.12] disabled:opacity-50 text-gray-700 dark:text-gray-300 rounded-lg text-sm transition-colors'
-                >
-                  {isTesting ? '测试中...' : '测试连接'}
-                </button>
-
-                {testResult && (
-                  <div
-                    className={`mt-3 p-3 rounded-lg flex items-center gap-2 ${
-                      testResult.success
-                        ? 'bg-green-50 dark:bg-white/[0.03] text-green-700 dark:text-green-400'
-                        : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
-                    }`}
-                  >
-                    {testResult.success ? (
-                      <CheckCircle className='h-4 w-4 flex-shrink-0' />
-                    ) : (
-                      <AlertCircle className='h-4 w-4 flex-shrink-0' />
-                    )}
-                    <span className='text-sm'>{testResult.message}</span>
-                  </div>
-                )}
-              </div>
-
-              {/* 默认 API 信息 */}
-              <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3 overflow-hidden'>
-                <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
-                  默认弹幕服务
-                </h4>
-                <div className='text-xs text-blue-800 dark:text-blue-300 space-y-1'>
-                  <div className='flex flex-col sm:flex-row sm:items-center gap-1'>
-                    <span className='font-medium shrink-0'>API地址：</span>
-                    <code className='bg-blue-100 dark:bg-blue-800/50 px-1 rounded break-all'>
-                      {DEFAULT_DANMU_API_URL}
-                    </code>
-                  </div>
-                  <div className='flex flex-col sm:flex-row sm:items-center gap-1'>
-                    <span className='font-medium shrink-0'>Token：</span>
-                    <code className='bg-blue-100 dark:bg-blue-800/50 px-1 rounded break-all'>
-                      {DEFAULT_DANMU_API_TOKEN}
-                    </code>
-                  </div>
-                </div>
+              <div>
+                <label className='block text-xs font-medium text-gray-600 dark:text-white/65 mb-1.5'>
+                  API Token
+                </label>
+                <input
+                  type='text'
+                  value={settings.customToken}
+                  onChange={(e) => setSettings((prev) => ({ ...prev, customToken: e.target.value }))}
+                  placeholder='your-token'
+                  className='w-full px-3 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
+                />
               </div>
             </div>
           )}
-        </div>
-      </div>
 
-      {/* 保存按钮 */}
-      <div className='flex justify-end pt-4 sm:pt-6'>
+          {/* 超时设置 */}
+          <div>
+            <label className='block text-xs font-medium text-gray-600 dark:text-white/65 mb-1.5'>
+              请求超时时间（秒）
+            </label>
+            <input
+              type='number'
+              min={5}
+              max={60}
+              value={settings.timeout}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val === '') {
+                  setSettings((prev) => ({ ...prev, timeout: '' as unknown as number }));
+                  return;
+                }
+                const num = parseInt(val);
+                if (!isNaN(num)) {
+                  setSettings((prev) => ({ ...prev, timeout: num }));
+                }
+              }}
+              onBlur={() => {
+                const current = settings.timeout;
+                const num = typeof current === 'number' && !isNaN(current) ? current : 30;
+                setSettings((prev) => ({
+                  ...prev,
+                  timeout: Math.max(5, Math.min(60, num)),
+                }));
+              }}
+              className='w-28 px-3 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white tabular-nums focus:outline-none focus:border-sky-400/70'
+            />
+            <p className='text-[11px] text-gray-400 dark:text-white/40 mt-1'>
+              范围 5–60 秒，建议 30 秒
+            </p>
+          </div>
+
+          {testResult && (
+            <div
+              className={`px-4 py-3 rounded-xl text-xs border flex items-center gap-2 ${
+                testResult.success
+                  ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border-emerald-500/20'
+                  : 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-500/20'
+              }`}
+            >
+              {testResult.success ? (
+                <CheckCircle className='h-4 w-4 shrink-0' />
+              ) : (
+                <AlertCircle className='h-4 w-4 shrink-0' />
+              )}
+              <span>{testResult.message}</span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 底部操作栏（次按钮中性玻璃胶囊 + 主按钮纯白胶囊） */}
+      <div className='flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]'>
+        {settings.enabled && (
+          <button
+            type='button'
+            onClick={testConnection}
+            disabled={isTesting}
+            className='px-4 py-2 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 text-xs font-medium disabled:opacity-40 transition-colors'
+          >
+            {isTesting ? '测试中...' : '测试连接'}
+          </button>
+        )}
         <button
+          type='button'
           onClick={handleSave}
           disabled={isLoading}
-          className='w-full sm:w-auto px-6 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors'
+          className='px-5 py-2 rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 text-xs font-semibold disabled:opacity-40 transition-colors'
         >
           {isLoading ? '保存中...' : '保存配置'}
         </button>

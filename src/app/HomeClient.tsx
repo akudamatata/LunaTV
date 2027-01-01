@@ -1304,8 +1304,8 @@ function HomeClient({ initialConfig }: {
                 </div>
               )}
 
-              {/* 继续观看（紧贴 Hero 底部渐变无缝露出） */}
-              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 ? '-mt-2 relative z-10' : ''}>
+              {/* 继续观看（去掉 -mt-2 负边距，彻底消除无继续观看时 8px 上拉吞顶） */}
+              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 ? 'relative z-10 pt-2' : ''}>
                 {state.homePageConfig.showContinueWatching && <ContinueWatching />}
               </div>
 
@@ -1315,7 +1315,7 @@ function HomeClient({ initialConfig }: {
                 return null;
               })()}
               {state.homePageConfig.showUpcomingReleases && upcomingReleases.length > 0 && (
-                <section className='mb-8'>
+                <section className='relative z-10 mb-8'>
                   <div className='mb-4 flex flex-wrap items-center justify-between gap-2'>
                     <div className='flex flex-wrap items-center gap-3'>
                       <SectionTitle title="即将上映" icon={Calendar} />
@@ -1653,7 +1653,7 @@ function HomeClient({ initialConfig }: {
           }}
         >
           <div
-            className='w-full max-w-md rounded-xl bg-white p-6 shadow-xl dark:bg-gray-900 transform transition-all duration-300 hover:shadow-2xl'
+            className='w-full max-w-md rounded-2xl bg-white dark:bg-[#111216] border border-black/[0.08] dark:border-white/[0.1] p-6 shadow-2xl shadow-black/50'
             onTouchMove={(e) => {
               // 允许公告内容区域正常滚动，阻止事件冒泡到外层
               e.stopPropagation();
@@ -1662,22 +1662,21 @@ function HomeClient({ initialConfig }: {
               touchAction: 'auto', // 允许内容区域的正常触摸操作
             }}
           >
-            <div className='mb-4'>
-              <h3 className='text-2xl font-bold tracking-tight text-gray-800 dark:text-white border-b border-green-500 pb-1'>
-                提示
+            <div className='mb-4 pb-3 border-b border-black/[0.06] dark:border-white/[0.08]'>
+              <h3 className='text-lg font-semibold tracking-tight text-gray-900 dark:text-white'>
+                站点提示
               </h3>
             </div>
             <div className='mb-6'>
-              <div className='relative overflow-hidden rounded-lg mb-4 bg-green-50 dark:bg-green-900/20'>
-                <div className='absolute inset-y-0 left-0 w-1.5 bg-green-500 dark:bg-green-400'></div>
-                <p className='ml-4 text-gray-600 dark:text-gray-300 leading-relaxed'>
+              <div className='rounded-xl p-4 bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.07]'>
+                <p className='text-sm text-gray-600 dark:text-white/75 leading-relaxed'>
                   {announcement}
                 </p>
               </div>
             </div>
             <button
               onClick={() => handleCloseAnnouncement(announcement)}
-              className='w-full rounded-lg bg-linear-to-r from-green-600 to-green-700 px-4 py-3 text-white font-medium shadow-md hover:shadow-lg hover:from-green-700 hover:to-green-800 dark:from-green-600 dark:to-green-700 dark:hover:from-green-700 dark:hover:to-green-800 transition-all duration-300 transform hover:-translate-y-0.5'
+              className='w-full rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 px-4 py-2.5 text-sm font-semibold text-white dark:text-gray-950 transition-colors'
             >
               我知道了
             </button>

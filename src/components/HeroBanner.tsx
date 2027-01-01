@@ -113,7 +113,7 @@ function HeroBanner({
 
   return (
     <div
-      className='relative w-full h-[clamp(340px,calc(100vh-396px),660px)] overflow-hidden bg-black group select-none'
+      className='relative w-full h-[clamp(360px,calc(100vh-380px),72vh)] overflow-hidden bg-black group select-none'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...swipeHandlers}

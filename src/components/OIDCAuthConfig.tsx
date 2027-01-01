@@ -238,12 +238,12 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
         <div className='space-y-4'>
           {/* 迁移提示 */}
           {localProviders.length === 0 && localConfig.enabled && (
-            <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4'>
+            <div className='bg-yellow-50 dark:bg-white/[0.03] border border-yellow-200 dark:border-white/[0.08] rounded-lg p-4'>
               <div className='flex gap-3'>
-                <AlertCircle className='w-5 h-5 text-yellow-600 dark:text-yellow-400 shrink-0 mt-0.5' />
+                <AlertCircle className='w-5 h-5 text-yellow-600 dark:text-white/60 shrink-0 mt-0.5' />
                 <div className='flex-1'>
                   <p className='text-sm text-yellow-800 dark:text-yellow-200 font-semibold'>检测到旧版单 Provider 配置</p>
-                  <p className='text-sm text-yellow-700 dark:text-yellow-300 mt-1'>
+                  <p className='text-sm text-yellow-700 dark:text-white/70 mt-1'>
                     您可以将现有配置迁移到多 Provider 模式，这样可以同时配置多个登录提供商。
                   </p>
                   <button
@@ -315,7 +315,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
       {/* 配置提示 */}
       <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3 md:p-4'>
         <div className='flex gap-2 md:gap-3'>
-          <AlertCircle className='w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5' />
+          <AlertCircle className='w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5' />
           <div className='text-xs md:text-sm text-blue-800 dark:text-blue-200 space-y-2 overflow-x-auto'>
             <p className='font-semibold'>常见 OIDC 提供商：</p>
             <ul className='list-disc list-inside space-y-1 ml-2'>
@@ -328,7 +328,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
               <li className='break-all'><strong>LinuxDo</strong>: <span className='text-xs'>https://connect.linux.do</span></li>
               <li className='break-all'><strong>自建 Keycloak</strong>: <span className='text-xs'>https://your-domain/realms/your-realm</span></li>
             </ul>
-            <p className='text-xs text-blue-600 dark:text-blue-300 mt-2'>
+            <p className='text-xs text-blue-600 dark:text-white/75 mt-2'>
               填写 Issuer URL 后点击"自动发现"可自动获取端点配置
             </p>
           </div>
@@ -403,7 +403,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
             type='button'
             onClick={handleDiscover}
             disabled={discovering || !localConfig.issuer}
-            className='px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2 whitespace-nowrap'
+            className='px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed text-white dark:text-gray-950 font-semibold rounded-full font-medium transition-colors flex items-center justify-center gap-2 whitespace-nowrap'
           >
             <Globe className='w-4 h-4' />
             <span className='hidden sm:inline'>{discovering ? '发现中...' : '自动发现'}</span>
@@ -592,7 +592,7 @@ export function OIDCAuthConfig({ config, providers = [], onSave, onSaveProviders
         <button
           onClick={handleSave}
           disabled={saving || !hasChanges}
-          className='px-6 py-2.5 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex items-center gap-2'
+          className='px-6 py-2.5 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed text-white dark:text-gray-950 font-semibold rounded-full font-medium transition-colors flex items-center gap-2'
         >
           <Save className='w-4 h-4' />
           {saving ? '保存中...' : '保存配置'}
@@ -710,7 +710,7 @@ function ProviderEditModal({
               placeholder='google, github, linuxdo, custom, etc.'
             />
             <div className='mt-1 text-xs text-gray-500 dark:text-gray-400 space-y-2'>
-              <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-2'>
+              <div className='bg-yellow-50 dark:bg-white/[0.03] border border-yellow-200 dark:border-white/[0.08] rounded p-2'>
                 <p className='font-semibold text-yellow-800 dark:text-yellow-200'>ID 规则说明：</p>
               </div>
               <div>
@@ -805,7 +805,7 @@ function ProviderEditModal({
                 type='button'
                 onClick={handleDiscover}
                 disabled={discovering || !localProvider.issuer}
-                className='px-4 py-2 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2 whitespace-nowrap'
+                className='px-4 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed text-white dark:text-gray-950 font-semibold rounded-full font-medium transition-colors flex items-center justify-center gap-2 whitespace-nowrap'
               >
                 <Globe className='w-4 h-4' />
                 <span className='hidden sm:inline'>{discovering ? '发现中...' : '自动发现'}</span>

@@ -348,7 +348,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
   };
 
   return (
-    <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6 overflow-hidden'>
+    <div className='space-y-4 overflow-hidden'>
       <div className='flex items-center gap-3 mb-6'>
         <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-blue-600 flex-shrink-0' />
         <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -423,7 +423,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                     <button
                       type="button"
                       onClick={copyToken}
-                      className='px-3 sm:px-4 py-2 text-sm bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-blue-300 rounded-lg flex items-center justify-center gap-1.5 sm:gap-2 transition-colors'
+                      className='px-3 sm:px-4 py-2 text-sm bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-white/75 rounded-lg flex items-center justify-center gap-1.5 sm:gap-2 transition-colors'
                     >
                       <Copy className='h-4 w-4 flex-shrink-0' />
                       <span className='truncate'>复制</span>
@@ -593,10 +593,10 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
               </div>
 
               <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3'>
-                <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
+                <h4 className='text-sm font-semibold text-blue-900 dark:text-white/75 mb-2'>
                   功能说明
                 </h4>
-                <ul className='text-xs text-blue-800 dark:text-blue-300 space-y-1'>
+                <ul className='text-xs text-blue-800 dark:text-white/75 space-y-1'>
                   <li>• 通过Cloudflare全球CDN加速视频源API访问</li>
                   <li>• 自动转发TVBox的所有API参数（ac=list, ac=detail等）</li>
                   <li>• 为每个源生成唯一路径，提升兼容性</li>
@@ -604,11 +604,11 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                 </ul>
               </div>
 
-              <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3'>
-                <h4 className='text-sm font-semibold text-yellow-900 dark:text-yellow-300 mb-2'>
+              <div className='bg-yellow-50 dark:bg-white/[0.03] border border-yellow-200 dark:border-white/[0.08] rounded-lg p-3'>
+                <h4 className='text-sm font-semibold text-yellow-900 dark:text-white/70 mb-2'>
                   部署说明
                 </h4>
-                <p className='text-xs text-yellow-800 dark:text-yellow-300'>
+                <p className='text-xs text-yellow-800 dark:text-white/70'>
                   如需自定义部署，请参考：<a href='https://github.com/SzeMeng76/CORSAPI' target='_blank' rel='noopener noreferrer' className='underline hover:text-yellow-600'>CORSAPI项目</a>
                 </p>
               </div>
@@ -618,7 +618,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
         {/* URL示例 */}
         <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
-          <h3 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
+          <h3 className='text-sm font-semibold text-blue-900 dark:text-white/75 mb-2'>
             TVBox配置URL
           </h3>
           <div className='space-y-2'>
@@ -636,7 +636,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                   navigator.clipboard.writeText(generateExampleURL());
                   showMessage('success', 'URL已复制到剪贴板');
                 }}
-                className='px-2 sm:px-4 py-2 text-xs sm:text-sm bg-blue-100 dark:bg-white/[0.08] hover:bg-blue-200 dark:hover:bg-blue-700 text-blue-700 dark:text-blue-300 rounded-lg flex items-center justify-center gap-1 sm:gap-2 transition-colors'
+                className='px-2 sm:px-4 py-2 text-xs sm:text-sm bg-blue-100 dark:bg-white/[0.08] hover:bg-blue-200 dark:hover:bg-blue-700 text-blue-700 dark:text-white/75 rounded-lg flex items-center justify-center gap-1 sm:gap-2 transition-colors'
               >
                 <Copy className='h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0' />
                 <span className='truncate'>复制</span>
@@ -663,7 +663,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
             </div>
           </div>
           
-          <p className='text-xs text-blue-700 dark:text-blue-400 mt-3'>
+          <p className='text-xs text-blue-700 dark:text-sky-400 mt-3'>
             在TVBox中导入此URL即可使用。Base64格式请在URL后添加 &format=base64
           </p>
         </div>
@@ -673,18 +673,18 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
           <div className={`border rounded-lg p-4 ${
             diagnoseResult.pass
               ? 'bg-green-50 dark:bg-white/[0.03] border-green-200 dark:border-white/[0.08]'
-              : 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800'
+              : 'bg-yellow-50 dark:bg-white/[0.03] border-yellow-200 dark:border-white/[0.08]'
           }`}>
             <div className='flex items-center gap-2 mb-3'>
               {diagnoseResult.pass ? (
                 <CheckCircle className='h-5 w-5 text-green-600 dark:text-green-400' />
               ) : (
-                <AlertCircle className='h-5 w-5 text-yellow-600 dark:text-yellow-400' />
+                <AlertCircle className='h-5 w-5 text-yellow-600 dark:text-white/60' />
               )}
               <h3 className={`text-sm font-semibold ${
                 diagnoseResult.pass
                   ? 'text-green-900 dark:text-green-300'
-                  : 'text-yellow-900 dark:text-yellow-300'
+                  : 'text-yellow-900 dark:text-white/70'
               }`}>
                 诊断结果 {diagnoseResult.pass ? '✓ 通过' : '⚠ 发现问题'}
               </h3>
@@ -728,7 +728,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                     <div className='text-gray-600 dark:text-gray-400'>私网API数量:</div>
                     <div className='text-gray-900 dark:text-gray-100 mb-1 sm:mb-0'>
                       {diagnoseResult.privateApis > 0 ? (
-                        <span className='text-yellow-600 dark:text-yellow-400'>{diagnoseResult.privateApis}</span>
+                        <span className='text-yellow-600 dark:text-white/60'>{diagnoseResult.privateApis}</span>
                       ) : (
                         <span className='text-green-600 dark:text-green-400'>0</span>
                       )}
@@ -758,7 +758,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                     {diagnoseResult.spiderPrivate !== undefined && (
                       <div className='text-xs'>
                         {diagnoseResult.spiderPrivate ? (
-                          <span className='text-yellow-600 dark:text-yellow-400'>⚠ Spider 是私网地址</span>
+                          <span className='text-yellow-600 dark:text-white/60'>⚠ Spider 是私网地址</span>
                         ) : (
                           <span className='text-green-600 dark:text-green-400'>✓ Spider 是公网地址</span>
                         )}
@@ -781,7 +781,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                     )}
                     {diagnoseResult.spiderSizeKB !== undefined && (
                       <div className='text-xs'>
-                        <span className={diagnoseResult.spiderSizeKB < 50 ? 'text-yellow-600 dark:text-yellow-400' : 'text-green-600 dark:text-green-400'}>
+                        <span className={diagnoseResult.spiderSizeKB < 50 ? 'text-yellow-600 dark:text-white/60' : 'text-green-600 dark:text-green-400'}>
                           {diagnoseResult.spiderSizeKB < 50 ? '⚠' : '✓'} 文件大小: {diagnoseResult.spiderSizeKB}KB
                         </span>
                       </div>
@@ -797,7 +797,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
                   {((diagnoseResult as any).spider_url || (diagnoseResult as any).spider_md5) && (
                     <div className='mt-2 p-2 bg-blue-50 dark:bg-white/[0.03] rounded text-xs'>
                       <div className='font-medium text-blue-800 dark:text-blue-200 mb-1'>Spider Jar 状态:</div>
-                      <div className='space-y-0.5 text-blue-700 dark:text-blue-300'>
+                      <div className='space-y-0.5 text-blue-700 dark:text-white/75'>
                         {(diagnoseResult as any).spider_url && (
                           <div className='break-all'>• 来源: {(diagnoseResult as any).spider_url}</div>
                         )}
@@ -834,9 +834,9 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
 
               {/* 问题列表 */}
               {diagnoseResult.issues && diagnoseResult.issues.length > 0 && (
-                <div className='mt-3 pt-3 border-t border-yellow-200 dark:border-yellow-800'>
-                  <div className='text-yellow-900 dark:text-yellow-300 font-medium mb-2'>发现以下问题:</div>
-                  <ul className='list-disc list-inside space-y-1 text-yellow-800 dark:text-yellow-400'>
+                <div className='mt-3 pt-3 border-t border-yellow-200 dark:border-white/[0.08]'>
+                  <div className='text-yellow-900 dark:text-white/70 font-medium mb-2'>发现以下问题:</div>
+                  <ul className='list-disc list-inside space-y-1 text-yellow-800 dark:text-white/60'>
                     {diagnoseResult.issues.map((issue: string, idx: number) => (
                       <li key={idx}>{issue}</li>
                     ))}
@@ -927,7 +927,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
             )}
 
             <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-blue-700 rounded p-3'>
-              <p className='text-xs text-blue-700 dark:text-blue-300'>
+              <p className='text-xs text-blue-700 dark:text-white/75'>
                 <strong>提示：</strong>留空则使用默认 JAR 源。配置后，TVBox 将通过 <code className='bg-blue-100 dark:bg-white/[0.08] px-1 rounded'>/api/proxy/spider.jar?url=你的URL</code> 访问
               </p>
             </div>
@@ -940,7 +940,7 @@ const TVBoxSecurityConfig = ({ config, refreshConfig }: TVBoxSecurityConfigProps
         <button
           onClick={handleSave}
           disabled={isLoading}
-          className='px-6 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg font-medium transition-colors'
+          className='px-6 py-2 bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed text-white dark:text-gray-950 font-semibold rounded-full font-medium transition-colors'
         >
           {isLoading ? '保存中...' : '保存配置'}
         </button>

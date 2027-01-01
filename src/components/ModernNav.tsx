@@ -159,7 +159,7 @@ export default function ModernNav({
     );
   };
 
-  const isOverlayNav = pathname === '/' && homeTab === 'home' && !scrolled;
+  const isOverlayNav = ((pathname === '/' && homeTab === 'home') || pathname === '/play') && !scrolled;
 
   return (
     <>

@@ -234,7 +234,7 @@ const AlertModal = ({
       case 'error':
         return 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800';
       case 'warning':
-        return 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800';
+        return 'bg-yellow-50 dark:bg-white/[0.03] border-yellow-200 dark:border-white/[0.08]';
       default:
         return 'bg-blue-50 dark:bg-white/[0.03] border-blue-200 dark:border-white/[0.08]';
     }
@@ -1367,7 +1367,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
 
               {config.SiteConfig.DefaultUserTags && config.SiteConfig.DefaultUserTags.length > 0 && (
                 <div className='mt-3 p-2 bg-blue-50 dark:bg-white/[0.03] rounded-md border border-blue-200 dark:border-white/[0.08]'>
-                  <div className='text-xs text-blue-700 dark:text-blue-300'>
+                  <div className='text-xs text-blue-700 dark:text-white/75'>
                     已选择 {config.SiteConfig.DefaultUserTags.length} 个默认分组，新用户将获得这些分组的权限并集
                   </div>
                 </div>
@@ -1468,7 +1468,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                     <div className='flex flex-col items-center justify-center'>
                       <div className='relative mb-4'>
                         <div className='w-16 h-16 bg-linear-to-br from-blue-100 to-indigo-200 dark:from-blue-900/40 dark:to-indigo-900/40 rounded-2xl flex items-center justify-center shadow-lg'>
-                          <svg className='w-8 h-8 text-blue-500 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                          <svg className='w-8 h-8 text-blue-500 dark:text-sky-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                             <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'></path>
                           </svg>
                         </div>
@@ -1608,7 +1608,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
         {/* 修改密码表单 */}
         {showChangePasswordForm && (
           <div className='mb-4 p-4 bg-blue-50 dark:bg-white/[0.03] rounded-lg border border-blue-200 dark:border-blue-700'>
-            <h5 className='text-sm font-medium text-blue-800 dark:text-blue-300 mb-3'>
+            <h5 className='text-sm font-medium text-blue-800 dark:text-white/75 mb-3'>
               修改用户密码
             </h5>
             <div className='flex flex-col sm:flex-row gap-4 sm:gap-3'>
@@ -1801,7 +1801,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         <td className='px-3 py-2.5 whitespace-nowrap'>
                           <span
                             className={`px-2 py-1 text-xs rounded-full ${user.role === 'owner'
-                              ? 'bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300'
+                              ? 'bg-yellow-100 dark:bg-white/[0.03] text-yellow-800 dark:text-white/70'
                               : user.role === 'admin'
                                 ? 'bg-purple-100 dark:bg-white/[0.03] text-purple-800 dark:text-white/75'
                                 : 'bg-gray-100 dark:bg-white/[0.06] text-gray-700 dark:text-gray-300'
@@ -2021,14 +2021,14 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               <div className='mb-6'>
                 <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
                   <div className='flex items-center space-x-2 mb-2'>
-                    <svg className='w-5 h-5 text-blue-600 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                    <svg className='w-5 h-5 text-blue-600 dark:text-sky-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                     </svg>
-                    <span className='text-sm font-medium text-blue-800 dark:text-blue-300'>
+                    <span className='text-sm font-medium text-blue-800 dark:text-white/75'>
                       配置说明
                     </span>
                   </div>
-                  <p className='text-sm text-blue-700 dark:text-blue-400 mt-1'>
+                  <p className='text-sm text-blue-700 dark:text-sky-400 mt-1'>
                     提示：全不选为无限制，选中的采集源将限制用户只能访问这些源
                   </p>
                 </div>
@@ -2089,7 +2089,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </button>
                 </div>
                 <div className='text-sm text-gray-600 dark:text-gray-400'>
-                  已选择：<span className='font-medium text-blue-600 dark:text-blue-400'>
+                  已选择：<span className='font-medium text-blue-600 dark:text-sky-400'>
                     {selectedApis.length > 0 ? `${selectedApis.length} 个源` : '无限制'}
                   </span>
                 </div>
@@ -2560,14 +2560,14 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               <div className='mb-6'>
                 <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
                   <div className='flex items-center space-x-2 mb-2'>
-                    <svg className='w-5 h-5 text-blue-600 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                    <svg className='w-5 h-5 text-blue-600 dark:text-sky-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                     </svg>
-                    <span className='text-sm font-medium text-blue-800 dark:text-blue-300'>
+                    <span className='text-sm font-medium text-blue-800 dark:text-white/75'>
                       配置说明
                     </span>
                   </div>
-                  <p className='text-sm text-blue-700 dark:text-blue-400 mt-1'>
+                  <p className='text-sm text-blue-700 dark:text-sky-400 mt-1'>
                     提示：选择"无用户组"为无限制，选择特定用户组将限制用户只能访问该用户组允许的采集源
                   </p>
                 </div>
@@ -2667,23 +2667,23 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 </div>
 
                 {deletingUserGroup.affectedUsers.length > 0 ? (
-                  <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4'>
+                  <div className='bg-yellow-50 dark:bg-white/[0.03] border border-yellow-200 dark:border-white/[0.08] rounded-lg p-4'>
                     <div className='flex items-center space-x-2 mb-2'>
-                      <svg className='w-5 h-5 text-yellow-600 dark:text-yellow-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                      <svg className='w-5 h-5 text-yellow-600 dark:text-white/60' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                         <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                       </svg>
-                      <span className='text-sm font-medium text-yellow-800 dark:text-yellow-300'>
+                      <span className='text-sm font-medium text-yellow-800 dark:text-white/70'>
                         将影响 {deletingUserGroup.affectedUsers.length} 个用户：
                       </span>
                     </div>
                     <div className='space-y-1'>
                       {deletingUserGroup.affectedUsers.map((user, index) => (
-                        <div key={index} className='text-sm text-yellow-700 dark:text-yellow-300'>
+                        <div key={index} className='text-sm text-yellow-700 dark:text-white/70'>
                           • {user.username} ({user.role})
                         </div>
                       ))}
                     </div>
-                    <p className='text-xs text-yellow-600 dark:text-yellow-400 mt-2'>
+                    <p className='text-xs text-yellow-600 dark:text-white/60 mt-2'>
                       这些用户的用户组将被自动移除
                     </p>
                   </div>
@@ -2844,14 +2844,14 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               <div className='mb-6'>
                 <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4 mb-4'>
                   <div className='flex items-center space-x-2 mb-2'>
-                    <svg className='w-5 h-5 text-blue-600 dark:text-blue-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                    <svg className='w-5 h-5 text-blue-600 dark:text-sky-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                     </svg>
-                    <span className='text-sm font-medium text-blue-800 dark:text-blue-300'>
+                    <span className='text-sm font-medium text-blue-800 dark:text-white/75'>
                       批量操作说明
                     </span>
                   </div>
-                  <p className='text-sm text-blue-700 dark:text-blue-400'>
+                  <p className='text-sm text-blue-700 dark:text-sky-400'>
                     将为选中的 <strong>{selectedUsers.size} 个用户</strong> 设置用户组，选择"无用户组"为无限制
                   </p>
                 </div>
@@ -3471,7 +3471,7 @@ const VideoSourceConfig = ({
       case 'validating':
         return {
           text: '检测中',
-          className: 'bg-blue-100 dark:bg-white/[0.03] text-blue-800 dark:text-blue-300',
+          className: 'bg-blue-100 dark:bg-white/[0.03] text-blue-800 dark:text-white/75',
           icon: '⟳',
           message: result.message
         };
@@ -3485,7 +3485,7 @@ const VideoSourceConfig = ({
       case 'no_results':
         return {
           text: '无法搜索',
-          className: 'bg-yellow-100 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-300',
+          className: 'bg-yellow-100 dark:bg-white/[0.03] text-yellow-800 dark:text-white/70',
           icon: '⚠',
           message: result.message
         };
@@ -3571,7 +3571,7 @@ const VideoSourceConfig = ({
             } ${isLoading(`toggleAdult_${source.key}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
             title={source.is_adult ? '点击取消成人资源标记' : '点击标记为成人资源'}
           >
-            <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${source.is_adult ? 'translate-x-6' : 'translate-x-1'}`} />
+            <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${source.is_adult ? 'translate-x-5' : 'translate-x-0.5'}`} />
           </button>
           {source.is_adult && (
             <span className='ml-2 text-xs text-red-600 dark:text-red-400'>🔞</span>
@@ -3945,33 +3945,39 @@ const VideoSourceConfig = ({
     <div className='space-y-6'>
       {/* Cloudflare Worker 代理配置 */}
       <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/10 dark:to-indigo-900/10'>
-        <div className='flex items-center justify-between mb-4'>
-          <div>
-            <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2'>
-              <svg className='w-5 h-5 text-blue-600' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+        <div className='flex items-center justify-between gap-4 mb-4'>
+          <div className='min-w-0'>
+            <h3 className='text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2'>
+              <svg className='w-4 h-4 text-sky-400 shrink-0' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M13 10V3L4 14h7v7l9-11h-7z' />
               </svg>
               Cloudflare Worker 代理加速
             </h3>
-            <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
-              为网页播放启用全球CDN加速，同时加速视频源API访问、视频/m3u8播放流，以及所有 TMDB 接口和图片请求（演员搜索、首页 Hero 横幅背景图/Logo、播放页背景图等）
+            <p className='text-xs text-gray-500 dark:text-white/45 mt-1'>
+              为网页播放启用全球 CDN 加速，同步加速视频源 API、m3u8 播放流及 TMDB 图片请求（不影响 TVBox，失败自动降级直连）
             </p>
           </div>
-          <label className='relative inline-flex items-center cursor-pointer'>
-            <input
-              type='checkbox'
-              checked={videoProxySettings.enabled}
-              onChange={(e) => setVideoProxySettings(prev => ({ ...prev, enabled: e.target.checked }))}
-              className='sr-only peer'
+          <button
+            type='button'
+            role='switch'
+            aria-checked={videoProxySettings.enabled}
+            onClick={() => setVideoProxySettings(prev => ({ ...prev, enabled: !prev.enabled }))}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+              videoProxySettings.enabled ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                videoProxySettings.enabled ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
             />
-            <div className="w-11 h-6 bg-gray-200 dark:bg-white/[0.06] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-white/[0.1] peer-checked:bg-sky-500"></div>
-          </label>
+          </button>
         </div>
 
         {videoProxySettings.enabled && (
-          <div className='space-y-3'>
+          <div className='space-y-3 mb-4'>
             <div>
-              <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>
+              <label className='block text-xs font-medium text-gray-600 dark:text-white/65 mb-1.5'>
                 Cloudflare Worker 地址
               </label>
               <input
@@ -3979,66 +3985,37 @@ const VideoSourceConfig = ({
                 value={videoProxySettings.proxyUrl}
                 onChange={(e) => setVideoProxySettings(prev => ({ ...prev, proxyUrl: e.target.value }))}
                 placeholder='https://your-worker.workers.dev'
-                className='w-full px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100'
+                className='w-full px-3 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
               />
-              <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
-                默认地址：https://corsapi.smone.workers.dev（支持自定义部署）
-              </p>
-            </div>
-
-            <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-3'>
-              <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
-                功能说明
-              </h4>
-              <ul className='text-xs text-blue-800 dark:text-blue-300 space-y-1'>
-                <li>• 通过Cloudflare全球CDN加速视频源API访问</li>
-                <li>• 自动转发所有API参数（ac=list, ac=detail等）</li>
-                <li>• 为每个源生成唯一路径，提升兼容性</li>
-                <li>• 播放m3u8/视频时自动经Worker代理转发，加速播放流</li>
-                <li>• Worker 代理失败时自动降级为直连，不影响正常播放</li>
-                <li>• 仅影响网页播放，不影响TVBox配置</li>
-              </ul>
-            </div>
-
-            <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3'>
-              <h4 className='text-sm font-semibold text-yellow-900 dark:text-yellow-300 mb-2'>
-                自定义部署
-              </h4>
-              <p className='text-xs text-yellow-800 dark:text-yellow-300'>
-                如需自定义部署Worker服务，请参考：
+              <p className='text-[11px] text-gray-400 dark:text-white/40 mt-1.5'>
+                默认地址：https://corsapi.smone.workers.dev · 如需自建请参考{' '}
                 <a
                   href='https://github.com/SzeMeng76/CORSAPI'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='underline hover:text-yellow-600 ml-1'
+                  className='text-sky-500 dark:text-sky-400 hover:underline'
                 >
-                  CORSAPI项目
+                  CORSAPI 项目
                 </a>
               </p>
             </div>
           </div>
         )}
 
-        <div className='flex justify-end gap-2'>
+        <div className='flex items-center justify-end gap-2'>
           <button
+            type='button'
             onClick={handleCheckProxyStatus}
             disabled={!videoProxySettings.enabled || isLoading('checkProxyStatus')}
-            className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-              !videoProxySettings.enabled || isLoading('checkProxyStatus')
-                ? 'bg-gray-300 dark:bg-gray-600 cursor-not-allowed text-gray-500'
-                : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold'
-            }`}
+            className='px-4 py-1.5 text-xs font-medium rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'
           >
             {isLoading('checkProxyStatus') ? '检测中...' : '检测代理状态'}
           </button>
           <button
+            type='button'
             onClick={handleSaveVideoProxy}
             disabled={isLoading('saveVideoProxy')}
-            className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-              isLoading('saveVideoProxy')
-                ? 'bg-gray-400 cursor-not-allowed'
-                : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold'
-            }`}
+            className='px-4 py-1.5 text-xs font-semibold rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'
           >
             {isLoading('saveVideoProxy') ? '保存中...' : '保存代理配置'}
           </button>
@@ -4832,7 +4809,7 @@ const CategoryConfig = ({
         <td className='px-3 py-2.5 whitespace-nowrap text-sm text-gray-900 dark:text-gray-100'>
           <span
             className={`px-2 py-1 text-xs rounded-full ${category.type === 'movie'
-              ? 'bg-blue-100 dark:bg-white/[0.03] text-blue-800 dark:text-blue-300'
+              ? 'bg-blue-100 dark:bg-white/[0.03] text-blue-800 dark:text-white/75'
               : 'bg-purple-100 dark:bg-white/[0.03] text-purple-800 dark:text-white/75'
               }`}
           >
@@ -5138,7 +5115,7 @@ const ConfigFileComponent = ({ config, refreshConfig }: { config: AdminConfig | 
   return (
     <div className='space-y-4'>
       {/* 配置订阅区域 */}
-      <div className='bg-white dark:bg-[#14161c] rounded-lg p-6 border border-gray-200 dark:border-white/[0.08] shadow-sm'>
+      <div className='rounded-xl p-5 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
         <div className='flex items-center justify-between mb-6'>
           <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
             配置订阅
@@ -5489,7 +5466,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
         showSuccess('保存成功', showAlert);
         await refreshConfig();
 
-        // 🔥 如果API返回shouldReload标志，自动刷新页面使配置立即生效（解决Docker缓存问题）
+        // 如果API返回shouldReload标志，自动刷新页面使配置立即生效（解决Docker缓存问题）
         if (data.shouldReload) {
           setTimeout(() => {
             window.location.reload();
@@ -5965,8 +5942,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200 ${
-                  cronSettings.enableAutoRefresh ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                  cronSettings.enableAutoRefresh ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
             </button>
@@ -6018,8 +5995,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200 ${
-                  cronSettings.onlyRefreshRecent ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                  cronSettings.onlyRefreshRecent ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
             </button>
@@ -6073,8 +6050,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
               }`}
             >
               <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200 ${
-                  cronSettings.onlyRefreshOngoing ? 'translate-x-6' : 'translate-x-1'
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                  cronSettings.onlyRefreshOngoing ? 'translate-x-5' : 'translate-x-0.5'
                 }`}
               />
             </button>
@@ -6326,8 +6303,8 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             }`}
           >
             <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                siteSettings.EnableTMDBActorSearch ? 'translate-x-6' : 'translate-x-1'
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                siteSettings.EnableTMDBActorSearch ? 'translate-x-5' : 'translate-x-0.5'
               }`}
             />
           </button>
@@ -7109,48 +7086,50 @@ const LiveSourceConfig = ({
 
   return (
     <div className='space-y-6'>
-      {/* 添加直播源表单 */}
-      <div className='flex items-center justify-between'>
-        <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300'>
+      {/* 添加直播源表单（次按钮统一中性玻璃胶囊，仅主按钮添加直播源为纯白胶囊） */}
+      <div className='flex flex-wrap items-center justify-between gap-3'>
+        <h4 className='text-sm font-semibold text-gray-900 dark:text-white'>
           直播源列表
         </h4>
-        <div className='flex items-center space-x-2'>
+        <div className='flex flex-wrap items-center gap-2'>
           <button
+            type='button'
             onClick={handleRefreshLiveSources}
             disabled={isRefreshing || isLoading('refreshLiveSources')}
-            className={`px-3 py-1.5 text-sm font-medium flex items-center space-x-2 ${isRefreshing || isLoading('refreshLiveSources')
-              ? 'bg-gray-400 dark:bg-gray-600 cursor-not-allowed text-white rounded-lg'
-              : 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 font-semibold rounded-lg transition-colors'
-              }`}
+            className={isRefreshing || isLoading('refreshLiveSources') ? buttonStyles.disabled : buttonStyles.secondary}
           >
             <span>{isRefreshing || isLoading('refreshLiveSources') ? '刷新中...' : '刷新直播源'}</span>
           </button>
           <button
+            type='button'
             onClick={() => setLiveImportExportModal({ isOpen: true, mode: 'import' })}
-            className={buttonStyles.primary}
+            className={`${buttonStyles.secondary} inline-flex items-center gap-1.5`}
           >
-            <Upload className='w-4 h-4 mr-1 inline' />
+            <Upload className='w-3.5 h-3.5' />
             导入 JSON
           </button>
           <button
+            type='button'
             onClick={() => setShowM3UImportForm(true)}
-            className={buttonStyles.primary}
+            className={`${buttonStyles.secondary} inline-flex items-center gap-1.5`}
           >
-            <Upload className='w-4 h-4 mr-1 inline' />
+            <Upload className='w-3.5 h-3.5' />
             导入 M3U
           </button>
           <button
+            type='button'
             onClick={() => setLiveImportExportModal({ isOpen: true, mode: 'export' })}
-            className={buttonStyles.primary}
+            className={`${buttonStyles.secondary} inline-flex items-center gap-1.5`}
           >
-            <Download className='w-4 h-4 mr-1 inline' />
+            <Download className='w-3.5 h-3.5' />
             导出
           </button>
           <button
+            type='button'
             onClick={() => setShowAddForm(!showAddForm)}
             className={showAddForm ? buttonStyles.secondary : buttonStyles.success}
           >
-            {showAddForm ? '取消' : '添加直播源'}
+            {showAddForm ? '取消' : '+ 添加直播源'}
           </button>
         </div>
       </div>
@@ -7195,7 +7174,7 @@ const LiveSourceConfig = ({
 
           <div className='bg-white dark:bg-[#14161c] rounded-lg px-3 py-2.5 border border-gray-200 dark:border-white/[0.08]'>
             <div className='text-xs text-gray-500 dark:text-gray-400 mb-1'>总检测数 / 估算流量节省</div>
-            <div className='text-base font-semibold text-blue-600 dark:text-blue-400'>
+            <div className='text-base font-semibold text-blue-600 dark:text-sky-400'>
               📈 {corsStats.totalChecked} 个源
               <span className='text-sm ml-3 text-green-600 dark:text-green-400 font-normal'>
                 💾 节省约 {corsStats.totalChecked > 0 ? Math.round((corsStats.directCount / corsStats.totalChecked) * 100) : 0}% 带宽
@@ -7286,7 +7265,7 @@ const LiveSourceConfig = ({
                     }`}
                 >
                   <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${newLiveSource.isTvBox ? 'translate-x-6' : 'translate-x-1'
+                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${newLiveSource.isTvBox ? 'translate-x-5' : 'translate-x-0.5'
                       }`}
                   />
                 </button>
@@ -7403,7 +7382,7 @@ const LiveSourceConfig = ({
                     }`}
                 >
                   <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${editingLiveSource.isTvBox ? 'translate-x-6' : 'translate-x-1'
+                    className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${editingLiveSource.isTvBox ? 'translate-x-5' : 'translate-x-0.5'
                       }`}
                   />
                 </button>
@@ -7964,16 +7943,16 @@ function AdminPageClient() {
               </div>
 
               <div className='mb-6'>
-                <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-4'>
+                <div className='bg-yellow-50 dark:bg-white/[0.03] border border-yellow-200 dark:border-white/[0.08] rounded-lg p-4 mb-4'>
                   <div className='flex items-center space-x-2 mb-2'>
-                    <svg className='w-5 h-5 text-yellow-600 dark:text-yellow-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                    <svg className='w-5 h-5 text-yellow-600 dark:text-white/60' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                       <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z' />
                     </svg>
-                    <span className='text-sm font-medium text-yellow-800 dark:text-yellow-300'>
+                    <span className='text-sm font-medium text-yellow-800 dark:text-white/70'>
                       危险操作警告
                     </span>
                   </div>
-                  <p className='text-sm text-yellow-700 dark:text-yellow-400'>
+                  <p className='text-sm text-yellow-700 dark:text-white/60'>
                     此操作将重置用户封禁和管理员设置、自定义视频源，站点配置将重置为默认值，是否继续？
                   </p>
                 </div>

@@ -19,9 +19,9 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
 
   const [aiSettings, setAiSettings] = useState({
     enabled: false,
-    apiUrl: '',  // 🔥 不给默认值
+    apiUrl: '',  // 不给默认值
     apiKey: '',
-    model: '',  // 🔥 不给默认值
+    model: '',  // 不给默认值
     temperature: 0.7,
     maxTokens: 3000,
     enableOrchestrator: false,
@@ -77,9 +77,9 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
       const keys = config.AIRecommendConfig.tavilyApiKeys || [];
       setAiSettings({
         enabled: config.AIRecommendConfig.enabled ?? false,
-        apiUrl: config.AIRecommendConfig.apiUrl || '',  // 🔥 不给默认值，保持空字符串
+        apiUrl: config.AIRecommendConfig.apiUrl || '',  // 不给默认值，保持空字符串
         apiKey: config.AIRecommendConfig.apiKey || '',
-        model: config.AIRecommendConfig.model || '',  // 🔥 不给默认值，保持空字符串
+        model: config.AIRecommendConfig.model || '',  // 不给默认值，保持空字符串
         temperature: config.AIRecommendConfig.temperature ?? 0.7,
         maxTokens: config.AIRecommendConfig.maxTokens ?? 3000,
         enableOrchestrator: config.AIRecommendConfig.enableOrchestrator ?? false,
@@ -112,7 +112,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
 
     // 基本验证
     if (settingsToSave.enabled) {
-      // 🔥 检查是否至少配置了一种模式
+      // 检查是否至少配置了一种模式
       const hasAIModel = !!(settingsToSave.apiUrl.trim() && settingsToSave.apiKey.trim() && settingsToSave.model.trim());
       const hasTavilySearch = !!(settingsToSave.enableOrchestrator && settingsToSave.enableWebSearch && keys.length > 0);
 
@@ -388,14 +388,14 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                       showMessage('success', '已自动添加 /v1 后缀');
                     }
                   }}
-                  className='absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-blue-300 rounded transition-colors'
+                  className='absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-white/75 rounded transition-colors'
                 >
                   +/v1
                 </button>
               </div>
               <div className='mt-2 space-y-2'>
                 <p className='text-xs text-gray-500 dark:text-gray-400'>
-                  <span className='text-yellow-600 dark:text-yellow-400'>提示：</span>
+                  <span className='text-yellow-600 dark:text-white/60'>提示：</span>
                   大多数OpenAI兼容API需要在地址末尾添加 <code className='bg-gray-100 dark:bg-[#14161c] px-1 rounded'>/v1</code>
                 </p>
                 <div className='grid grid-cols-1 gap-1 text-xs'>
@@ -422,7 +422,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                               setAiSettings(prev => ({ ...prev, apiUrl: provider.url }));
                               showMessage('success', `已设置为 ${provider.name} API地址`);
                             }}
-                            className='opacity-0 group-hover:opacity-100 ml-2 px-2 py-0.5 text-xs bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-blue-300 rounded transition-all'
+                            className='opacity-0 group-hover:opacity-100 ml-2 px-2 py-0.5 text-xs bg-blue-100 dark:bg-blue-900 hover:bg-blue-200 dark:hover:bg-blue-800 text-blue-700 dark:text-white/75 rounded transition-all'
                           >
                             使用
                           </button>
@@ -518,7 +518,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                 />
                 <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
                   限制AI回复的最大长度。推荐设置：GPT-5/o1/o3/o4推理模型建议2000+，普通模型500-4000即可。
-                  <span className="text-yellow-600 dark:text-yellow-400">设置过低可能导致空回复！</span>
+                  <span className="text-yellow-600 dark:text-white/60">设置过低可能导致空回复！</span>
                 </p>
               </div>
             </div>
@@ -528,14 +528,14 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
 
       {/* 智能协调器设置（高级） */}
       {aiSettings.enabled && (
-        <div className='bg-white dark:bg-[#14161c] rounded-lg p-6 border border-gray-200 dark:border-white/[0.08] shadow-sm'>
+        <div className='rounded-xl p-5 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
           <div className='mb-6'>
             <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2'>智能协调器设置（高级）</h3>
             <div className='flex items-center space-x-2 text-sm text-sky-500 dark:text-sky-400 bg-purple-50 dark:bg-white/[0.03] px-3 py-2 rounded-lg'>
               <svg className='h-4 w-4' fill='currentColor' viewBox='0 0 20 20'>
                 <path fillRule='evenodd' d='M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z' clipRule='evenodd' />
               </svg>
-              <span>🔥 开启后AI可自动判断是否需要联网搜索获取最新信息（如：最新上映、演员动态等）</span>
+              <span>开启后AI可自动判断是否需要联网搜索获取最新信息（如：最新上映、演员动态等）</span>
             </div>
           </div>
 
@@ -552,8 +552,8 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                 aiSettings.enableOrchestrator
                   ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
               }`}>
-                <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                  aiSettings.enableOrchestrator ? 'translate-x-6' : 'translate-x-1'
+                <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                  aiSettings.enableOrchestrator ? 'translate-x-5' : 'translate-x-0.5'
                 }`} />
               </div>
               <span className='ml-3 text-sm font-medium text-gray-900 dark:text-gray-100'>
@@ -581,8 +581,8 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                     aiSettings.enableWebSearch
                       ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
                   }`}>
-                    <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      aiSettings.enableWebSearch ? 'translate-x-6' : 'translate-x-1'
+                    <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                      aiSettings.enableWebSearch ? 'translate-x-5' : 'translate-x-0.5'
                     }`} />
                   </div>
                   <span className='ml-3 text-sm font-medium text-gray-900 dark:text-gray-100'>
@@ -625,8 +625,8 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                       多个API Key用<strong>逗号</strong>分隔，系统会自动轮询使用以提高免费额度
                     </p>
                     <div className='text-xs bg-blue-50 dark:bg-white/[0.03] px-3 py-2 rounded-lg space-y-1'>
-                      <p className='font-semibold text-blue-700 dark:text-blue-300'> 免费额度说明：</p>
-                      <ul className='list-disc list-inside space-y-0.5 text-blue-600 dark:text-blue-400'>
+                      <p className='font-semibold text-blue-700 dark:text-white/75'> 免费额度说明：</p>
+                      <ul className='list-disc list-inside space-y-0.5 text-blue-600 dark:text-sky-400'>
                         <li>每个Tavily账号提供 <strong>1000次</strong> 免费API调用/月</li>
                         <li>配置多个Key可实现轮询，失败时自动切换下一个Key</li>
                         <li>例如：配置5个Key = 5000次/月免费额度</li>
@@ -663,7 +663,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                             <button
                               onClick={() => fetchTavilyUsage()}
                               disabled={tavilyUsage.loading}
-                              className='px-3 py-1.5 text-xs font-medium bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-md transition-colors flex items-center gap-1.5'
+                              className='px-3 py-1.5 text-xs font-medium bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 disabled:opacity-40 disabled:cursor-not-allowed text-white dark:text-gray-950 font-semibold rounded-full transition-colors flex items-center gap-1.5'
                             >
                               <svg className={`h-3.5 w-3.5 ${tavilyUsage.loading ? 'animate-spin' : ''}`} fill='none' stroke='currentColor' viewBox='0 0 24 24'>
                                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15' />
@@ -675,7 +675,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                       </div>
 
                       {aiSettings.tavilyApiKeys.length > 1 && (
-                        <div className='text-xs bg-yellow-50 dark:bg-yellow-900/20 px-3 py-2 rounded-lg text-yellow-700 dark:text-yellow-300 flex items-center gap-2'>
+                        <div className='text-xs bg-yellow-50 dark:bg-white/[0.03] px-3 py-2 rounded-lg text-yellow-700 dark:text-white/70 flex items-center gap-2'>
                           <svg className='h-4 w-4 flex-shrink-0' fill='currentColor' viewBox='0 0 20 20'>
                             <path fillRule='evenodd' d='M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z' clipRule='evenodd' />
                           </svg>
@@ -698,7 +698,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                           return (
                             <div
                               key={index}
-                              className='bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/10 dark:to-blue-900/10 border border-purple-200 dark:border-white/[0.08] rounded-lg p-3'
+                              className='bg-gradient-to-r from-purple-50 to-blue-50 dark:from-white/[0.03] dark:to-white/[0.02] border border-purple-200 dark:border-white/[0.08] rounded-lg p-3'
                             >
                               <div className='flex items-center justify-between mb-2'>
                                 <span className='text-xs font-mono text-gray-600 dark:text-gray-400'>
@@ -713,7 +713,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                                   <button
                                     onClick={() => fetchTavilyUsage(index)}
                                     disabled={tavilyUsage.loading}
-                                    className='px-2 py-1 text-xs bg-purple-600 hover:bg-purple-700 disabled:bg-gray-400 text-white rounded transition-colors'
+                                    className='px-2 py-1 text-xs bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] disabled:opacity-40 text-gray-900 dark:text-white rounded-full transition-colors'
                                     title='查询此Key的用量'
                                   >
                                     {usage ? '刷新' : '查询'}
@@ -730,7 +730,7 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
                                 </div>
                               ) : usage.wafBlocked ? (
                                 <div className='space-y-2'>
-                                  <div className='text-xs bg-orange-50 dark:bg-orange-900/20 px-3 py-2 rounded-lg border border-orange-200 dark:border-orange-800'>
+                                  <div className='text-xs bg-orange-50 dark:bg-white/[0.03] px-3 py-2 rounded-lg border border-orange-200 dark:border-white/[0.08]'>
                                     <div className='flex items-start gap-2 text-orange-700 dark:text-orange-300'>
                                       <svg className='h-4 w-4 flex-shrink-0 mt-0.5' fill='currentColor' viewBox='0 0 20 20'>
                                         <path fillRule='evenodd' d='M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z' clipRule='evenodd' />
@@ -835,35 +835,25 @@ const AIRecommendConfig = ({ config, refreshConfig }: AIRecommendConfigProps) =>
         </div>
       )}
 
-      {/* 操作按钮 */}
-      <div className='flex flex-wrap gap-3'>
-        {/* 测试连接按钮 - 只在启用AI时显示 */}
+      {/* 操作按钮（次按钮中性玻璃胶囊 + 主按钮纯白胶囊） */}
+      <div className='flex flex-wrap items-center justify-end gap-2.5 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]'>
         {aiSettings.enabled && (
           <button
+            type='button'
             onClick={handleTest}
             disabled={isLoading}
-            className='flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors'
+            className='inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-gray-700 dark:text-white/85 text-xs font-medium disabled:opacity-40 disabled:cursor-not-allowed transition-colors'
           >
-            <svg className='h-4 w-4 mr-2' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-              <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' />
-            </svg>
             {isLoading ? '测试中...' : '测试连接'}
           </button>
         )}
-        
-        {/* 保存按钮 - 始终显示 */}
+
         <button
+          type='button'
           onClick={handleSave}
           disabled={isLoading}
-          className={`flex items-center px-4 py-2 ${
-            hasUnsavedChanges
-              ? 'bg-orange-600 hover:bg-orange-700 animate-pulse'
-              : 'bg-blue-600 hover:bg-blue-700'
-          } disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors`}
+          className='inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-colors'
         >
-          <svg className='h-4 w-4 mr-2' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2} d='M5 13l4 4L19 7' />
-          </svg>
           {isLoading ? '保存中...' : hasUnsavedChanges ? '保存配置（有未保存更改）' : '保存配置'}
         </button>
       </div>

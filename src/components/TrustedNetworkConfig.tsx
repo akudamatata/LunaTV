@@ -167,7 +167,7 @@ const TrustedNetworkConfig = () => {
   // 加载状态
   if (isQueryLoading) {
     return (
-      <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
+      <div className='space-y-4'>
         <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
           <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-green-600' />
           <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -184,7 +184,7 @@ const TrustedNetworkConfig = () => {
   // 错误状态
   if (queryError) {
     return (
-      <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
+      <div className='space-y-4'>
         <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
           <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-green-600' />
           <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -202,7 +202,7 @@ const TrustedNetworkConfig = () => {
   }
 
   return (
-    <div className='bg-white dark:bg-[#14161c] rounded-lg shadow-md p-4 sm:p-6'>
+    <div className='space-y-4'>
       <div className='flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6'>
         <Shield className='h-5 w-5 sm:h-6 sm:w-6 text-green-600' />
         <h2 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
@@ -231,17 +231,17 @@ const TrustedNetworkConfig = () => {
         {/* 环境变量配置提示 */}
         {envConfig?.hasEnvConfig && (
           <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4'>
-            <h4 className='text-sm font-semibold text-blue-900 dark:text-blue-300 mb-2'>
+            <h4 className='text-sm font-semibold text-blue-900 dark:text-white/75 mb-2'>
               环境变量配置已检测
             </h4>
-            <p className='text-xs text-blue-800 dark:text-blue-300 mb-2'>
+            <p className='text-xs text-blue-800 dark:text-white/75 mb-2'>
               当前通过环境变量 <code>TRUSTED_NETWORK_IPS</code> 配置了信任网络，优先级高于数据库配置。
             </p>
             <div className='space-y-1'>
               {envConfig.trustedIPs.map((ip, index) => (
                 <div
                   key={index}
-                  className='text-xs text-blue-700 dark:text-blue-400 font-mono'
+                  className='text-xs text-blue-700 dark:text-sky-400 font-mono'
                 >
                   {ip}
                 </div>
@@ -276,8 +276,8 @@ const TrustedNetworkConfig = () => {
           {settings.enabled && (
             <div className='space-y-4'>
               {/* 安全警告 */}
-              <div className='bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3'>
-                <p className='text-xs text-yellow-800 dark:text-yellow-300'>
+              <div className='bg-yellow-50 dark:bg-white/[0.03] border border-yellow-200 dark:border-white/[0.08] rounded-lg p-3'>
+                <p className='text-xs text-yellow-800 dark:text-white/70'>
                   <strong>注意：</strong>
                   启用此功能后，来自信任IP段的请求将自动获得站长(owner)权限，无需登录。
                   请确保只添加受信任的内网IP段，切勿将公网IP加入信任列表。
@@ -428,7 +428,7 @@ const TrustedNetworkConfig = () => {
       {/* 乐观更新提示 */}
       {saveMutation.isPending && (
         <div className='flex justify-end pt-4 sm:pt-6'>
-          <div className='text-sm text-blue-600 dark:text-blue-400 flex items-center gap-2'>
+          <div className='text-sm text-blue-600 dark:text-sky-400 flex items-center gap-2'>
             <div className='animate-spin h-4 w-4 border-2 border-blue-600 border-t-transparent rounded-full'></div>
             <span>保存中...</span>
           </div>
