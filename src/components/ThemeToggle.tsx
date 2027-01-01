@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 
-export function ThemeToggle() {
+export function ThemeToggle({ overlay = false }: { overlay?: boolean } = {}) {
   const [mounted, setMounted] = useState(false);
   const { setTheme, resolvedTheme } = useTheme();
   const pathname = usePathname();
@@ -57,16 +57,17 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className='relative w-10 h-10 p-2 rounded-full flex items-center justify-center text-gray-600 hover:text-amber-500 dark:text-gray-300 dark:hover:text-amber-400 transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-amber-500/30 dark:hover:shadow-amber-400/30 group'
+      className={`relative w-9 h-9 p-2 rounded-full flex items-center justify-center transition-colors duration-200 active:scale-95 ${
+        overlay
+          ? 'text-white/90 hover:text-white hover:bg-white/15'
+          : 'text-gray-700 hover:text-gray-900 dark:text-white/85 dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/15'
+      }`}
       aria-label='Toggle theme'
     >
-      {/* 微光背景效果 */}
-      <div className='absolute inset-0 rounded-full bg-linear-to-br from-amber-400/0 to-amber-600/0 group-hover:from-amber-400/20 group-hover:to-amber-600/20 dark:group-hover:from-amber-300/20 dark:group-hover:to-amber-500/20 transition-all duration-300'></div>
-
       {resolvedTheme === 'dark' ? (
-        <Sun className='w-full h-full relative z-10 group-hover:rotate-180 transition-transform duration-500' />
+        <Sun className='w-[18px] h-[18px]' strokeWidth={1.9} />
       ) : (
-        <Moon className='w-full h-full relative z-10 group-hover:rotate-180 transition-transform duration-500' />
+        <Moon className='w-[18px] h-[18px]' strokeWidth={1.9} />
       )}
     </button>
   );

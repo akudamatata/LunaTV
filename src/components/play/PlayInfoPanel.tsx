@@ -116,13 +116,13 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
         )}
 
         <div className="flex-1 min-w-0 space-y-3">
-          {/* 标题 / TMDB Logo */}
+          {/* 标题 / TMDB Logo（浅色模式加柔和暗色投影确保纯白 PNG Logo 清晰锐利） */}
           {tmdbLogo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={tmdbLogo}
               alt={title}
-              className="max-h-12 sm:max-h-16 w-auto max-w-[70%] object-contain"
+              className="max-h-12 sm:max-h-16 w-auto max-w-[70%] object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.55)] drop-shadow-[0_2px_8px_rgba(0,0,0,0.28)] dark:drop-shadow-none"
             />
           ) : (
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-gray-900 dark:text-white leading-tight">

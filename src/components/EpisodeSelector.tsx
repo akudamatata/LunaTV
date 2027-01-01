@@ -720,7 +720,7 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                               {String(source.source_name || source.source).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                             </span>
                             {isCurrentSource && (
-                              <span className='px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-sky-500/15 text-sky-500 dark:text-sky-400 shrink-0'>
+                              <span className='px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-sky-500/15 text-sky-700 dark:text-sky-400 shrink-0'>
                                 当前
                               </span>
                             )}

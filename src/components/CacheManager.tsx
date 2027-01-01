@@ -171,61 +171,57 @@ export default function CacheManager() {
   }, []);
 
   return (
-    <div className="space-y-6">
-      {/* 标题和刷新按钮 */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <ChartBarIcon className="h-6 w-6 text-blue-600" />
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-            缓存管理
-          </h2>
-        </div>
-        
-        <div className="flex items-center space-x-2">
-          {lastRefresh && (
-            <span className="text-sm text-gray-500 dark:text-gray-400">
-              <ClockIcon className="inline h-4 w-4 mr-1" />
-              {lastRefresh.toLocaleTimeString()}
-            </span>
+    <div className="space-y-5">
+      {/* 顶部刷新条（移除重复标题） */}
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs text-gray-500 dark:text-white/45">
+          {lastRefresh ? (
+            <>
+              <ClockIcon className="inline h-3.5 w-3.5 mr-1 align-text-bottom" />
+              更新于 {lastRefresh.toLocaleTimeString()}
+            </>
+          ) : (
+            '实时缓存占用统计'
           )}
-          <button
-            onClick={fetchStats}
-            disabled={loading}
-            className="inline-flex items-center px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-600 disabled:opacity-50"
-          >
-            <ArrowPathIcon className={`h-4 w-4 mr-1.5 ${loading ? 'animate-spin' : ''}`} />
-            刷新
-          </button>
-        </div>
+        </span>
+        <button
+          type="button"
+          onClick={fetchStats}
+          disabled={loading}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-gray-700 dark:text-white/85 bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] rounded-full disabled:opacity-40 transition-colors"
+        >
+          <ArrowPathIcon className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+          刷新
+        </button>
       </div>
 
       {/* 错误提示 */}
       {error && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
-          <div className="flex items-center">
-            <ExclamationTriangleIcon className="h-5 w-5 text-red-400 mr-3" />
-            <span className="text-red-800 dark:text-red-200">{error}</span>
-          </div>
+        <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3.5 flex items-center gap-2.5 text-xs text-rose-600 dark:text-rose-400">
+          <ExclamationTriangleIcon className="h-4 w-4 shrink-0" />
+          <span>{error}</span>
         </div>
       )}
 
-      {/* 总览统计 */}
+      {/* 总览统计（Apple 极简中性三列 KPI，告别高饱和亮蓝大横幅） */}
       {stats && (
-        <div className="bg-linear-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="text-center">
-              <div className="text-3xl font-bold">{stats.total.count}</div>
-              <div className="text-blue-100">缓存项总数</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
+            <div className="text-xs text-gray-500 dark:text-white/45">缓存项总数</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums">
+              {stats.total.count}
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold">{stats.formattedSizes.total}</div>
-              <div className="text-blue-100">占用存储空间</div>
+          </div>
+          <div className="rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
+            <div className="text-xs text-gray-500 dark:text-white/45">占用存储空间</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums">
+              {stats.formattedSizes.total || '0 B'}
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold">
-                {Object.keys(CACHE_TYPES).length}
-              </div>
-              <div className="text-blue-100">缓存类型</div>
+          </div>
+          <div className="rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
+            <div className="text-xs text-gray-500 dark:text-white/45">缓存类型</div>
+            <div className="mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums">
+              {Object.keys(CACHE_TYPES).length}
             </div>
           </div>
         </div>
@@ -233,109 +229,69 @@ export default function CacheManager() {
 
       {/* 缓存类型详情 */}
       {stats && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {CACHE_TYPES.map(cacheType => {
             const typeStats = stats[cacheType.key as keyof typeof stats] as any;
             const Icon = cacheType.icon;
-            
+            const sizeText = stats.formattedSizes[cacheType.key as keyof typeof stats.formattedSizes] || '0 B';
+
             return (
-              <div key={cacheType.key} className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className={`p-2 rounded-lg ${cacheType.color}`}>
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium text-gray-900 dark:text-gray-100">
-                        {cacheType.name}
-                      </h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
-                        {cacheType.description}
-                      </p>
-                    </div>
+              <div key={cacheType.key} className="rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] p-4 space-y-3.5">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-xl bg-black/[0.05] dark:bg-white/[0.07] text-sky-500 dark:text-sky-400 shrink-0">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+                      {cacheType.name}
+                    </h3>
+                    <p className="text-xs text-gray-500 dark:text-white/45 mt-0.5">
+                      {cacheType.description}
+                    </p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <div className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 rounded-xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06] text-center">
+                    <div className="text-base font-semibold text-gray-900 dark:text-white tabular-nums">
                       {typeStats?.count || 0}
                     </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">缓存项</div>
+                    <div className="text-[11px] text-gray-500 dark:text-white/45">缓存项</div>
                   </div>
-                  <div className="text-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <div className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                      {stats.formattedSizes[cacheType.key as keyof typeof stats.formattedSizes]}
+                  <div className="p-3 rounded-xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.06] text-center">
+                    <div className="text-base font-semibold text-gray-900 dark:text-white tabular-nums">
+                      {sizeText}
                     </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-400">存储大小</div>
+                    <div className="text-[11px] text-gray-500 dark:text-white/45">存储大小</div>
                   </div>
                 </div>
 
-                {/* 豆瓣缓存子类型统计 */}
-                {cacheType.key === 'douban' && typeStats?.types && (
-                  <div className="mb-4 space-y-1">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">类型分布：</div>
+                {typeStats?.types && Object.keys(typeStats.types).length > 0 && (
+                  <div className="space-y-1 pt-1">
+                    <div className="text-[11px] font-medium text-gray-500 dark:text-white/50">类型分布</div>
                     {Object.entries(typeStats.types).map(([type, count]) => (
                       <div key={type} className="flex justify-between text-xs">
-                        <span className="text-gray-600 dark:text-gray-400">{type}:</span>
-                        <span className="font-mono text-gray-900 dark:text-gray-100">{count as number}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Bangumi缓存子类型统计 */}
-                {cacheType.key === 'bangumi' && typeStats?.types && (
-                  <div className="mb-4 space-y-1">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">类型分布：</div>
-                    {Object.entries(typeStats.types).map(([type, count]) => (
-                      <div key={type} className="flex justify-between text-xs">
-                        <span className="text-gray-600 dark:text-gray-400">{type}:</span>
-                        <span className="font-mono text-gray-900 dark:text-gray-100">{count as number}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* 短剧缓存子类型统计 */}
-                {cacheType.key === 'shortdrama' && typeStats?.types && (
-                  <div className="mb-4 space-y-1">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">类型分布：</div>
-                    {Object.entries(typeStats.types).map(([type, count]) => (
-                      <div key={type} className="flex justify-between text-xs">
-                        <span className="text-gray-600 dark:text-gray-400">{type}:</span>
-                        <span className="font-mono text-gray-900 dark:text-gray-100">{count as number}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* TMDB缓存子类型统计 */}
-                {cacheType.key === 'tmdb' && typeStats?.types && (
-                  <div className="mb-4 space-y-1">
-                    <div className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">类型分布：</div>
-                    {Object.entries(typeStats.types).map(([type, count]) => (
-                      <div key={type} className="flex justify-between text-xs">
-                        <span className="text-gray-600 dark:text-gray-400">{type}:</span>
-                        <span className="font-mono text-gray-900 dark:text-gray-100">{count as number}</span>
+                        <span className="text-gray-500 dark:text-white/55">{type}</span>
+                        <span className="font-mono text-gray-900 dark:text-white/85 tabular-nums">{count as number}</span>
                       </div>
                     ))}
                   </div>
                 )}
 
                 <button
+                  type="button"
                   onClick={() => clearCache(cacheType.key)}
                   disabled={clearing === cacheType.key || (typeStats?.count || 0) === 0}
-                  className="w-full inline-flex items-center justify-center px-3 py-2 text-sm font-medium text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md hover:bg-red-100 dark:hover:bg-red-900/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-full disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   {clearing === cacheType.key ? (
                     <>
-                      <ArrowPathIcon className="h-4 w-4 mr-2 animate-spin" />
+                      <ArrowPathIcon className="h-3.5 w-3.5 animate-spin" />
                       清理中...
                     </>
                   ) : (
                     <>
-                      <TrashIcon className="h-4 w-4 mr-2" />
+                      <TrashIcon className="h-3.5 w-3.5" />
                       清理缓存
                     </>
                   )}
@@ -348,63 +304,62 @@ export default function CacheManager() {
 
       {/* 批量操作 */}
       {stats && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
-          <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-4">
+        <div className="rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] p-4 space-y-3">
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
             批量操作
           </h3>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
+              type="button"
               onClick={clearExpiredCache}
               disabled={clearing === 'expired'}
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-md hover:bg-orange-100 dark:hover:bg-orange-900/30 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-gray-700 dark:text-white/85 bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] rounded-full disabled:opacity-40 transition-colors"
             >
               {clearing === 'expired' ? (
                 <>
-                  <ArrowPathIcon className="h-4 w-4 mr-2 animate-spin" />
+                  <ArrowPathIcon className="h-3.5 w-3.5 animate-spin" />
                   清理中...
                 </>
               ) : (
                 <>
-                  <ClockIcon className="h-4 w-4 mr-2" />
+                  <ClockIcon className="h-3.5 w-3.5" />
                   清理过期缓存
                 </>
               )}
             </button>
 
             <button
+              type="button"
               onClick={clearAllCache}
               disabled={clearing === 'all'}
-              className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md hover:bg-red-100 dark:hover:bg-red-900/30 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 rounded-full disabled:opacity-40 transition-colors"
             >
               {clearing === 'all' ? (
                 <>
-                  <ArrowPathIcon className="h-4 w-4 mr-2 animate-spin" />
+                  <ArrowPathIcon className="h-3.5 w-3.5 animate-spin" />
                   清理中...
                 </>
               ) : (
                 <>
-                  <TrashIcon className="h-4 w-4 mr-2" />
+                  <TrashIcon className="h-3.5 w-3.5" />
                   清理所有缓存
                 </>
               )}
             </button>
           </div>
-          
-          <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-            <p className="flex items-start">
-              <ExclamationTriangleIcon className="h-4 w-4 mr-2 mt-0.5 shrink-0 text-orange-500" />
-              注意：清理缓存后，相应的数据将需要重新从源服务器获取，可能会影响加载速度。
-            </p>
-          </div>
+
+          <p className="text-xs text-gray-500 dark:text-white/45">
+            清理缓存后，相应数据将在下次访问时重新从源站拉取，短时间内可能略微影响加载速度。
+          </p>
         </div>
       )}
 
       {/* 加载状态 */}
       {loading && !stats && (
-        <div className="flex items-center justify-center py-12">
-          <ArrowPathIcon className="h-8 w-8 animate-spin text-blue-500 mr-3" />
-          <span className="text-gray-600 dark:text-gray-300">正在获取缓存统计...</span>
+        <div className="flex items-center justify-center py-12 gap-2.5">
+          <ArrowPathIcon className="h-5 w-5 animate-spin text-sky-400" />
+          <span className="text-xs text-gray-500 dark:text-white/50">正在获取缓存统计...</span>
         </div>
       )}
     </div>

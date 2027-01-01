@@ -153,8 +153,8 @@ function HeroBanner({
           );
         })}
 
-        {/* 电影感暗角与底部/超宽屏左右无缝衔接 */}
-        <div className='absolute inset-0 bg-gradient-to-t from-white via-black/10 to-black/35 dark:from-black dark:via-black/15 dark:to-black/40' />
+        {/* 电影感暗角与底部/超宽屏左右无缝衔接（浅色底部匹配冰蓝灰页面背景，消除纯白断层） */}
+        <div className='absolute inset-0 bg-gradient-to-t from-[#e8f2f9] via-black/10 to-black/35 dark:from-black dark:via-black/15 dark:to-black/40' />
         <div className='absolute inset-0 bg-gradient-to-r from-black/65 via-black/18 to-black/25' />
       </div>
 
@@ -248,8 +248,8 @@ function HeroBanner({
               onClick={() => handleIndicatorClick(index)}
               className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
                 index === currentIndex
-                  ? 'w-5 bg-white'
-                  : 'w-1.5 bg-white/40 hover:bg-white/70'
+                  ? 'w-5 bg-gray-900/75 dark:bg-white'
+                  : 'w-1.5 bg-gray-900/25 hover:bg-gray-900/50 dark:bg-white/40 dark:hover:bg-white/70'
               }`}
               aria-label={`跳转到第 ${index + 1} 张`}
             />

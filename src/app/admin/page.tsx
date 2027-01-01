@@ -1025,7 +1025,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
             注册设置
           </h4>
-          <div className='p-4 bg-blue-50 dark:bg-white/[0.03] rounded-lg border border-blue-200 dark:border-white/[0.08]'>
+          <div className='p-4 bg-black/[0.02] dark:bg-white/[0.03] rounded-xl border border-black/[0.06] dark:border-white/[0.08]'>
             <div className='flex items-center justify-between'>
               <div>
                 <div className='font-medium text-gray-900 dark:text-gray-100'>
@@ -1382,7 +1382,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
         <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
           用户统计
         </h4>
-        <div className='p-4 bg-green-50 dark:bg-white/[0.03] rounded-lg border border-green-200 dark:border-white/[0.08]'>
+        <div className='p-4 bg-black/[0.02] dark:bg-white/[0.03] rounded-xl border border-black/[0.06] dark:border-white/[0.08]'>
           <div className='text-2xl font-bold text-green-800 dark:text-green-300'>
             {config.UserConfig.Users.length}
           </div>
@@ -3944,7 +3944,7 @@ const VideoSourceConfig = ({
   return (
     <div className='space-y-6'>
       {/* Cloudflare Worker 代理配置 */}
-      <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg p-4 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/10 dark:to-indigo-900/10'>
+      <div className='border border-black/[0.06] dark:border-white/[0.08] rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025]'>
         <div className='flex items-center justify-between gap-4 mb-4'>
           <div className='min-w-0'>
             <h3 className='text-sm font-semibold text-gray-900 dark:text-white flex items-center gap-2'>
@@ -7135,7 +7135,7 @@ const LiveSourceConfig = ({
       </div>
 
       {/*  CORS 检测统计面板 */}
-      <div className='bg-blue-50 dark:bg-white/[0.03] border border-blue-200 dark:border-white/[0.08] rounded-lg p-4 space-y-3'>
+      <div className='bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] rounded-xl p-4 space-y-3'>
         {corsStats.totalChecked > 0 ? (
           <>
           <div className='flex items-center justify-between'>
@@ -7740,7 +7740,7 @@ function AdminPageClient() {
             {config && role === 'owner' && (
               <button
                 onClick={handleResetConfig}
-                className='px-3.5 py-1.5 text-xs font-medium rounded-full border border-rose-500/25 bg-rose-500/10 text-rose-500 dark:text-rose-400 hover:bg-rose-500/20 transition-colors active:scale-[0.97]'
+                className='px-3.5 py-1.5 text-xs font-medium rounded-full border border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20 transition-colors active:scale-[0.97]'
               >
                 重置配置
               </button>

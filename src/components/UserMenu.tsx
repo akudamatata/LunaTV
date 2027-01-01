@@ -46,7 +46,7 @@ interface AuthInfo {
   role?: 'owner' | 'admin' | 'user';
 }
 
-export const UserMenu: React.FC = () => {
+export const UserMenu: React.FC<{ overlay?: boolean }> = ({ overlay = false }) => {
   const router = useRouter();
   const queryClient = useQueryClient();
   const [isOpen, setIsOpen] = useState(false);
@@ -1141,7 +1141,11 @@ export const UserMenu: React.FC = () => {
       <div className='relative'>
         <button
           onClick={handleMenuClick}
-          className='relative w-9 h-9 p-2 rounded-full flex items-center justify-center text-gray-700 dark:text-white/85 hover:bg-black/[0.06] dark:hover:bg-white/15 transition-colors duration-200 active:scale-95'
+          className={`relative w-9 h-9 p-2 rounded-full flex items-center justify-center transition-colors duration-200 active:scale-95 ${
+            overlay
+              ? 'text-white/90 hover:text-white hover:bg-white/15'
+              : 'text-gray-700 dark:text-white/85 hover:bg-black/[0.06] dark:hover:bg-white/15'
+          }`}
           aria-label='User Menu'
         >
           <User className='w-[18px] h-[18px]' strokeWidth={1.9} />

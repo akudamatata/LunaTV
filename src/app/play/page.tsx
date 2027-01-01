@@ -5938,9 +5938,9 @@ function PlayPageClient() {
           </div>
         </div>
 
-        {/* 一体化 16:9 影院舞台（悬浮深影立于剧照之上，播放器 + 右侧毛玻璃选集仅 1px 细线分隔） */}
+        {/* 一体化 16:9 影院舞台（浅色模式柔和轻影、深色模式悬浮深影立于剧照之上） */}
         <div
-          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-[#0b0c10]/90 border border-black/[0.08] dark:border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-[#0b0c10]/90 border border-black/[0.08] dark:border-white/[0.1] shadow-lg shadow-black/10 dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isEpisodeSelectorCollapsed
               ? 'grid-cols-1'
               : 'grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px]'
