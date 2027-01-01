@@ -847,20 +847,7 @@ function HomeClient({ initialConfig }: {
           </div>
         )}
 
-        {/* 当处于收藏夹或想看视图时显示简洁标题与切换栏 */}
-        {activeTab !== 'home' && (
-          <div className='mb-6 pt-4 flex items-center justify-between gap-4'>
-            <CapsuleSwitch
-              options={[
-                { label: '首页', value: 'home' },
-                { label: '收藏夹', value: 'favorites' },
-                { label: '想看', value: 'reminders' },
-              ]}
-              active={activeTab}
-              onChange={(value) => startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: value as 'home' | 'favorites' | 'reminders' }))}
-            />
-          </div>
-        )}
+        {/* 收藏视图由顶栏胶囊切换，不再重复渲染第二排导航栏 */}
 
         <div className={`w-full mx-auto ${isPending ? 'opacity-70 transition-opacity duration-150' : ''}`}>
           {activeTab === 'reminders' ? (
@@ -1027,63 +1014,60 @@ function HomeClient({ initialConfig }: {
           ) : activeTab === 'favorites' ? (
             // 收藏夹视图
             <section className='mb-8'>
-              <div className='mb-6 flex items-center justify-between'>
-                <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
+              <div className='mb-5 pt-4 sm:pt-6 flex items-center justify-between'>
+                <h2 className='text-2xl font-semibold tracking-tight text-gray-900 dark:text-white'>
                   我的收藏
                 </h2>
                 {favoriteItems.length > 0 && (
                   <button
-                    className='flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 hover:text-white hover:bg-red-600 dark:text-red-400 dark:hover:text-white dark:hover:bg-red-500 border border-red-300 dark:border-red-700 hover:border-red-600 dark:hover:border-red-500 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md'
+                    className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] rounded-full transition-colors duration-200'
                     onClick={() => {
-                      // 根据用户设置决定是否显示确认对话框
                       if (requireClearConfirmation) {
                         setShowClearFavoritesDialog(true);
                       } else {
-                        // 🚀 使用 mutation.mutate() 清空收藏
-                        // 特性：立即清空 UI（乐观更新），失败时自动回滚
                         clearFavoritesMutation.mutate();
                       }
                     }}
                   >
-                    <Trash2 className='w-4 h-4' />
+                    <Trash2 className='w-3.5 h-3.5' strokeWidth={1.75} />
                     <span>清空收藏</span>
                   </button>
                 )}
               </div>
 
-              {/* 统计信息 */}
+              {/* 统计信息（克制中性排版） */}
               {favoriteStats && (
-                <div className='mb-4 flex flex-wrap gap-2 text-sm text-gray-600 dark:text-gray-400'>
-                  <span className='px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full'>
-                    共 <strong className='text-gray-900 dark:text-gray-100'>{favoriteStats.total}</strong> 项
+                <div className='mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-white/50 tabular-nums'>
+                  <span>
+                    共 <strong className='font-medium text-gray-900 dark:text-white/90'>{favoriteStats.total}</strong> 项
                   </span>
                   {favoriteStats.movie > 0 && (
-                    <span className='px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full'>
+                    <span className='px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] text-gray-600 dark:text-white/65'>
                       电影 {favoriteStats.movie}
                     </span>
                   )}
                   {favoriteStats.tv > 0 && (
-                    <span className='px-3 py-1 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 rounded-full'>
+                    <span className='px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] text-gray-600 dark:text-white/65'>
                       剧集 {favoriteStats.tv}
                     </span>
                   )}
                   {favoriteStats.anime > 0 && (
-                    <span className='px-3 py-1 bg-pink-50 dark:bg-pink-900/20 text-pink-700 dark:text-pink-300 rounded-full'>
+                    <span className='px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] text-gray-600 dark:text-white/65'>
                       动漫 {favoriteStats.anime}
                     </span>
                   )}
                   {favoriteStats.shortdrama > 0 && (
-                    <span className='px-3 py-1 bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300 rounded-full'>
+                    <span className='px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] text-gray-600 dark:text-white/65'>
                       短剧 {favoriteStats.shortdrama}
                     </span>
                   )}
                   {favoriteStats.live > 0 && (
-                    <span className='px-3 py-1 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 rounded-full'>
+                    <span className='px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] text-gray-600 dark:text-white/65'>
                       直播 {favoriteStats.live}
                     </span>
                   )}
                   {favoriteStats.variety > 0 && (
-                    <span className='px-3 py-1 bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300 rounded-full'>
+                    <span className='px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] text-gray-600 dark:text-white/65'>
                       综艺 {favoriteStats.variety}
                     </span>
                   )}
@@ -1119,9 +1103,9 @@ function HomeClient({ initialConfig }: {
 
               {/* 排序选项 */}
               {favoriteItems.length > 0 && (
-                <div className='mb-4 flex items-center gap-2 text-sm'>
-                  <span className='text-gray-600 dark:text-gray-400'>排序：</span>
-                  <div className='flex gap-2'>
+                <div className='mb-6 flex items-center gap-2 text-xs'>
+                  <span className='text-gray-400 dark:text-white/40'>排序</span>
+                  <div className='inline-flex items-center p-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08]'>
                     {[
                       { key: 'recent' as const, label: '最近添加' },
                       { key: 'title' as const, label: '标题 A-Z' },
@@ -1129,10 +1113,10 @@ function HomeClient({ initialConfig }: {
                       <button
                         key={key}
                         onClick={() => setFavoriteSortBy(key)}
-                        className={`px-3 py-1 rounded-md transition-colors ${
+                        className={`px-3 py-1 rounded-full font-medium transition-colors ${
                           favoriteSortBy === key
-                            ? 'bg-blue-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                            ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                            : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
                         }`}
                       >
                         {label}

@@ -701,8 +701,8 @@ const PlayStatsPage: React.FC = () => {
                                 <div
                                   className={`w-full rounded-t-md transition-all duration-300 ${
                                     isPeak
-                                      ? 'bg-gray-900 dark:bg-white'
-                                      : 'bg-black/15 dark:bg-white/20 group-hover:bg-black/30 dark:group-hover:bg-white/40'
+                                      ? 'bg-sky-400/90'
+                                      : 'bg-sky-400/28 group-hover:bg-sky-400/55'
                                   }`}
                                   style={{ height: `${stat.watchTime > 0 ? pct : 3}%` }}
                                 />
@@ -743,8 +743,8 @@ const PlayStatsPage: React.FC = () => {
                                 <div
                                   className={`w-full rounded-t-md transition-all duration-300 ${
                                     isPeak
-                                      ? 'bg-gray-900 dark:bg-white'
-                                      : 'bg-black/15 dark:bg-white/20 group-hover:bg-black/30 dark:group-hover:bg-white/40'
+                                      ? 'bg-sky-400/90'
+                                      : 'bg-sky-400/28 group-hover:bg-sky-400/55'
                                   }`}
                                   style={{ height: `${stat.newUsers > 0 ? pct : 3}%` }}
                                 />
@@ -784,9 +784,9 @@ const PlayStatsPage: React.FC = () => {
                                     {row.value}
                                   </span>
                                 </div>
-                                <div className='h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden'>
+                                <div className='h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.07] overflow-hidden'>
                                   <div
-                                    className='h-full rounded-full bg-gray-900 dark:bg-white/85 transition-all duration-500'
+                                    className='h-full rounded-full bg-sky-400/80 transition-all duration-500'
                                     style={{ width: `${widthPct}%` }}
                                   />
                                 </div>
@@ -823,9 +823,9 @@ const PlayStatsPage: React.FC = () => {
                             <span className='text-sm text-gray-900 dark:text-white/90 truncate'>
                               {source.source}
                             </span>
-                            <div className='h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden'>
+                            <div className='h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.07] overflow-hidden'>
                               <div
-                                className='h-full rounded-full bg-gray-800 dark:bg-white/75 transition-all duration-500'
+                                className='h-full rounded-full bg-sky-400/75 transition-all duration-500'
                                 style={{ width: `${barPct}%` }}
                               />
                             </div>
@@ -982,10 +982,10 @@ const PlayStatsPage: React.FC = () => {
                                 {userStat.recentRecords.map((record: any) => (
                                   <div
                                     key={record.title + record.save_time}
-                                    className='flex items-center space-x-4 p-3 bg-white dark:bg-gray-800 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors'
+                                    className='flex items-center gap-3.5 p-3 bg-white dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.07] rounded-xl cursor-pointer hover:bg-black/[0.02] dark:hover:bg-white/[0.06] transition-colors'
                                     onClick={() => handlePlayRecord(record)}
                                   >
-                                    <div className='shrink-0 w-12 h-16 bg-gray-200 dark:bg-gray-700 rounded overflow-hidden'>
+                                    <div className='shrink-0 w-11 h-16 bg-black/[0.06] dark:bg-white/[0.06] rounded-lg overflow-hidden'>
                                       {record.cover ? (
                                         <Image
                                           src={record.cover}
@@ -1018,46 +1018,46 @@ const PlayStatsPage: React.FC = () => {
                                       )}
                                     </div>
                                     <div className='flex-1 min-w-0'>
-                                      <h6 className='text-sm font-medium text-gray-900 dark:text-gray-100 truncate'>
-                                        {record.title}
-                                      </h6>
-                                      <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
-                                        来源: {record.source_name} | 年份:{' '}
-                                        {record.year}
+                                      <div className='flex items-start justify-between gap-2'>
+                                        <h6 className='text-sm font-medium text-gray-900 dark:text-white/95 truncate'>
+                                          {record.title}
+                                        </h6>
+                                        <span className='text-[11px] text-gray-400 dark:text-white/35 tabular-nums shrink-0'>
+                                          {formatDateTime(record.save_time)}
+                                        </span>
+                                      </div>
+                                      <p className='text-xs text-gray-500 dark:text-white/45 truncate mt-1'>
+                                        {[
+                                          record.source_name,
+                                          record.year,
+                                          `第 ${record.index}/${record.total_episodes} 集`,
+                                        ]
+                                          .filter(Boolean)
+                                          .join(' · ')}
                                       </p>
-                                      <p className='text-xs text-gray-500 dark:text-gray-400'>
-                                        第 {record.index} 集 / 共{' '}
-                                        {record.total_episodes} 集
-                                      </p>
-                                      <div className='mt-2'>
-                                        <div className='flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-1'>
-                                          <span>播放进度</span>
+                                      <div className='mt-2.5'>
+                                        <div className='flex items-center justify-between text-[11px] text-gray-400 dark:text-white/40 mb-1 tabular-nums'>
                                           <span>
-                                            {formatTime(record.play_time)} /{' '}
-                                            {formatTime(record.total_time)} (
+                                            {formatTime(record.play_time)} / {formatTime(record.total_time)}
+                                          </span>
+                                          <span>
                                             {getProgressPercentage(
                                               record.play_time,
                                               record.total_time
-                                            )}
-                                            %)
+                                            )}%
                                           </span>
                                         </div>
-                                        <div className='w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5'>
+                                        <div className='w-full bg-black/[0.06] dark:bg-white/[0.08] rounded-full h-1 overflow-hidden'>
                                           <div
-                                            className='bg-blue-500 h-1.5 rounded-full transition-all duration-300'
+                                            className='bg-sky-400/85 h-full rounded-full transition-all duration-300'
                                             style={{
                                               width: `${getProgressPercentage(
                                                 record.play_time,
                                                 record.total_time
                                               )}%`,
                                             }}
-                                          ></div>
+                                          />
                                         </div>
-                                      </div>
-                                    </div>
-                                    <div className='shrink-0 text-right'>
-                                      <div className='text-xs text-gray-500 dark:text-gray-400'>
-                                        {formatDateTime(record.save_time)}
                                       </div>
                                     </div>
                                   </div>

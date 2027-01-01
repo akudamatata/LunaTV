@@ -20,7 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { FastLink } from './FastLink';
 import { useSite } from './SiteProvider';
@@ -54,7 +54,9 @@ export default function ModernNav({
 
   const [active, setActive] = useState(pathname);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerQuery, setDrawerQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [navSearchQuery, setNavSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [homeTab, setHomeTab] = useState<'home' | 'favorites'>('home');
@@ -127,12 +129,23 @@ export default function ModernNav({
     }
   };
 
-  const handleDrawerSearch = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (searchOpen) {
+      const t = setTimeout(() => searchInputRef.current?.focus(), 60);
+      return () => clearTimeout(t);
+    }
+  }, [searchOpen]);
+
+  const handleNavSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = drawerQuery.trim();
-    setDrawerOpen(false);
-    router.push(q ? `/search?q=${encodeURIComponent(q)}` : '/search');
-    setDrawerQuery('');
+    const q = navSearchQuery.trim();
+    if (!q) {
+      setSearchOpen(false);
+      return;
+    }
+    setSearchOpen(false);
+    setNavSearchQuery('');
+    router.push(`/search?q=${encodeURIComponent(q)}`);
   };
 
   const isActive = (href: string) => {
@@ -223,19 +236,76 @@ export default function ModernNav({
               </div>
             )}
 
-            {/* 右侧：搜索图标 + AI + 主题切换 + 用户头像 */}
+            {/* 右侧：内联展开搜索框 + AI + 主题切换 + 用户头像 */}
             <div className='flex items-center gap-1.5 shrink-0'>
-              <FastLink
-                href='/search'
-                className={`inline-flex items-center justify-center w-9 h-9 rounded-full transition-colors duration-200 active:scale-95 ${
-                  isOverlayNav
-                    ? 'text-white/90 hover:text-white hover:bg-white/15'
-                    : 'text-gray-700 dark:text-gray-200 hover:bg-gray-900/[0.06] dark:hover:bg-white/10'
+              <form
+                onSubmit={handleNavSearchSubmit}
+                className={`relative flex items-center transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  searchOpen ? 'w-52 sm:w-64' : 'w-9'
                 }`}
-                aria-label='搜索'
               >
-                <Search className='w-[18px] h-[18px]' strokeWidth={1.9} />
-              </FastLink>
+                <div
+                  className={`flex items-center w-full h-9 rounded-full overflow-hidden transition-[background-color,border-color,padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    searchOpen
+                      ? isOverlayNav
+                        ? 'bg-black/45 backdrop-blur-xl border border-white/20 pl-3 pr-1'
+                        : 'bg-black/[0.05] dark:bg-white/[0.08] backdrop-blur-xl border border-black/[0.08] dark:border-white/15 pl-3 pr-1'
+                      : 'border border-transparent'
+                  }`}
+                >
+                  {searchOpen && (
+                    <input
+                      ref={searchInputRef}
+                      type='text'
+                      value={navSearchQuery}
+                      onChange={(e) => setNavSearchQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          setSearchOpen(false);
+                          setNavSearchQuery('');
+                        }
+                      }}
+                      onBlur={() => {
+                        if (!navSearchQuery.trim()) setSearchOpen(false);
+                      }}
+                      placeholder='搜索影片、剧集、演员...'
+                      className={`w-full bg-transparent text-xs sm:text-sm focus:outline-none ${
+                        isOverlayNav
+                          ? 'text-white placeholder-white/55'
+                          : 'text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-white/40'
+                      }`}
+                    />
+                  )}
+                  <button
+                    type={searchOpen && navSearchQuery.trim() ? 'submit' : 'button'}
+                    onMouseDown={(e) => {
+                      // 避免点击图标时输入框提前 blur 收起
+                      if (searchOpen) e.preventDefault();
+                    }}
+                    onClick={() => {
+                      if (!searchOpen) {
+                        setSearchOpen(true);
+                      } else if (navSearchQuery.trim()) {
+                        router.push(`/search?q=${encodeURIComponent(navSearchQuery.trim())}`);
+                        setSearchOpen(false);
+                        setNavSearchQuery('');
+                      } else {
+                        setSearchOpen(false);
+                      }
+                    }}
+                    className={`inline-flex items-center justify-center shrink-0 rounded-full transition-colors duration-200 active:scale-95 ${
+                      searchOpen ? 'w-7 h-7' : 'w-9 h-9'
+                    } ${
+                      isOverlayNav
+                        ? 'text-white/90 hover:text-white hover:bg-white/15'
+                        : 'text-gray-700 dark:text-gray-200 hover:bg-gray-900/[0.06] dark:hover:bg-white/10'
+                    }`}
+                    aria-label='搜索'
+                  >
+                    <Search className='w-[17px] h-[17px]' strokeWidth={1.9} />
+                  </button>
+                </div>
+              </form>
               {showAIButton && onAIButtonClick && (
                 <button
                   onClick={onAIButtonClick}
@@ -292,22 +362,8 @@ export default function ModernNav({
             </button>
           </div>
 
-          {/* 快捷搜索框 */}
-          <form onSubmit={handleDrawerSearch} className='px-3 mb-3'>
-            <div className='relative'>
-              <Search className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400' />
-              <input
-                type='text'
-                value={drawerQuery}
-                onChange={(e) => setDrawerQuery(e.target.value)}
-                placeholder='搜索'
-                className='w-full h-9 pl-9 pr-3 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 border border-transparent focus:border-black/15 dark:focus:border-white/20 focus:outline-none transition-colors'
-              />
-            </div>
-          </form>
-
-          {/* 导航列表 */}
-          <div className='flex-1 overflow-y-auto px-3 pb-6 space-y-5'>
+          {/* 导航列表（已移除重复搜索框，统一由顶栏右上角展开） */}
+          <div className='flex-1 overflow-y-auto px-3 pt-1 pb-6 space-y-5'>
             <div>
               <FastLink
                 href='/'

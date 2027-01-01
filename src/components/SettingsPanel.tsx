@@ -6,7 +6,11 @@ import {
   Check,
   ChevronDown,
   ExternalLink,
+  Gauge,
+  Info,
+  Rocket,
   X,
+  Zap,
 } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -61,9 +65,9 @@ const doubanImageProxyTypeOptions = [
 ];
 
 const bufferModeOptions = [
-  { value: 'standard' as const, label: '默认模式', description: '标准缓冲设置，适合网络稳定的环境', icon: '🎯', color: 'green' },
-  { value: 'enhanced' as const, label: '增强模式', description: '1.5倍缓冲，适合偶尔卡顿的网络环境', icon: '⚡', color: 'blue' },
-  { value: 'max' as const, label: '强力模式', description: '3倍大缓冲，起播稍慢但播放更流畅', icon: '🚀', color: 'purple' },
+  { value: 'standard' as const, label: '默认模式', description: '标准缓冲设置，适合网络稳定的环境', Icon: Gauge },
+  { value: 'enhanced' as const, label: '增强模式', description: '1.5 倍缓冲，适合偶尔卡顿的网络环境', Icon: Zap },
+  { value: 'max' as const, label: '强力模式', description: '3 倍大缓冲，起播稍慢但播放更流畅', Icon: Rocket },
 ];
 
 function getThanksInfo(dataSource: string) {
@@ -83,8 +87,8 @@ const Toggle = memo(({ checked, onChange }: { checked: boolean; onChange: (v: bo
   <label className='flex items-center cursor-pointer'>
     <div className='relative'>
       <input type='checkbox' className='sr-only peer' checked={checked} onChange={e => onChange(e.target.checked)} />
-      <div className='w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-500 transition-colors dark:bg-gray-600'></div>
-      <div className='absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-5'></div>
+      <div className='w-10 h-6 bg-black/15 rounded-full peer-checked:bg-sky-500 transition-colors dark:bg-white/15'></div>
+      <div className='absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-transform peer-checked:translate-x-4 shadow-sm'></div>
     </div>
   </label>
 ));
@@ -107,7 +111,6 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
   const [enableAutoSkip, setEnableAutoSkip] = useState(true);
   const [enableAutoNextEpisode, setEnableAutoNextEpisode] = useState(true);
   const [requireClearConfirmation, setRequireClearConfirmation] = useState(false);
-  const [downloadFormat, setDownloadFormat] = useState<'TS' | 'MP4'>('TS');
   const [exactSearch, setExactSearch] = useState(true);
   const [isDoubanDropdownOpen, setIsDoubanDropdownOpen] = useState(false);
   const [isDoubanImageProxyDropdownOpen, setIsDoubanImageProxyDropdownOpen] = useState(false);
@@ -141,8 +144,6 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
     setEnableAutoSkip(readLS('enableAutoSkip', true));
     setEnableAutoNextEpisode(readLS('enableAutoNextEpisode', true));
     setRequireClearConfirmation(readLS('requireClearConfirmation', false));
-    const fmt = localStorage.getItem('downloadFormat');
-    if (fmt === 'TS' || fmt === 'MP4') setDownloadFormat(fmt);
     const es = localStorage.getItem('exactSearch');
     if (es !== null) setExactSearch(es === 'true');
     setPlayerBufferMode(readLS('playerBufferMode', 'standard'));
@@ -160,7 +161,6 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
   const handleFluidSearchToggle = set(setFluidSearch, 'fluidSearch');
   const handleLiveDirectConnectToggle = set(setLiveDirectConnect, 'liveDirectConnect');
   const handleRequireClearConfirmationToggle = set(setRequireClearConfirmation, 'requireClearConfirmation');
-  const handleDownloadFormatChange = set<'TS' | 'MP4'>(setDownloadFormat, 'downloadFormat', false);
   const handleExactSearchToggle = (v: boolean) => { setExactSearch(v); localStorage.setItem('exactSearch', String(v)); };
   const handleDoubanProxyUrlChange = (v: string) => { setDoubanProxyUrl(v); localStorage.setItem('doubanProxyUrl', v); };
   const handleDoubanDataSourceChange = (v: string) => { setDoubanDataSource(v); localStorage.setItem('doubanDataSource', v); };
@@ -213,7 +213,6 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
     setEnableAutoSkip(true);
     setEnableAutoNextEpisode(true);
     setPlayerBufferMode('standard');
-    setDownloadFormat('TS');
 
     localStorage.setItem('defaultAggregateSearch', JSON.stringify(true));
     localStorage.setItem('enableOptimization', JSON.stringify(false));
@@ -234,7 +233,6 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
     localStorage.setItem('enableAutoNextEpisode', JSON.stringify(true));
     localStorage.setItem('requireClearConfirmation', JSON.stringify(false));
     localStorage.setItem('playerBufferMode', 'standard');
-    localStorage.setItem('downloadFormat', 'TS');
   };
 
   if (!isOpen) return null;
@@ -593,44 +591,41 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
               <div className='space-y-2'>
                 {bufferModeOptions.map(option => {
                   const isSelected = playerBufferMode === option.value;
-                  const colorClasses = {
-                    green: {
-                      selected: 'border-transparent bg-linear-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 ring-2 ring-green-400/60 dark:ring-green-500/50 shadow-[0_0_15px_-3px_rgba(34,197,94,0.4)] dark:shadow-[0_0_15px_-3px_rgba(34,197,94,0.3)]',
-                      icon: 'bg-linear-to-br from-green-100 to-emerald-100 dark:from-green-800/50 dark:to-emerald-800/50',
-                      check: 'text-green-500', label: 'text-green-700 dark:text-green-300',
-                    },
-                    blue: {
-                      selected: 'border-transparent bg-linear-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 ring-2 ring-blue-400/60 dark:ring-blue-500/50 shadow-[0_0_15px_-3px_rgba(59,130,246,0.4)] dark:shadow-[0_0_15px_-3px_rgba(59,130,246,0.3)]',
-                      icon: 'bg-linear-to-br from-blue-100 to-cyan-100 dark:from-blue-800/50 dark:to-cyan-800/50',
-                      check: 'text-blue-500', label: 'text-blue-700 dark:text-blue-300',
-                    },
-                    purple: {
-                      selected: 'border-transparent bg-linear-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 ring-2 ring-purple-400/60 dark:ring-purple-500/50 shadow-[0_0_15px_-3px_rgba(168,85,247,0.4)] dark:shadow-[0_0_15px_-3px_rgba(168,85,247,0.3)]',
-                      icon: 'bg-linear-to-br from-purple-100 to-pink-100 dark:from-purple-800/50 dark:to-pink-800/50',
-                      check: 'text-purple-500', label: 'text-purple-700 dark:text-purple-300',
-                    },
-                  } as const;
-                  const colors = colorClasses[option.color as keyof typeof colorClasses];
+                  const ModeIcon = option.Icon;
                   return (
                     <button
                       key={option.value}
                       type='button'
                       onClick={() => handleBufferModeChange(option.value)}
-                      className={`w-full p-3 rounded-xl border-2 transition-all duration-300 text-left flex items-center gap-3 ${isSelected ? colors.selected : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm bg-white dark:bg-gray-800'}`}
+                      className={`w-full p-3 rounded-xl border transition-colors duration-200 text-left flex items-center gap-3 ${
+                        isSelected
+                          ? 'border-sky-500/50 bg-sky-500/[0.08] dark:bg-sky-400/[0.1]'
+                          : 'border-black/[0.08] dark:border-white/[0.08] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] bg-transparent'
+                      }`}
                     >
-                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-xl transition-all duration-300 ${isSelected ? colors.icon : 'bg-gray-100 dark:bg-gray-700'}`}>
-                        {option.icon}
+                      <div
+                        className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors ${
+                          isSelected
+                            ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400'
+                            : 'bg-black/[0.05] dark:bg-white/[0.07] text-gray-500 dark:text-white/55'
+                        }`}
+                      >
+                        <ModeIcon className='w-4 h-4' strokeWidth={1.85} />
                       </div>
                       <div className='flex-1 min-w-0'>
-                        <div className='flex items-center gap-2'>
-                          <span className={`font-medium transition-colors duration-300 ${isSelected ? colors.label : 'text-gray-900 dark:text-gray-100'}`}>{option.label}</span>
+                        <div className={`text-sm font-medium ${isSelected ? 'text-gray-900 dark:text-white' : 'text-gray-800 dark:text-white/85'}`}>
+                          {option.label}
                         </div>
-                        <p className='text-xs text-gray-400 dark:text-gray-500 mt-0.5 line-clamp-1'>{option.description}</p>
+                        <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5 line-clamp-1'>
+                          {option.description}
+                        </p>
                       </div>
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-all duration-300 ${isSelected ? `${colors.check} scale-100` : 'text-transparent scale-75'}`}>
-                        <svg className='w-5 h-5' fill='currentColor' viewBox='0 0 20 20'>
-                          <path fillRule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z' clipRule='evenodd' />
-                        </svg>
+                      <div
+                        className={`w-5 h-5 rounded-full flex items-center justify-center transition-opacity ${
+                          isSelected ? 'bg-sky-500 text-white opacity-100' : 'opacity-0'
+                        }`}
+                      >
+                        <Check className='w-3 h-3' strokeWidth={2.5} />
                       </div>
                     </button>
                   );
@@ -667,8 +662,9 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
                 </div>
                 <Toggle checked={requireClearConfirmation} onChange={handleRequireClearConfirmationToggle} />
               </div>
-              <div className='text-xs text-gray-500 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-200 dark:border-blue-800'>
-                💡 这些设置会作为新视频的默认配置。对于已配置的视频，请在播放页面的"跳过设置"中单独调整。
+              <div className='flex items-start gap-2 text-xs text-gray-500 dark:text-white/55 bg-black/[0.03] dark:bg-white/[0.04] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.07]'>
+                <Info className='w-3.5 h-3.5 mt-0.5 shrink-0 text-gray-400 dark:text-white/40' strokeWidth={1.75} />
+                <span>这些设置会作为新视频的默认配置。对于已配置的视频，请在播放页面的“跳过设置”中单独调整。</span>
               </div>
             </div>
 
@@ -714,61 +710,10 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
                 </>
               )}
               {!enableContinueWatchingFilter && (
-                <div className='text-xs text-gray-500 dark:text-gray-400 bg-orange-50 dark:bg-orange-900/20 p-3 rounded-lg border border-orange-200 dark:border-orange-800'>
-                  筛选已关闭：将显示所有播放时间超过2分钟的内容
+                <div className='text-xs text-gray-500 dark:text-white/50 bg-black/[0.03] dark:bg-white/[0.04] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.07]'>
+                  筛选已关闭：将显示所有播放时间超过 2 分钟的内容
                 </div>
               )}
-            </div>
-
-            <div className='border-t border-gray-200 dark:border-gray-700'></div>
-
-            {/* 下载格式 */}
-            <div className='space-y-3'>
-              <div>
-                <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300'>下载格式</h4>
-                <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>选择视频下载时的默认格式</p>
-              </div>
-              <div className='grid grid-cols-2 gap-3'>
-                <button
-                  type='button'
-                  onClick={() => handleDownloadFormatChange('TS')}
-                  className={`p-4 rounded-lg border-2 transition-all duration-200 ${downloadFormat === 'TS' ? 'border-green-500 bg-green-50 dark:bg-green-900/20' : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'}`}
-                >
-                  <div className='flex flex-col items-center gap-2'>
-                    <div className={`text-2xl ${downloadFormat === 'TS' ? 'text-green-600 dark:text-green-400' : 'text-gray-500 dark:text-gray-400'}`}>📦</div>
-                    <div className='text-center'>
-                      <div className={`text-sm font-semibold ${downloadFormat === 'TS' ? 'text-green-700 dark:text-green-300' : 'text-gray-900 dark:text-gray-100'}`}>TS格式</div>
-                      <div className='text-xs text-gray-500 dark:text-gray-400 mt-1'>推荐，兼容性好</div>
-                    </div>
-                    {downloadFormat === 'TS' && (
-                      <div className='w-5 h-5 rounded-full bg-green-500 text-white flex items-center justify-center'>
-                        <svg className='w-3 h-3' fill='currentColor' viewBox='0 0 20 20'><path fillRule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clipRule='evenodd' /></svg>
-                      </div>
-                    )}
-                  </div>
-                </button>
-                <button
-                  type='button'
-                  onClick={() => handleDownloadFormatChange('MP4')}
-                  className={`p-4 rounded-lg border-2 transition-all duration-200 ${downloadFormat === 'MP4' ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500'}`}
-                >
-                  <div className='flex flex-col items-center gap-2'>
-                    <div className={`text-2xl ${downloadFormat === 'MP4' ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`}>🎬</div>
-                    <div className='text-center'>
-                      <div className={`text-sm font-semibold ${downloadFormat === 'MP4' ? 'text-blue-700 dark:text-blue-300' : 'text-gray-900 dark:text-gray-100'}`}>MP4格式</div>
-                      <div className='text-xs text-gray-500 dark:text-gray-400 mt-1'>通用格式</div>
-                    </div>
-                    {downloadFormat === 'MP4' && (
-                      <div className='w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center'>
-                        <svg className='w-3 h-3' fill='currentColor' viewBox='0 0 20 20'><path fillRule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clipRule='evenodd' /></svg>
-                      </div>
-                    )}
-                  </div>
-                </button>
-              </div>
-              <div className='text-xs text-gray-500 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg border border-blue-200 dark:border-blue-800'>
-                💡 TS格式下载速度快，兼容性好；MP4格式经过转码，体积略小，兼容性更广
-              </div>
             </div>
           </div>
 

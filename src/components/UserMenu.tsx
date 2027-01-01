@@ -421,32 +421,24 @@ export const UserMenu: React.FC = () => {
         onClick={handleCloseMenu}
       />
 
-      {/* 菜单面板 */}
-      <div className='fixed top-14 right-4 w-56 bg-white dark:bg-gray-900 rounded-lg shadow-xl z-1001 border border-gray-200/50 dark:border-gray-700/50 overflow-hidden select-none'>
+      {/* 菜单面板（Apple 毛玻璃浮层） */}
+      <div className='fixed top-14 right-4 w-56 bg-white/90 dark:bg-[#141518]/88 backdrop-blur-2xl rounded-2xl shadow-2xl z-1001 border border-black/[0.06] dark:border-white/[0.08] overflow-hidden select-none'>
         {/* 用户信息区域 */}
-        <div className='px-3 py-2.5 border-b border-gray-200 dark:border-gray-700 bg-linear-to-r from-gray-50 to-gray-100/50 dark:from-gray-800 dark:to-gray-800/50'>
+        <div className='px-3.5 py-3 border-b border-black/[0.06] dark:border-white/[0.07]'>
           <div className='space-y-1'>
             <div className='flex items-center justify-between'>
-              <span className='text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <span className='text-[11px] font-medium text-gray-400 dark:text-white/40'>
                 当前用户
               </span>
-              <span
-                className={`inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium ${(authInfo?.role || 'user') === 'owner'
-                  ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300'
-                  : (authInfo?.role || 'user') === 'admin'
-                    ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300'
-                    : 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                  }`}
-              >
+              <span className='inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/[0.06] dark:bg-white/[0.1] text-gray-700 dark:text-white/80'>
                 {getRoleText(authInfo?.role || 'user')}
               </span>
             </div>
-            <div className='flex items-center justify-between'>
-              <div className='font-semibold text-gray-900 dark:text-gray-100 text-sm truncate'>
+            <div className='flex items-center justify-between gap-2'>
+              <div className='font-semibold text-gray-900 dark:text-white text-sm truncate'>
                 {authInfo?.username || 'default'}
               </div>
-              <div className='text-[10px] text-gray-400 dark:text-gray-500'>
-                数据存储：
+              <div className='text-[10px] text-gray-400 dark:text-white/35 shrink-0'>
                 {storageType === 'localstorage' ? '本地' : storageType}
               </div>
             </div>
@@ -454,13 +446,13 @@ export const UserMenu: React.FC = () => {
         </div>
 
         {/* 菜单项 */}
-        <div className='py-1'>
+        <div className='p-1.5 space-y-0.5'>
           {/* 设置按钮 */}
           <button
             onClick={handleSettings}
-            className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
+            className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm'
           >
-            <Settings className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+            <Settings className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
             <span className='font-medium'>设置</span>
           </button>
 
@@ -468,13 +460,13 @@ export const UserMenu: React.FC = () => {
           {showWatchingUpdates && (
             <button
               onClick={handleWatchingUpdates}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm relative'
+              className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm relative'
             >
-              <Bell className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+              <Bell className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
               <span className='font-medium'>更新提醒</span>
               {hasActualUpdates && totalUpdates > 0 && (
                 <div className='ml-auto flex items-center gap-1'>
-                  <span className='inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full'>
+                  <span className='inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-semibold text-white bg-sky-500 rounded-full tabular-nums'>
                     {totalUpdates > 99 ? '99+' : totalUpdates}
                   </span>
                 </div>
@@ -486,12 +478,12 @@ export const UserMenu: React.FC = () => {
           {showWatchingUpdates && (
             <button
               onClick={handleContinueWatching}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm relative'
+              className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm relative'
             >
-              <PlayCircle className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+              <PlayCircle className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
               <span className='font-medium'>继续观看</span>
               {playRecords.length > 0 && (
-                <span className='ml-auto text-xs text-gray-400'>{playRecords.length}</span>
+                <span className='ml-auto text-xs text-gray-400 dark:text-white/40 tabular-nums'>{playRecords.length}</span>
               )}
             </button>
           )}
@@ -500,12 +492,12 @@ export const UserMenu: React.FC = () => {
           {showWatchingUpdates && (
             <button
               onClick={handleFavorites}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm relative'
+              className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm relative'
             >
-              <Heart className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+              <Heart className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
               <span className='font-medium'>我的收藏</span>
               {favorites.length > 0 && (
-                <span className='ml-auto text-xs text-gray-400'>{favorites.length}</span>
+                <span className='ml-auto text-xs text-gray-400 dark:text-white/40 tabular-nums'>{favorites.length}</span>
               )}
             </button>
           )}
@@ -514,9 +506,9 @@ export const UserMenu: React.FC = () => {
           {showAdminPanel && (
             <button
               onClick={handleAdminPanel}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
+              className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm'
             >
-              <Shield className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+              <Shield className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
               <span className='font-medium'>管理面板</span>
             </button>
           )}
@@ -525,9 +517,9 @@ export const UserMenu: React.FC = () => {
           {showPlayStats && (
             <button
               onClick={handlePlayStats}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
+              className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm'
             >
-              <BarChart3 className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+              <BarChart3 className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
               <span className='font-medium'>
                 {authInfo?.role === 'owner' || authInfo?.role === 'admin' ? '播放统计' : '个人统计'}
               </span>
@@ -537,18 +529,18 @@ export const UserMenu: React.FC = () => {
           {/* 上映日程按钮 */}
           <button
             onClick={handleReleaseCalendar}
-            className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
+            className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm'
           >
-            <Calendar className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+            <Calendar className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
             <span className='font-medium'>上映日程</span>
           </button>
 
           {/* TVBox配置按钮 */}
           <button
             onClick={handleTVBoxConfig}
-            className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
+            className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm'
           >
-            <Tv className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+            <Tv className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
             <span className='font-medium'>TVBox 配置</span>
           </button>
 
@@ -556,27 +548,24 @@ export const UserMenu: React.FC = () => {
           {showChangePassword && (
             <button
               onClick={handleChangePassword}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
+              className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-700 dark:text-white/85 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors duration-150 text-sm'
             >
-              <KeyRound className='w-4 h-4 text-gray-500 dark:text-gray-400' />
+              <KeyRound className='w-4 h-4 text-gray-400 dark:text-white/45' strokeWidth={1.7} />
               <span className='font-medium'>修改密码</span>
             </button>
           )}
 
           {/* 分割线 */}
-          <div className='my-1 border-t border-gray-200 dark:border-gray-700'></div>
+          <div className='my-1 mx-2 border-t border-black/[0.06] dark:border-white/[0.07]'></div>
 
-          {/* 登出按钮 */}
+          {/* 登出按钮（默认中性，hover 才出现柔和玫瑰红） */}
           <button
             onClick={handleLogout}
-            className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-[background-color] duration-150 ease-in-out text-sm'
+            className='w-full px-2.5 py-2 rounded-xl text-left flex items-center gap-2.5 text-gray-600 dark:text-white/65 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors duration-150 text-sm'
           >
-            <LogOut className='w-4 h-4' />
+            <LogOut className='w-4 h-4' strokeWidth={1.7} />
             <span className='font-medium'>登出</span>
           </button>
-
-          {/* 分割线 */}
-          <div className='my-1 border-t border-gray-200 dark:border-gray-700'></div>
 
           {/* 版本信息 */}
           <button
@@ -584,23 +573,13 @@ export const UserMenu: React.FC = () => {
               setIsVersionPanelOpen(true);
               handleCloseMenu();
             }}
-            className='w-full px-3 py-2 text-center flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors text-xs'
+            className='w-full px-2.5 py-1.5 rounded-xl flex items-center justify-center gap-1.5 text-gray-400 dark:text-white/35 hover:text-gray-600 dark:hover:text-white/60 hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition-colors text-[11px] tabular-nums'
           >
-            <div className='flex items-center gap-1'>
-              <span className='font-mono'>v{CURRENT_VERSION}</span>
-              {!isChecking &&
-                updateStatus &&
-                updateStatus !== UpdateStatus.FETCH_FAILED && (
-                  <div
-                    className={`w-2 h-2 rounded-full -translate-y-2 ${updateStatus === UpdateStatus.HAS_UPDATE
-                      ? 'bg-yellow-500'
-                      : updateStatus === UpdateStatus.NO_UPDATE
-                        ? 'bg-green-400'
-                        : ''
-                      }`}
-                  ></div>
-                )}
-            </div>
+            <span className='font-mono'>v{CURRENT_VERSION}</span>
+            {!isChecking &&
+              updateStatus === UpdateStatus.HAS_UPDATE && (
+                <span className='w-1.5 h-1.5 rounded-full bg-amber-400' />
+              )}
           </button>
         </div>
       </div>
@@ -813,8 +792,8 @@ export const UserMenu: React.FC = () => {
             {watchingUpdates && watchingUpdates.updatedSeries.filter(series => series.hasNewRelease && !dismissedReleases.has(`${series.sourceKey}+${series.videoId}`)).length > 0 && (
               <div className='mb-8'>
                 <div className='flex items-center gap-2 mb-4'>
-                  <h4 className='text-lg font-semibold text-gray-900 dark:text-white'>
-                    🎬 新上映
+                  <h4 className='text-base font-semibold text-gray-900 dark:text-white'>
+                    新上映
                   </h4>
                   <div className='flex items-center gap-1'>
                     <div className='w-2 h-2 bg-green-500 rounded-full animate-pulse'></div>
@@ -1160,13 +1139,10 @@ export const UserMenu: React.FC = () => {
       <div className='relative'>
         <button
           onClick={handleMenuClick}
-          className='relative w-10 h-10 p-2 rounded-full flex items-center justify-center text-gray-600 hover:text-blue-500 dark:text-gray-300 dark:hover:text-blue-400 transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-blue-500/30 dark:hover:shadow-blue-400/30 group'
+          className='relative w-9 h-9 p-2 rounded-full flex items-center justify-center text-gray-700 dark:text-white/85 hover:bg-black/[0.06] dark:hover:bg-white/15 transition-colors duration-200 active:scale-95'
           aria-label='User Menu'
         >
-          {/* 微光背景效果 */}
-          <div className='absolute inset-0 rounded-full bg-linear-to-br from-blue-400/0 to-purple-600/0 group-hover:from-blue-400/20 group-hover:to-purple-600/20 dark:group-hover:from-blue-300/20 dark:group-hover:to-purple-500/20 transition-all duration-300'></div>
-
-          <User className='w-full h-full relative z-10 group-hover:scale-110 transition-transform duration-300' />
+          <User className='w-[18px] h-[18px]' strokeWidth={1.9} />
         </button>
         {/* 统一更新提醒点：版本更新或剧集更新都显示橙色点 */}
         {((updateStatus === UpdateStatus.HAS_UPDATE) || (hasActualUpdates && totalUpdates > 0)) && (
