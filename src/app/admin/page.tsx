@@ -6287,7 +6287,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
       {/* TMDB配置 */}
       <div className='border-t border-gray-200 dark:border-gray-700 pt-6'>
         <h3 className='text-lg font-medium text-gray-900 dark:text-gray-100 mb-4'>
-          TMDB 演员搜索配置
+          TMDB API 设置
         </h3>
 
         {/* TMDB API Key */}
@@ -6305,7 +6305,7 @@ const SiteConfigComponent = ({ config, refreshConfig }: { config: AdminConfig | 
             className='w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent'
           />
           <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
-            请在 <a href='https://www.themoviedb.org/settings/api' target='_blank' rel='noopener noreferrer' className='text-blue-500 hover:text-blue-600'>TMDB 官网</a> 申请免费的 API Key。国内直连 TMDB 可能较慢或不稳定，可在「视频源配置」标签下的「Cloudflare Worker 代理加速」中启用后统一走代理转发
+            用于首页全屏高清剧照、片名透明 Logo 以及演员搜索。若已在容器环境变量中配置 <code>TMDB_API_KEY</code>，此处留空也会自动回退读取环境变量。
           </p>
         </div>
 

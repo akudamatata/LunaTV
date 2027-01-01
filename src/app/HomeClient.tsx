@@ -15,7 +15,7 @@ import { ShortDramaItem, ReleaseCalendarItem } from '@/lib/types';
 import { useClearFavoritesMutation } from '@/hooks/useFavoritesMutations';
 import { useClearRemindersMutation } from '@/hooks/useRemindersMutations';
 import { useHomePageQueries } from '@/hooks/useHomePageQueries';
-import { useTMDBLogos } from '@/hooks/useTMDBLogo';
+import { useTMDBHeroData } from '@/hooks/useTMDBLogo';
 import { getDoubanDetails } from '@/lib/douban.client';
 import { DoubanItem } from '@/lib/types';
 import { getAuthInfoFromBrowserCookie } from '@/lib/auth';
@@ -357,8 +357,8 @@ function HomeClient({ initialConfig }: {
     }))
   ], [hotMovies, hotTvShows, hotVarietyShows, hotAnime]);
 
-  // 🚀 Fetch TMDB logos for hero banner items
-  const tmdbLogos = useTMDBLogos(
+  // 并行获取 TMDB 原生 16:9 高清剧照、透明 logo、简介与评分
+  const tmdbHeroData = useTMDBHeroData(
     heroBannerItems.map(item => ({
       title: item.title,
       year: item.year,
@@ -366,14 +366,39 @@ function HomeClient({ initialConfig }: {
     }))
   );
 
-  // 🚀 Merge TMDB logos into hero banner items
+  // 合并 TMDB 高清横版剧照与透明 logo（TMDB 优先，豆瓣兜底）
   const heroBannerItemsWithLogos = useMemo(() =>
-    heroBannerItems.map(item => ({
-      ...item,
-      tmdbLogo: tmdbLogos[item.title] || undefined,
-    })),
-    [heroBannerItems, tmdbLogos]
+    heroBannerItems.map(item => {
+      const tmdb = tmdbHeroData[item.title];
+      return {
+        ...item,
+        backdrop: tmdb?.backdrop || item.backdrop,
+        description: tmdb?.overview || item.description,
+        rate: tmdb?.rating ? String(tmdb.rating) : item.rate,
+        tmdbLogo: tmdb?.logo || undefined,
+      };
+    }),
+    [heroBannerItems, tmdbHeroData]
   );
+
+  // 与顶部悬浮栏的「首页 / 收藏 / 想看」胶囊同步
+  useEffect(() => {
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (tabParam === 'favorites' || tabParam === 'reminders' || tabParam === 'home') {
+      dispatch({ type: 'SET_ACTIVE_TAB', payload: tabParam });
+    }
+  }, []);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const nextTab = (e as CustomEvent<'home' | 'favorites' | 'reminders'>).detail;
+      if (nextTab === 'home' || nextTab === 'favorites' || nextTab === 'reminders') {
+        startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: nextTab }));
+      }
+    };
+    window.addEventListener('lunatv:home-tab', handler);
+    return () => window.removeEventListener('lunatv:home-tab', handler);
+  }, []);
 
   // 🚀 Memoize enableVideo to prevent HeroBanner remount
   // Reading window.RUNTIME_CONFIG on every render can cause props to change
@@ -1269,9 +1294,9 @@ function HomeClient({ initialConfig }: {
           ) : (
             // 首页视图
             <>
-              {/* Hero Banner 全屏沉浸剧照（突破容器宽度，直抵顶部透明导航栏下方） */}
+              {/* Hero Banner 全屏沉浸剧照（直抵顶部透明导航栏下方，首屏完整露出 Hero + 第一行） */}
               {state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 && (
-                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-6'>
+                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-4'>
                   <HeroBanner
                     items={heroBannerItemsWithLogos}
                     autoPlayInterval={8000}
@@ -1279,19 +1304,6 @@ function HomeClient({ initialConfig }: {
                     showIndicators={true}
                     enableVideo={false}
                   />
-                  {/* 右下角轻巧切换：首页 / 收藏夹 / 想看 */}
-                  <div className='hidden sm:block absolute bottom-8 lg:bottom-10 right-4 sm:right-6 md:right-8 lg:right-12 xl:right-16 2xl:right-20 z-20'>
-                    <CapsuleSwitch
-                      options={[
-                        { label: '首页', value: 'home' },
-                        { label: '收藏夹', value: 'favorites' },
-                        { label: '想看', value: 'reminders' },
-                      ]}
-                      active={activeTab}
-                      onChange={(value) => startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: value as 'home' | 'favorites' | 'reminders' }))}
-                      className='!bg-black/40 !border-white/15 backdrop-blur-xl'
-                    />
-                  </div>
                 </section>
               )}
 

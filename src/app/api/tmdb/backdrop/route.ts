@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
   if (!title && !originalTitle) return NextResponse.json({ data: null }, { status: 400 });
 
   const config = await getConfig();
-  const apiKey = config.SiteConfig?.TMDBApiKey;
+  const apiKey = config.SiteConfig?.TMDBApiKey || process.env.TMDB_API_KEY;
   if (!apiKey) return NextResponse.json({ data: null });
 
   const cacheKey = `tmdb-backdrop-${originalTitle || title}-${year || ''}`;

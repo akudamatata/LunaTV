@@ -5901,9 +5901,9 @@ function PlayPageClient() {
                     setShowResourceModal(true);
                     setAcgTriggerSearch(prev => !prev);
                   }}
-                  className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-purple-50 text-purple-700 hover:bg-purple-100 dark:bg-purple-900/30 dark:text-purple-300 dark:hover:bg-purple-900/50 transition-colors'
+                  className='inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-white/[0.08] dark:text-gray-200 dark:hover:bg-white/[0.14] border border-gray-200/70 dark:border-white/10 transition-colors'
                 >
-                  🎌 动漫磁力
+                  动漫磁力
                 </button>
               ) : null;
             })()}
@@ -5916,20 +5916,20 @@ function PlayPageClient() {
           </div>
 
           <div
-            className={`grid gap-4 lg:h-[500px] xl:h-[650px] 2xl:h-[750px] transition-all duration-300 ease-in-out ${isEpisodeSelectorCollapsed
+            className={`grid gap-4 lg:h-[560px] xl:h-[680px] 2xl:h-[780px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isEpisodeSelectorCollapsed
               ? 'grid-cols-1'
               : 'grid-cols-1 md:grid-cols-4'
               }`}
           >
-            {/* 播放器 */}
+            {/* 播放器（Selene 沉浸无框风格） */}
             <div
-              className={`h-full transition-all duration-300 ease-in-out rounded-xl border border-white/0 dark:border-white/30 ${isEpisodeSelectorCollapsed ? 'col-span-1' : 'md:col-span-3'
+              className={`h-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-2xl overflow-hidden bg-black shadow-2xl shadow-black/40 border border-gray-200/50 dark:border-white/[0.06] ${isEpisodeSelectorCollapsed ? 'col-span-1' : 'md:col-span-3'
                 }`}
             >
               <div className='relative w-full h-[300px] lg:h-full'>
                 <div
                   ref={artRef}
-                  className='bg-black w-full h-full rounded-xl overflow-hidden shadow-lg'
+                  className='bg-black w-full h-full overflow-hidden'
                 ></div>
 
                 {/* WebSR 分屏对比分割线 */}
