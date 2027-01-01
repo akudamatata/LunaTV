@@ -170,43 +170,23 @@ export default function ModernNav({ showAIButton = false, onAIButtonClick }: Mod
                   href={item.href}
                   useTransitionNav
                   onClick={() => setActive(item.href)}
-                  className='group relative flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full transition-all duration-300 hover:bg-gray-100/50 dark:hover:bg-gray-800/50 whitespace-nowrap shrink-0'
+                  className={`group relative flex items-center gap-1.5 px-3 lg:px-3.5 py-1.5 rounded-full transition-[background-color,color] duration-200 whitespace-nowrap shrink-0 active:scale-[0.97] ${
+                    active
+                      ? 'bg-gray-900/[0.07] dark:bg-white/[0.12] text-gray-900 dark:text-white'
+                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-900/[0.04] dark:hover:bg-white/[0.06]'
+                  }`}
                 >
-                  {/* Active indicator */}
-                  {active && (
-                    <div
-                      className={`absolute inset-0 bg-linear-to-r ${item.gradient} opacity-10 rounded-full animate-pulse`}
-                    />
-                  )}
-
-                  {/* Icon */}
-                  <div className='relative'>
-                    <Icon
-                      className={`w-5 h-5 transition-all duration-300 ${
-                        active
-                          ? item.color
-                          : 'text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200'
-                      } ${active ? 'scale-110' : 'group-hover:scale-110'}`}
-                    />
-                  </div>
-
-                  {/* Label */}
+                  <Icon
+                    className='w-[17px] h-[17px] shrink-0'
+                    strokeWidth={active ? 2.1 : 1.75}
+                  />
                   <span
-                    className={`text-sm font-medium transition-all duration-300 ${
-                      active
-                        ? `${item.color} font-semibold`
-                        : 'text-gray-700 dark:text-gray-300 group-hover:text-gray-900 dark:group-hover:text-gray-100'
+                    className={`text-[13.5px] leading-none ${
+                      active ? 'font-semibold' : 'font-medium'
                     }`}
                   >
                     {item.label}
                   </span>
-
-                  {/* Bottom active border */}
-                  {active && (
-                    <div
-                      className={`absolute bottom-0 left-0 right-0 h-0.5 bg-linear-to-r ${item.gradient} rounded-full`}
-                    />
-                  )}
                 </FastLink>
               );
             })}
@@ -217,10 +197,10 @@ export default function ModernNav({ showAIButton = false, onAIButtonClick }: Mod
               {showAIButton && onAIButtonClick && (
                 <button
                   onClick={onAIButtonClick}
-                  className='relative p-2 rounded-lg bg-linear-to-br from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 active:scale-95 transition-all duration-200 shadow-lg shadow-blue-500/30 group'
+                  className='inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-900/[0.06] dark:bg-white/[0.1] text-gray-700 dark:text-gray-200 hover:bg-gray-900/[0.1] dark:hover:bg-white/[0.16] active:scale-[0.96] transition-[background-color,transform] duration-200'
                   aria-label='AI 推荐'
                 >
-                  <Sparkles className='h-5 w-5 group-hover:scale-110 transition-transform duration-300' />
+                  <Sparkles className='h-4 w-4' strokeWidth={1.9} />
                 </button>
               )}
               <ThemeToggle />

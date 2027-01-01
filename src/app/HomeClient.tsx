@@ -391,13 +391,14 @@ function HomeClient({ initialConfig }: {
   // 🚀 Web Worker引用
   const workerRef = useRef<Worker | null>(null);
 
-  // 🎯 优化：缓存问候语计算
-  const greeting = useMemo(() => {
+  // 仅在客户端挂载后根据本地时区计算问候语，避免 SSR/客户端时区不同导致的 React #418 水合错误
+  const [greeting, setGreeting] = useState('你好');
+  useEffect(() => {
     const hour = new Date().getHours();
-    if (hour < 12) return '早上好';
-    if (hour < 18) return '下午好';
-    return '晚上好';
-  }, []); // 空依赖数组，只在组件挂载时计算一次
+    if (hour < 12) setGreeting('早上好');
+    else if (hour < 18) setGreeting('下午好');
+    else setGreeting('晚上好');
+  }, []);
 
   // 🎯 优化：缓存今日番剧计算
   const todayAnimes = useMemo(() => {

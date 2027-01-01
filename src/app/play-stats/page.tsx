@@ -508,55 +508,53 @@ const PlayStatsPage: React.FC = () => {
       <PageLayout activePath="/play-stats">
         <div className='max-w-7xl mx-auto px-4 py-8 pb-40 md:pb-safe-bottom'>
           {/* 页面标题和描述 */}
-          <div className='mb-6'>
-            <h1 className='text-3xl font-bold text-gray-900 dark:text-white'>
-              播放统计
-            </h1>
-            <p className='text-gray-600 dark:text-gray-400 mt-2'>
-              {activeTab === 'admin' ? '查看全站播放数据和趋势分析' : '查看您的个人播放记录和统计'}
-            </p>
-          </div>
+          <header className='mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4'>
+            <div>
+              <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
+                播放统计
+              </h1>
+              <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>
+                {activeTab === 'admin' ? '全站播放数据与活跃概览' : '个人观影记录与时长统计'}
+              </p>
+            </div>
 
-          {/* Tab切换和刷新按钮 */}
-          <div className='flex justify-between items-end mb-8'>
-            {/* Tab 切换 */}
-            <div className='border-b border-gray-200 dark:border-gray-700'>
-              <nav className='-mb-px flex space-x-8'>
+            <div className='flex items-center gap-3'>
+              {/* Apple 风格分段选择器 */}
+              <div className='inline-flex items-center bg-gray-100/90 dark:bg-white/[0.06] border border-gray-200/70 dark:border-white/10 rounded-full p-1'>
                 <button
                   onClick={() => setActiveTab('admin')}
-                  className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                  className={`px-4 py-1.5 text-sm font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 ${
                     activeTab === 'admin'
-                      ? 'border-blue-500 text-blue-600 dark:text-blue-400'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                      ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
                   全站统计
                 </button>
                 <button
                   onClick={() => setActiveTab('personal')}
-                  className={`py-2 px-1 border-b-2 font-medium text-sm ${
+                  className={`px-4 py-1.5 text-sm font-medium rounded-full transition-[background-color,color,box-shadow] duration-200 ${
                     activeTab === 'personal'
-                      ? 'border-blue-500 text-blue-600 dark:text-blue-400'
-                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300'
+                      ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
                   我的统计
                 </button>
-              </nav>
-            </div>
+              </div>
 
-            {/* 刷新按钮 */}
-            <button
-              onClick={handleRefreshClick}
-              disabled={loading}
-              className='px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-sm rounded-lg transition-colors flex items-center space-x-2 mb-0.5'
-            >
-              <svg
-                className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`}
-                fill='none'
-                stroke='currentColor'
-                viewBox='0 0 24 24'
+              {/* 刷新按钮 */}
+              <button
+                onClick={handleRefreshClick}
+                disabled={loading}
+                className='inline-flex items-center gap-1.5 px-3.5 py-2 bg-gray-900/[0.06] hover:bg-gray-900/[0.1] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] disabled:opacity-50 text-gray-800 dark:text-gray-100 text-sm font-medium rounded-full transition-[background-color,transform] duration-200 active:scale-[0.97]'
               >
+                <svg
+                  className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`}
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
+                >
                 <path
                   strokeLinecap='round'
                   strokeLinejoin='round'
@@ -564,9 +562,10 @@ const PlayStatsPage: React.FC = () => {
                   d='M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15'
                 />
               </svg>
-              <span>{loading ? '刷新中...' : '刷新数据'}</span>
+              <span>{loading ? '刷新中...' : '刷新'}</span>
             </button>
-          </div>
+            </div>
+          </header>
 
           {/* 错误提示 */}
           {error && (

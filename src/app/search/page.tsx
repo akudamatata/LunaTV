@@ -1069,9 +1069,8 @@ function SearchPageClient() {
         {/* 搜索框区域 - 美化版 */}
         <div className='mb-8'>
           {/* 搜索类型选项卡 - 移动优先响应式设计 */}
-          <div className='max-w-3xl mx-auto mb-6 px-3 sm:px-0'>
-            {/* 移动端：可滚动横向布局；桌面端：居中排列 */}
-            <div className='overflow-x-auto scrollbar-hide -mx-3 px-3 sm:mx-0 sm:px-0'>
+          <div className='max-w-2xl mx-auto mb-5 px-3 sm:px-0 flex justify-center'>
+            <div className='overflow-x-auto scrollbar-hide'>
               <div className='inline-flex items-center justify-center bg-gray-100/90 dark:bg-white/[0.06] rounded-full p-1 gap-1 border border-gray-200/70 dark:border-white/10 backdrop-blur-md'>
                 <button
                   type='button'
@@ -1137,7 +1136,7 @@ function SearchPageClient() {
 
           <form onSubmit={handleSearch} className='max-w-2xl mx-auto'>
             <div className='relative group'>
-              <Search className='absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 dark:text-gray-500 transition-colors duration-200 group-focus-within:text-gray-700 dark:group-focus-within:text-gray-200' />
+              <Search className='pointer-events-none z-10 absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500 dark:text-gray-400 transition-colors duration-200 group-focus-within:text-gray-900 dark:group-focus-within:text-white' />
 
               <input
                 id='searchInput'

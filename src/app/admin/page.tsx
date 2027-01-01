@@ -459,23 +459,32 @@ const CollapsibleTab = ({
   children,
 }: CollapsibleTabProps) => {
   return (
-    <div className='rounded-xl shadow-sm mb-4 overflow-hidden bg-white/80 backdrop-blur-md dark:bg-gray-800/50 dark:ring-1 dark:ring-gray-700'>
+    <div className='rounded-2xl overflow-hidden bg-white dark:bg-white/[0.04] border border-gray-200/70 dark:border-white/[0.08] transition-[border-color,box-shadow] duration-200 hover:border-gray-300/80 dark:hover:border-white/[0.14]'>
       <button
         onClick={onToggle}
-        className='w-full px-6 py-4 flex items-center justify-between bg-gray-50/70 dark:bg-gray-800/60 hover:bg-gray-100/80 dark:hover:bg-gray-700/60 transition-colors'
+        className='w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50/70 dark:hover:bg-white/[0.03] transition-colors duration-150'
       >
         <div className='flex items-center gap-3'>
-          {icon}
-          <h3 className='text-lg font-medium text-gray-900 dark:text-gray-100'>
+          <span className='inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100/90 dark:bg-white/[0.08] text-gray-600 dark:text-gray-300 shrink-0'>
+            {icon}
+          </span>
+          <h3 className='text-[15px] font-medium tracking-tight text-gray-900 dark:text-gray-100'>
             {title}
           </h3>
         </div>
-        <div className='text-gray-500 dark:text-gray-400'>
-          {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-        </div>
+        <ChevronDown
+          size={18}
+          className={`text-gray-400 dark:text-gray-500 transition-transform duration-200 ease-out ${
+            isExpanded ? 'rotate-180' : ''
+          }`}
+        />
       </button>
 
-      {isExpanded && <div className='px-6 py-4'>{children}</div>}
+      {isExpanded && (
+        <div className='px-5 sm:px-6 py-5 border-t border-gray-100 dark:border-white/[0.06]'>
+          {children}
+        </div>
+      )}
     </div>
   );
 };
@@ -7709,25 +7718,30 @@ function AdminPageClient() {
 
   return (
     <PageLayout activePath='/admin'>
-      <div className='-mt-6 md:mt-0'>
-        <div className='max-w-[95%] mx-auto pb-40 md:pb-safe-bottom'>
+      <div className='-mt-4 md:mt-0'>
+        <div className='max-w-5xl mx-auto pb-40 md:pb-safe-bottom'>
           {/* 标题 + 重置配置按钮 */}
-          <div className='flex items-center gap-2 mb-8'>
-            <h1 className='text-2xl font-bold text-gray-900 dark:text-gray-100'>
-              管理员设置
-            </h1>
+          <header className='flex items-center justify-between gap-4 mb-6 px-1'>
+            <div>
+              <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
+                管理设置
+              </h1>
+              <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>
+                站点、片源、用户与系统参数
+              </p>
+            </div>
             {config && role === 'owner' && (
               <button
                 onClick={handleResetConfig}
-                className={`px-3 py-1 text-xs rounded-md transition-colors ${buttonStyles.dangerSmall}`}
+                className='px-3.5 py-1.5 text-xs font-medium rounded-full border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors active:scale-[0.97]'
               >
                 重置配置
               </button>
             )}
-          </div>
+          </header>
 
           {/* 所有配置标签容器 */}
-          <div className='space-y-6'>
+          <div className='space-y-2.5'>
             {/* 配置文件标签 - 仅站长可见 */}
             {role === 'owner' && (
               <CollapsibleTab
