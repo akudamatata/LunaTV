@@ -1,5 +1,6 @@
 name: Build & Push Docker image
 
+# Trigger workflow registration after leaving fork network
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
