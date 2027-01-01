@@ -29,14 +29,10 @@ import { CURRENT_VERSION } from '@/lib/version';
 import { checkForUpdates, UpdateStatus } from '@/lib/version_check';
 import type { PlayRecord, Favorite } from '@/lib/types';
 
-import { useDownload } from '@/contexts/DownloadContext';
-
 import { VersionPanel } from './VersionPanel';
 import VideoCard from './VideoCard';
 import { SettingsPanel } from './SettingsPanel';
 import {
-  useWatchRoomConfigQuery,
-  useServerConfigQuery,
   useVersionCheckQuery,
   usePlayRecordsQuery,
   useFavoritesQuery,
@@ -103,13 +99,6 @@ export const UserMenu: React.FC = () => {
     (watchingUpdates?.updatedSeries.filter(
       series => series.hasNewRelease && !dismissedReleases.has(`${series.sourceKey}+${series.videoId}`)
     ).length || 0);
-
-  // 🚀 TanStack Query - 观影室配置
-  const { data: showWatchRoom = false } = useWatchRoomConfigQuery();
-  // 🚀 TanStack Query - 下载功能配置
-  const { data: serverConfig } = useServerConfigQuery();
-  const downloadEnabled = serverConfig?.downloadEnabled ?? true;
-  const { tasks, setShowDownloadPanel } = useDownload();
 
   // 🚀 TanStack Query - 数据失效工具
   const { invalidatePlayRecords } = useInvalidateUserMenuData();
@@ -235,11 +224,6 @@ export const UserMenu: React.FC = () => {
   const handleTVBoxConfig = () => {
     setIsOpen(false);
     router.push('/tvbox');
-  };
-
-  const handleWatchRoom = () => {
-    setIsOpen(false);
-    router.push('/watch-room');
   };
 
   const handleReleaseCalendar = () => {
@@ -567,45 +551,6 @@ export const UserMenu: React.FC = () => {
             <Tv className='w-4 h-4 text-gray-500 dark:text-gray-400' />
             <span className='font-medium'>TVBox 配置</span>
           </button>
-
-          {/* 观影室按钮 */}
-          {showWatchRoom && (
-            <button
-              onClick={handleWatchRoom}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
-            >
-              <Users className='w-4 h-4 text-gray-500 dark:text-gray-400' />
-              <span className='font-medium'>观影室</span>
-            </button>
-          )}
-
-          {/* 下载管理按钮 */}
-          {downloadEnabled && (
-            <button
-              onClick={() => {
-                setShowDownloadPanel(true);
-                handleCloseMenu();
-              }}
-              className='w-full px-3 py-2 text-left flex items-center gap-2.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[background-color] duration-150 ease-in-out text-sm'
-            >
-              <Download className='w-4 h-4 text-gray-500 dark:text-gray-400' />
-              <span className='font-medium'>下载管理</span>
-              {tasks.filter(t => t.status === 'downloading').length > 0 && (
-                <span className='ml-auto flex items-center gap-1'>
-                  <span className='relative flex h-2 w-2'>
-                    <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75'></span>
-                    <span className='relative inline-flex rounded-full h-2 w-2 bg-green-500'></span>
-                  </span>
-                  <span className='text-xs text-green-600 dark:text-green-400'>
-                    {tasks.filter(t => t.status === 'downloading').length}
-                  </span>
-                </span>
-              )}
-              {tasks.length > 0 && tasks.filter(t => t.status === 'downloading').length === 0 && (
-                <span className='ml-auto text-xs text-gray-400'>{tasks.length}</span>
-              )}
-            </button>
-          )}
 
           {/* 修改密码按钮 */}
           {showChangePassword && (

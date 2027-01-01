@@ -506,13 +506,6 @@ export async function configSelfCheck(adminConfig: AdminConfig): Promise<AdminCo
     };
   }
 
-  // 确保下载配置有默认值
-  if (!adminConfig.DownloadConfig) {
-    adminConfig.DownloadConfig = {
-      enabled: true,                                    // 默认启用下载功能
-    };
-  }
-
   // 确保豆瓣配置有默认值
   if (!adminConfig.DoubanConfig) {
     adminConfig.DoubanConfig = {

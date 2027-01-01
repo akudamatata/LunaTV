@@ -23,7 +23,6 @@ import {
   getAllPlayRecords,
   subscribeToDataUpdates,
 } from '@/lib/db.client';
-import { normalizeDownloadSource } from '@/lib/download';
 import OptimizedHlsLoader from '@/lib/hls-loader';
 import { SearchResult } from '@/lib/types';
 import { applyFirstPartyM3u8Proxy, applyVideoPlayProxy, getArtPlayerType, getVideoResolutionFromM3u8, isFirstPartyM3u8Proxy, stripVideoPlayProxy, VideoSourceTestResult } from '@/lib/utils';
@@ -32,26 +31,19 @@ import { useDanmu } from '@/hooks/useDanmu';
 
 import AcgSearch from '@/components/AcgSearch';
 import DanmuManualMatchModal, { type DanmuManualSelection } from '@/components/DanmuManualMatchModal';
-import DownloadEpisodeSelector from '@/components/download/DownloadEpisodeSelector';
 import EpisodeSelector from '@/components/EpisodeSelector';
 import PageLayout from '@/components/PageLayout';
 import BackToTopButton from '@/components/play/BackToTopButton';
 import CollapseButton from '@/components/play/CollapseButton';
 import DanmuSettingsPanel from '@/components/play/DanmuSettingsPanel';
-import DownloadButtons from '@/components/play/DownloadButtons';
 import LoadingScreen from '@/components/play/LoadingScreen';
-import OwnerChangeDialog from '@/components/play/OwnerChangeDialog';
 import PlayErrorDisplay from '@/components/play/PlayErrorDisplay';
 import PlayInfoPanel from '@/components/play/PlayInfoPanel';
 import { SeekButtonsSettingsPanel } from '@/components/play/SeekButtonsSettingsPanel';
-import SourceSwitchDialog from '@/components/play/SourceSwitchDialog';
 import VideoLoadingOverlay from '@/components/play/VideoLoadingOverlay';
-import WatchRoomSyncBanner from '@/components/play/WatchRoomSyncBanner';
 import WebSRSettingsPanel from '@/components/play/WebSRSettingsPanel';
 import SkipController, { SkipSettingsButton } from '@/components/SkipController';
-import { useWatchRoomContextSafe } from '@/components/WatchRoomProvider';
 
-import { useDownload } from '@/contexts/DownloadContext';
 
 import {
   useDeleteFavoriteMutation,
@@ -66,7 +58,6 @@ import {
   useDoubanCommentsQuery,
   useDoubanDetailsQuery,
 } from './hooks/usePlayPageQueries';
-import { useWatchRoomSync } from './hooks/useWatchRoomSync';
 
 // 播放速率持久化
 const PLAYER_PLAYBACK_RATE_KEY = 'moontv_player_playback_rate';
@@ -212,8 +203,6 @@ interface WakeLockSentinel {
 function PlayPageClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { createTask, setShowDownloadPanel } = useDownload();
-  const watchRoom = useWatchRoomContextSafe();
 
   // TanStack Query mutations
   const savePlayRecordMutation = useSavePlayRecordMutation();
@@ -285,10 +274,8 @@ function PlayPageClient() {
   const [isSeekButtonsSettingsPanelOpen, setIsSeekButtonsSettingsPanelOpen] = useState(false);
 
   // 下载选集面板状态
-  const [showDownloadEpisodeSelector, setShowDownloadEpisodeSelector] = useState(false);
 
   // 下载功能启用状态
-  const [downloadEnabled, setDownloadEnabled] = useState(true);
 
   // 视频分辨率状态
   const [videoResolution, setVideoResolution] = useState<{ width: number; height: number } | null>(null);
@@ -369,24 +356,6 @@ function PlayPageClient() {
   const websrContentTypeRef = useRef(websrContentType);
   const websrNetworkSizeRef = useRef(websrNetworkSize);
   const resourceModalContentRef = useRef<HTMLDivElement>(null);
-
-  // 获取服务器配置（下载功能开关）
-  useEffect(() => {
-    const fetchServerConfig = async () => {
-      try {
-        const response = await fetch('/api/server-config');
-        if (response.ok) {
-          const config = await response.json();
-          setDownloadEnabled(config.DownloadEnabled ?? true);
-        }
-      } catch (error) {
-        console.error('获取服务器配置失败:', error);
-        // 出错时默认启用下载功能
-        setDownloadEnabled(true);
-      }
-    };
-    fetchServerConfig();
-  }, []);
 
   useEffect(() => {
     websrEnabledRef.current = websrEnabled;
@@ -987,36 +956,6 @@ function PlayPageClient() {
 
   // Wake Lock 相关
   const wakeLockRef = useRef<WakeLockSentinel | null>(null);
-
-  // 观影室同步
-  const {
-    isInRoom: isInWatchRoom,
-    isOwner: isWatchRoomOwner,
-    syncPaused,
-    pauseSync,
-    resumeSync,
-    isSameVideoAsOwner,
-    pendingOwnerChange,
-    confirmFollowOwner,
-    rejectFollowOwner,
-    showSourceSwitchDialog,
-    pendingOwnerState,
-    handleConfirmSourceSwitch,
-    handleCancelSourceSwitch,
-  } = useWatchRoomSync({
-    watchRoom,
-    artPlayerRef,
-    detail,
-    episodeIndex: currentEpisodeIndex,
-    playerReady,
-    videoId: currentId,  // 传入URL参数的id
-    currentSource: currentSource,  // 传入当前播放源
-    videoTitle: videoTitle,  // 传入视频标题（来自 state，初始值来自 URL）
-    videoYear: videoYear,  // 传入视频年份（来自 state，初始值来自 URL）
-    videoDoubanId: videoDoubanId,  // 传入豆瓣ID
-    searchTitle: searchTitle,  // 传入搜索标题
-    setCurrentEpisodeIndex,  // 传入切换集数的函数
-  });
 
   // 🚀 数据预取 - 下一集预取（当播放进度达到80%时）
   usePrefetchNextEpisode({
@@ -5016,20 +4955,6 @@ function PlayPageClient() {
           artPlayerRef.current.on(eventName, showBadge);
         });
 
-        // 观影室时间同步：从URL参数读取初始播放时间
-        const timeParam = searchParams.get('t') || searchParams.get('time');
-        if (timeParam && artPlayerRef.current) {
-          const seekTime = parseFloat(timeParam);
-          if (!isNaN(seekTime) && seekTime > 0) {
-            console.log('[WatchRoom] Seeking to synced time:', seekTime);
-            setTimeout(() => {
-              if (artPlayerRef.current) {
-                artPlayerRef.current.currentTime = seekTime;
-              }
-            }, 500); // 延迟确保播放器完全就绪
-          }
-        }
-
         // iOS设备自动播放优化：如果是静音启动的，在开始播放后恢复音量
         if ((isIOS || isSafari) && artPlayerRef.current.muted) {
           console.log('iOS设备静音自动播放，准备在播放开始后恢复音量');
@@ -5983,13 +5908,6 @@ function PlayPageClient() {
               ) : null;
             })()}
 
-            {/* 下载按钮 - 使用独立组件优化性能 */}
-            <DownloadButtons
-              downloadEnabled={downloadEnabled}
-              onDownloadClick={() => setShowDownloadEpisodeSelector(true)}
-              onDownloadPanelClick={() => setShowDownloadPanel(true)}
-            />
-
             {/* 折叠控制按钮 - 仅在 lg 及以上屏幕显示 */}
             <CollapseButton
               isCollapsed={isEpisodeSelectorCollapsed}
@@ -6179,29 +6097,6 @@ function PlayPageClient() {
 
       {/* 返回顶部悬浮按钮 - 使用独立组件优化性能 */}
       <BackToTopButton show={showBackToTop} onClick={scrollToTop} />
-
-      {/* 观影室同步暂停提示条 */}
-      <WatchRoomSyncBanner
-        show={isInWatchRoom && !isWatchRoomOwner && syncPaused && !pendingOwnerChange}
-        onResumeSync={resumeSync}
-      />
-
-      {/* 源切换确认对话框 */}
-      <SourceSwitchDialog
-        show={showSourceSwitchDialog && !!pendingOwnerState}
-        ownerSource={pendingOwnerState?.source || ''}
-        onConfirm={handleConfirmSourceSwitch}
-        onCancel={handleCancelSourceSwitch}
-      />
-
-      {/* 房主切换视频/集数确认框 */}
-      <OwnerChangeDialog
-        show={!!pendingOwnerChange}
-        videoName={pendingOwnerChange?.videoName || ''}
-        episode={pendingOwnerChange?.episode || 0}
-        onConfirm={confirmFollowOwner}
-        onReject={rejectFollowOwner}
-      />
 
       {/* 🎨 美化的弹幕设置面板 - Portal 到 ArtPlayer $player 支持全屏 */}
       {isDanmuSettingsPanelOpen && portalContainer && createPortal(
@@ -6508,137 +6403,6 @@ function PlayPageClient() {
         </div>
       )}
 
-      {/* 下载选集面板 */}
-      <DownloadEpisodeSelector
-      isOpen={showDownloadEpisodeSelector}
-      onClose={() => setShowDownloadEpisodeSelector(false)}
-      totalEpisodes={detail?.episodes?.length || 1}
-      episodesTitles={detail?.episodes_titles || []}
-      videoTitle={videoTitle || '视频'}
-      currentEpisodeIndex={currentEpisodeIndex}
-      onDownload={async (episodeIndexes) => {
-        if (!detail?.episodes || detail.episodes.length === 0) {
-          // 单集视频，直接下载当前
-          const currentUrl = videoUrl;
-          if (!currentUrl) {
-            toast.error('无法获取视频地址');
-            return;
-          }
-          if (!currentUrl.includes('.m3u8')) {
-            toast.error('仅支持M3U8格式视频下载');
-            return;
-          }
-          try {
-            // 使用规范化工具提取 origin 和 referer
-            const { sourceUrl, referer, origin } = normalizeDownloadSource(currentUrl);
-
-            await createTask(sourceUrl, videoTitle || '视频', 'TS', {
-              referer,
-              origin,
-            });
-
-            // 显示 Toast 通知
-            toast.success('下载已开始', {
-              description: videoTitle || '视频',
-              action: {
-                label: '查看下载',
-                onClick: () => setShowDownloadPanel(true)
-              },
-              duration: 5000,
-            });
-          } catch (error) {
-            console.error('创建下载任务失败:', error);
-            toast.error('创建下载任务失败', {
-              description: (error as Error).message,
-              duration: 5000,
-            });
-          }
-          return;
-        }
-
-        // 批量下载多集 - 立即显示 toast
-        const taskCount = episodeIndexes.length;
-        toast.success('下载已开始', {
-          description: taskCount === 1
-            ? `${videoTitle || '视频'}_第${episodeIndexes[0] + 1}集`
-            : `正在添加 ${taskCount} 个下载任务...`,
-          action: {
-            label: '查看下载',
-            onClick: () => setShowDownloadPanel(true)
-          },
-          duration: 5000,
-        });
-
-        let successCount = 0;
-        let hasAttempted = false;
-        for (const episodeIndex of episodeIndexes) {
-          hasAttempted = true;
-          try {
-            let episodeUrl = detail.episodes[episodeIndex];
-            if (!episodeUrl) continue;
-
-            // 检查是否为短剧格式，需要先解析
-            if (episodeUrl.startsWith('shortdrama:')) {
-              try {
-                const [, videoId, episode] = episodeUrl.split(':');
-                const nameParam = detail.drama_name ? `&name=${encodeURIComponent(detail.drama_name)}` : '';
-                const response = await fetch(
-                  `/api/shortdrama/parse?id=${videoId}&episode=${episode}${nameParam}`
-                );
-
-                if (response.ok) {
-                  const result = await response.json();
-                  episodeUrl = result.url || '';
-                  if (!episodeUrl) {
-                    console.warn(`第${episodeIndex + 1}集解析失败，跳过`);
-                    continue;
-                  }
-                } else {
-                  console.warn(`第${episodeIndex + 1}集解析失败，跳过`);
-                  continue;
-                }
-              } catch (parseError) {
-                console.error(`第${episodeIndex + 1}集短剧URL解析失败:`, parseError);
-                continue;
-              }
-            }
-
-            // 检查是否是M3U8
-            if (!episodeUrl.includes('.m3u8')) {
-              console.warn(`第${episodeIndex + 1}集不是M3U8格式，跳过`);
-              continue;
-            }
-
-            const episodeName = `第${episodeIndex + 1}集`;
-            const downloadTitle = `${videoTitle || '视频'}_${episodeName}`;
-
-            // 使用规范化工具提取 origin 和 referer
-            const { sourceUrl, referer, origin } = normalizeDownloadSource(episodeUrl);
-
-            await createTask(sourceUrl, downloadTitle, 'TS', {
-              referer,
-              origin,
-            });
-            successCount++;
-          } catch (error) {
-            console.error(`创建第${episodeIndex + 1}集下载任务失败:`, error);
-          }
-        }
-
-        // 如果有失败的任务，显示错误提示
-        if (successCount === 0 && hasAttempted) {
-          toast.error('下载失败', {
-            description: '无法创建下载任务，请查看控制台了解详情',
-            duration: 5000,
-          });
-        } else if (successCount < taskCount) {
-          toast.warning('部分任务创建失败', {
-            description: `成功添加 ${successCount}/${taskCount} 个下载任务`,
-            duration: 5000,
-          });
-        }
-      }}
-      />
     </>
   );
 }

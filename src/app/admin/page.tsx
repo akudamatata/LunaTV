@@ -65,9 +65,7 @@ import TrustedNetworkConfig from '@/components/TrustedNetworkConfig';
 import DanmuApiConfig from '@/components/DanmuApiConfig';
 import { TVBoxTokenCell, TVBoxTokenModal } from '@/components/TVBoxTokenManager';
 // import ShortDramaConfig from '@/components/ShortDramaConfig'; // 暂时隐藏短剧API配置
-import DownloadConfig from '@/components/OfflineDownloadConfig';
 import CustomAdFilterConfig from '@/components/CustomAdFilterConfig';
-import WatchRoomConfig from '@/components/WatchRoomConfig';
 import HomePageConfig from '@/components/HomePageConfig';
 import PerformanceMonitor from '@/components/admin/PerformanceMonitor';
 import InviteCodeManager from '@/components/InviteCodeManager';
@@ -7604,9 +7602,7 @@ function AdminPageClient() {
     categoryConfig: false,
     aiRecommendConfig: false,
     shortDramaConfig: false,
-    downloadConfig: false,
     customAdFilter: false,
-    watchRoomConfig: false,
     tvboxSecurityConfig: false,
     trustedNetworkConfig: false,
     danmuApiConfig: false,
@@ -7891,21 +7887,6 @@ function AdminPageClient() {
             </CollapsibleTab>
             */}
 
-            {/* 下载配置标签 */}
-            <CollapsibleTab
-              title='下载配置'
-              icon={
-                <Download
-                  size={20}
-                  className='text-green-600 dark:text-green-400'
-                />
-              }
-              isExpanded={expandedTabs.downloadConfig}
-              onToggle={() => toggleTab('downloadConfig')}
-            >
-              <DownloadConfig config={config} refreshConfig={fetchConfig} />
-            </CollapsibleTab>
-
             {/* 自定义去广告标签 */}
             <CollapsibleTab
               title='自定义去广告'
@@ -7919,21 +7900,6 @@ function AdminPageClient() {
               onToggle={() => toggleTab('customAdFilter')}
             >
               <CustomAdFilterConfig config={config} refreshConfig={fetchConfig} />
-            </CollapsibleTab>
-
-            {/* 观影室配置标签 */}
-            <CollapsibleTab
-              title='观影室配置'
-              icon={
-                <Users
-                  size={20}
-                  className='text-indigo-600 dark:text-indigo-400'
-                />
-              }
-              isExpanded={expandedTabs.watchRoomConfig}
-              onToggle={() => toggleTab('watchRoomConfig')}
-            >
-              <WatchRoomConfig config={config} refreshConfig={fetchConfig} />
             </CollapsibleTab>
 
             {/* TVBox安全配置标签 */}
