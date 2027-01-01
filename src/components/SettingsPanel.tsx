@@ -112,8 +112,8 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
   const [continueWatchingMinProgress, setContinueWatchingMinProgress] = useState(5);
   const [continueWatchingMaxProgress, setContinueWatchingMaxProgress] = useState(100);
   const [enableContinueWatchingFilter, setEnableContinueWatchingFilter] = useState(false);
-  const [enableAutoSkip, setEnableAutoSkip] = useState(true);
-  const [enableAutoNextEpisode, setEnableAutoNextEpisode] = useState(true);
+  const [enableAutoSkip, setEnableAutoSkip] = useState(false);
+  const [enableAutoNextEpisode, setEnableAutoNextEpisode] = useState(false);
   const [requireClearConfirmation, setRequireClearConfirmation] = useState(false);
   const [exactSearch, setExactSearch] = useState(true);
   const [isDoubanDropdownOpen, setIsDoubanDropdownOpen] = useState(false);
@@ -145,8 +145,8 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
     setContinueWatchingMinProgress(readLS('continueWatchingMinProgress', 5));
     setContinueWatchingMaxProgress(readLS('continueWatchingMaxProgress', 100));
     setEnableContinueWatchingFilter(readLS('enableContinueWatchingFilter', false));
-    setEnableAutoSkip(readLS('enableAutoSkip', true));
-    setEnableAutoNextEpisode(readLS('enableAutoNextEpisode', true));
+    setEnableAutoSkip(readLS('enableAutoSkip', false));
+    setEnableAutoNextEpisode(readLS('enableAutoNextEpisode', false));
     setRequireClearConfirmation(readLS('requireClearConfirmation', false));
     const es = localStorage.getItem('exactSearch');
     if (es !== null) setExactSearch(es === 'true');
@@ -214,8 +214,8 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
     setContinueWatchingMinProgress(5);
     setContinueWatchingMaxProgress(100);
     setEnableContinueWatchingFilter(false);
-    setEnableAutoSkip(true);
-    setEnableAutoNextEpisode(true);
+    setEnableAutoSkip(false);
+    setEnableAutoNextEpisode(false);
     setPlayerBufferMode('standard');
 
     localStorage.setItem('defaultAggregateSearch', JSON.stringify(true));
@@ -233,8 +233,9 @@ export const SettingsPanel = memo(({ isOpen, onClose }: SettingsPanelProps) => {
     localStorage.setItem('continueWatchingMinProgress', '5');
     localStorage.setItem('continueWatchingMaxProgress', '100');
     localStorage.setItem('enableContinueWatchingFilter', JSON.stringify(false));
-    localStorage.setItem('enableAutoSkip', JSON.stringify(true));
-    localStorage.setItem('enableAutoNextEpisode', JSON.stringify(true));
+    localStorage.setItem('enableAutoSkip', JSON.stringify(false));
+    localStorage.setItem('enableAutoNextEpisode', JSON.stringify(false));
+    window.dispatchEvent(new Event('localStorageChanged'));
     localStorage.setItem('requireClearConfirmation', JSON.stringify(false));
     localStorage.setItem('playerBufferMode', 'standard');
   };

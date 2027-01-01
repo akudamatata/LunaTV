@@ -516,36 +516,48 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
             </button>
           </div>
 
-          {/* 集数网格 */}
-          <div className='flex flex-wrap gap-2 overflow-y-auto flex-1 content-start pb-4'>
-            {(() => {
-              const len = currentEnd - currentStart + 1;
-              const episodes = Array.from({ length: len }, (_, i) =>
-                descending ? currentEnd - i : currentStart + i
-              );
-              return episodes;
-            })().map((episodeNumber) => {
-              const isActive = episodeNumber === value;
-              return (
-                <button
-                  key={episodeNumber}
-                  onClick={() => handleEpisodeClick(episodeNumber - 1)}
-                  className={`min-h-[38px] min-w-[42px] px-2.5 py-1.5 flex items-center justify-center text-xs sm:text-sm font-medium rounded-xl transition-colors whitespace-nowrap tabular-nums active:scale-95 ${
-                    isActive
-                      ? 'bg-sky-400 text-gray-950 font-semibold'
-                      : 'bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/75 hover:bg-black/[0.09] dark:hover:bg-white/[0.12] hover:text-gray-900 dark:hover:text-white'
-                  }`}
-                >
-                  {(() => {
-                    const title = episodes_titles?.[episodeNumber - 1];
-                    if (!title) return episodeNumber;
-                    const match = title.match(/(?:第)?(\d+)(?:集|话)/);
-                    return match ? match[1] : title;
-                  })()}
-                </button>
-              );
-            })}
-          </div>
+          {/* 集数网格（短集数用 5 列等宽 Grid 左右齐平，长标题自动 2 列） */}
+          {(() => {
+            const len = currentEnd - currentStart + 1;
+            const episodes = Array.from({ length: len }, (_, i) =>
+              descending ? currentEnd - i : currentStart + i
+            );
+            const labels = episodes.map((episodeNumber) => {
+              const title = episodes_titles?.[episodeNumber - 1];
+              if (!title) return String(episodeNumber);
+              const match = title.match(/(?:第)?(\d+)(?:集|话)/);
+              return match ? match[1] : title;
+            });
+            const hasLongLabel = labels.some((l) => l.length > 4);
+            return (
+              <div
+                className={`grid gap-2 overflow-y-auto flex-1 content-start pb-4 ${
+                  hasLongLabel ? 'grid-cols-2' : 'grid-cols-5'
+                }`}
+              >
+                {episodes.map((episodeNumber, idx) => {
+                  const isActive = episodeNumber === value;
+                  const label = labels[idx];
+                  return (
+                    <button
+                      key={episodeNumber}
+                      onClick={() => handleEpisodeClick(episodeNumber - 1)}
+                      title={episodes_titles?.[episodeNumber - 1] || `第 ${episodeNumber} 集`}
+                      className={`w-full min-h-[38px] px-2 py-1.5 flex items-center justify-center text-xs sm:text-sm font-medium rounded-xl transition-colors tabular-nums active:scale-95 ${
+                        hasLongLabel ? 'truncate' : 'whitespace-nowrap'
+                      } ${
+                        isActive
+                          ? 'bg-sky-400 text-gray-950 font-semibold'
+                          : 'bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/75 hover:bg-black/[0.09] dark:hover:bg-white/[0.12] hover:text-gray-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <span className='truncate'>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })()}
         </>
       )}
 
@@ -721,7 +733,14 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                               const isTesting = testingSourceKeys.has(sourceKey);
                               if (isTesting) return <span className='text-sky-400'>测速中...</span>;
                               if (videoInfo?.hasError || videoInfo?.status === 'failed') {
-                                return <span className='text-rose-400'>不可用</span>;
+                                return (
+                                  <span
+                                    className='text-rose-400 truncate max-w-[160px]'
+                                    title={videoInfo.message || '测速失败'}
+                                  >
+                                    {videoInfo.message || '测速失败'}
+                                  </span>
+                                );
                               }
                               if (videoInfo && !videoInfo.hasError) {
                                 return (

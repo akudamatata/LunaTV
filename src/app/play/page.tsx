@@ -2945,7 +2945,7 @@ function PlayPageClient() {
         optimizationEnabled
       ) {
         setLoadingStage('preferring');
-        setLoadingMessage('⚡ 正在优选最佳播放源...');
+        setLoadingMessage('正在优选最佳播放源...');
 
         if (sourcesInfo.length > 0) {
           detailData = await preferBestSource(sourcesInfo);
@@ -2985,7 +2985,7 @@ function PlayPageClient() {
       window.history.replaceState({}, '', newUrl.toString());
 
       setLoadingStage('ready');
-      setLoadingMessage('✨ 准备就绪，即将开始播放...');
+      setLoadingMessage('准备就绪，即将开始播放...');
 
       // 短暂延迟让用户看到完成状态
       setTimeout(() => {
@@ -5870,19 +5870,24 @@ function PlayPageClient() {
   return (
     <>
       <PageLayout activePath='/play'>
-      <div className='relative flex flex-col gap-4 pt-6 sm:pt-8 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
-        {/* Selene 影院级极弱剧照环境光 */}
-        {(tmdbData?.backdrop || videoCover) && (
-          <div className='pointer-events-none fixed inset-x-0 top-0 h-[560px] -z-10 overflow-hidden opacity-0 dark:opacity-[0.16]'>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={tmdbData?.backdrop || videoCover}
-              alt=''
-              className='w-full h-full object-cover blur-3xl scale-110 saturate-125'
-            />
-            <div className='absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black' />
-          </div>
-        )}
+      {/* 若隐若现影院剧照背景层（z-0 位于页面底色之上、内容 z-10 之下，完全不干扰观看与阅读） */}
+      {(tmdbData?.backdrop || videoCover) && (
+        <div
+          aria-hidden='true'
+          className='pointer-events-none fixed inset-0 z-0 overflow-hidden select-none'
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={tmdbData?.backdrop || videoCover}
+            alt=''
+            className='w-full h-full object-cover object-[50%_22%] blur-md scale-105 saturate-110 opacity-[0.08] dark:opacity-[0.22] transition-opacity duration-700'
+          />
+          {/* 径向影院暗角 + 顶部/底部平滑过渡到纯黑底色 */}
+          <div className='absolute inset-0 bg-gradient-to-b from-white/70 via-white/85 to-white dark:from-[#09090b]/45 dark:via-[#09090b]/75 dark:to-[#09090b]' />
+          <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,transparent_20%,rgba(9,9,11,0.72)_100%)] hidden dark:block' />
+        </div>
+      )}
+      <div className='relative z-10 flex flex-col gap-4 pt-6 sm:pt-8 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
         {/* 顶部紧凑影院信息条（左：片名/集数/来源，右：磁力/收起选集 — 消除上方 37px 死黑空带） */}
         <div className='flex items-center justify-between gap-3'>
           <div className='flex items-center gap-2 min-w-0'>

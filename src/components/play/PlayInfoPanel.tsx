@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useRef, useLayoutEffect, useEffect, useCallback } from 'react';
-import { Heart } from 'lucide-react';
+import { Heart, Star } from 'lucide-react';
 import VideoCard from '@/components/VideoCard';
 import CommentSection from '@/components/play/CommentSection';
 import { processImageUrl } from '@/lib/utils';
@@ -63,8 +63,12 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
   const posterUrl = tmdbPoster || (cover ? processImageUrl(cover) : null);
   // 简介：TMDB 优先
   const overview = tmdbOverview || movieDetails?.plot_summary || bangumiDetails?.summary || shortdramaDetails?.desc || detail?.desc;
-  // 评分：TMDB 优先
-  const displayRating = tmdbRating || (movieDetails?.rate ? parseFloat(movieDetails.rate) : null) || (bangumiDetails?.rating?.score ? parseFloat(bangumiDetails.rating.score) : null);
+  // 分别保留豆瓣 / TMDB / Bangumi 评分，顶部清晰标注来源避免混淆与重复
+  const doubanRating = movieDetails?.rate ? parseFloat(movieDetails.rate) : null;
+  const bangumiRating = bangumiDetails?.rating?.score ? parseFloat(bangumiDetails.rating.score) : null;
+  const validDoubanRating = doubanRating && doubanRating > 0 ? doubanRating : null;
+  const validTmdbRating = tmdbRating && tmdbRating > 0 ? tmdbRating : null;
+  const validBangumiRating = bangumiRating && bangumiRating > 0 ? bangumiRating : null;
 
   const hasCast = (movieDetails?.celebrities?.length ?? 0) > 0 &&
     movieDetails.celebrities.some((c: any) => c.avatar);
@@ -126,11 +130,24 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
             </h2>
           )}
 
-          {/* 单行精简元数据 */}
+          {/* 单行精简元数据（清晰标注各平台评分来源） */}
           <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 dark:text-white/55">
-            {displayRating && displayRating > 0 && (
+            {validDoubanRating && (
               <span className="inline-flex items-center gap-1 font-semibold text-amber-400 tabular-nums">
-                ★ {displayRating.toFixed(1)}
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span>豆瓣 {validDoubanRating.toFixed(1)}</span>
+              </span>
+            )}
+            {validTmdbRating && (
+              <span className="inline-flex items-center gap-1 font-medium text-sky-500 dark:text-sky-400 tabular-nums">
+                <Star className="w-3.5 h-3.5 fill-sky-400 text-sky-400" />
+                <span>TMDB {validTmdbRating.toFixed(1)}</span>
+              </span>
+            )}
+            {!validDoubanRating && !validTmdbRating && validBangumiRating && (
+              <span className="inline-flex items-center gap-1 font-semibold text-amber-400 tabular-nums">
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span>Bangumi {validBangumiRating.toFixed(1)}</span>
               </span>
             )}
             {(detail?.year || year) && (
@@ -255,12 +272,6 @@ function OverviewTab({ detail, year, movieDetails, bangumiDetails, shortdramaDet
       {/* Bangumi 详情 */}
       {bangumiDetails && (
         <div className="space-y-2">
-          {bangumiDetails.rating?.score && parseFloat(bangumiDetails.rating.score) > 0 && (
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-gray-700 dark:text-gray-300">Bangumi评分:</span>
-              <span className="text-pink-500 font-bold text-lg">{bangumiDetails.rating.score}</span>
-            </div>
-          )}
           {bangumiDetails.infobox?.map((info: any, i: number) => {
             if ((info.key === '导演' || info.key === '制作') && info.value) {
               const v = Array.isArray(info.value) ? info.value.map((x: any) => x.v || x).join('、') : info.value;
@@ -285,12 +296,6 @@ function OverviewTab({ detail, year, movieDetails, bangumiDetails, shortdramaDet
       {/* 豆瓣详情 */}
       {movieDetails && (
         <div className="space-y-2">
-          {movieDetails.rate && parseFloat(movieDetails.rate) > 0 && (
-            <div className="flex items-center gap-2">
-              <span className="font-semibold text-gray-700 dark:text-gray-300">豆瓣评分:</span>
-              <span className="text-amber-500 font-bold text-lg">{movieDetails.rate}</span>
-            </div>
-          )}
           {movieDetails.directors?.length > 0 && (
             <div><span className="font-semibold text-gray-700 dark:text-gray-300">导演: </span><span className="text-gray-600 dark:text-gray-400">{movieDetails.directors.join('、')}</span></div>
           )}

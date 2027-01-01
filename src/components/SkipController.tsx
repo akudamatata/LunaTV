@@ -2,6 +2,21 @@
 'use client';
 
 import { type ChangeEventHandler, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Bookmark,
+  ChevronRight,
+  Clock,
+  Crosshair,
+  Download,
+  FastForward,
+  Film,
+  GripHorizontal,
+  Plus,
+  SlidersHorizontal,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react';
 
 import {
   deleteSkipConfig,
@@ -120,8 +135,8 @@ export default function SkipController({
   const [batchSettings, setBatchSettings] = useState(() => {
     const savedEnableAutoSkip = typeof window !== 'undefined' ? localStorage.getItem('enableAutoSkip') : null;
     const savedEnableAutoNextEpisode = typeof window !== 'undefined' ? localStorage.getItem('enableAutoNextEpisode') : null;
-    const userAutoSkip = savedEnableAutoSkip !== null ? JSON.parse(savedEnableAutoSkip) : true;
-    const userAutoNextEpisode = savedEnableAutoNextEpisode !== null ? JSON.parse(savedEnableAutoNextEpisode) : true;
+    const userAutoSkip = savedEnableAutoSkip !== null ? JSON.parse(savedEnableAutoSkip) : false;
+    const userAutoNextEpisode = savedEnableAutoNextEpisode !== null ? JSON.parse(savedEnableAutoNextEpisode) : false;
 
     return {
       openingStart: '0:00',   // 片头开始时间（分:秒格式）
@@ -142,8 +157,8 @@ export default function SkipController({
     const loadUserSettings = () => {
       const savedEnableAutoSkip = localStorage.getItem('enableAutoSkip');
       const savedEnableAutoNextEpisode = localStorage.getItem('enableAutoNextEpisode');
-      const userAutoSkip = savedEnableAutoSkip !== null ? JSON.parse(savedEnableAutoSkip) : true;
-      const userAutoNextEpisode = savedEnableAutoNextEpisode !== null ? JSON.parse(savedEnableAutoNextEpisode) : true;
+      const userAutoSkip = savedEnableAutoSkip !== null ? JSON.parse(savedEnableAutoSkip) : false;
+      const userAutoNextEpisode = savedEnableAutoNextEpisode !== null ? JSON.parse(savedEnableAutoNextEpisode) : false;
 
       setBatchSettings(prev => ({
         ...prev,
@@ -430,92 +445,26 @@ export default function SkipController({
       // 🔑 使用 ref 中的 batchSettings，避免闭包问题
       const currentBatchSettings = batchSettingsRef.current;
 
-      console.log(`🔍 [SkipController] 检查时间点 ${time.toFixed(2)}s, autoSkip=${currentBatchSettings.autoSkip}, autoNextEpisode=${currentBatchSettings.autoNextEpisode}`);
-
-      // 如果没有保存的配置，使用 batchSettings 默认配置
-      let segments = skipConfig?.segments;
-
-      if (!segments || segments.length === 0) {
-        // 根据 batchSettings 生成临时配置
-        const tempSegments: SkipSegment[] = [];
-
-        // 添加片头配置
-        const openingStart = timeToSeconds(currentBatchSettings.openingStart);
-        const openingEnd = timeToSeconds(currentBatchSettings.openingEnd);
-
-        // 🔥 优化：对于短视频，智能调整片头检测范围
-        // 如果视频总长度小于 5 分钟（300秒），不启用默认片头检测
-        // 避免在短视频中频繁触发片头跳过
-        const isShortVideo = duration > 0 && duration < 300; // 5分钟以下算短视频
-        const shouldEnableOpening = openingStart < openingEnd && (!isShortVideo || openingEnd < duration * 0.3);
-
-        if (shouldEnableOpening) {
-          tempSegments.push({
-            type: 'opening',
-            start: openingStart,
-            end: Math.min(openingEnd, duration * 0.4), // 限制片头最多占视频40%
-            autoSkip: currentBatchSettings.autoSkip,
-          });
-          console.log(`✅ [SkipController] 添加片头配置: ${openingStart}s-${Math.min(openingEnd, duration * 0.4)}s, autoSkip=${currentBatchSettings.autoSkip}`);
-        } else if (isShortVideo) {
-          console.log(`⏭️ [SkipController] 短视频(${duration}s)，跳过片头检测`);
-        }
-
-
-        // 添加片尾配置（如果设置了）
-        if (duration > 0 && currentBatchSettings.endingStart) {
-          const endingStartSeconds = timeToSeconds(currentBatchSettings.endingStart);
-          const endingStart = currentBatchSettings.endingMode === 'remaining'
-            ? duration - endingStartSeconds
-            : endingStartSeconds;
-
-          // 🔥 优化：对于短视频，确保片尾检测合理
-          // 如果片尾开始时间太早（超过视频60%），调整或跳过
-          const endingStartRatio = endingStart / duration;
-          const shouldEnableEnding = endingStart < duration && endingStartRatio > 0.6;
-
-          if (shouldEnableEnding) {
-            tempSegments.push({
-              type: 'ending',
-              start: endingStart,
-              end: duration,
-              autoSkip: currentBatchSettings.autoSkip,
-              autoNextEpisode: currentBatchSettings.autoNextEpisode,
-              mode: currentBatchSettings.endingMode as 'absolute' | 'remaining',
-              remainingTime: currentBatchSettings.endingMode === 'remaining' ? endingStartSeconds : undefined,
-            });
-            console.log(`✅ [SkipController] 添加片尾配置: ${endingStart}s-${duration}s, autoSkip=${currentBatchSettings.autoSkip}, autoNextEpisode=${currentBatchSettings.autoNextEpisode}`);
-          } else {
-            console.log(`⏭️ [SkipController] 片尾开始时间(${endingStart}s)太早(${(endingStartRatio * 100).toFixed(1)}%)，跳过片尾检测`);
-          }
-        }
-
-        segments = tempSegments;
-        console.log(`📋 [SkipController] 使用临时配置，共${tempSegments.length}个片段`);
-      } else {
-        // 如果有保存的配置，处理 remaining 模式
-        segments = segments.map(seg => {
-          if (seg.type === 'ending' && seg.mode === 'remaining' && seg.remainingTime) {
-            // 重新计算 start 和 end（基于当前视频的 duration）
-            return {
-              ...seg,
-              start: duration - seg.remainingTime,
-              end: duration,
-            };
-          }
-          return seg;
-        });
-      }
-
-      if (!segments || segments.length === 0) {
+      // 🔑 核心修复：未给当前影片主动保存过跳过配置时，绝不凭空生成默认片段偷跳
+      if (!skipConfig?.segments || skipConfig.segments.length === 0) {
         return;
       }
+
+      // 处理 remaining 模式
+      const segments = skipConfig.segments.map(seg => {
+        if (seg.type === 'ending' && seg.mode === 'remaining' && seg.remainingTime && duration > 0) {
+          return {
+            ...seg,
+            start: duration - seg.remainingTime,
+            end: duration,
+          };
+        }
+        return seg;
+      });
 
       const currentSegment = segments.find(
         (segment) => time >= segment.start && time <= segment.end
       );
-
-      console.log(`🔎 [SkipController] 查找片段结果: currentSegment=${currentSegment ? `${currentSegment.type}(${currentSegment.start}s-${currentSegment.end}s)` : 'null'}, currentSkipSegment=${currentSkipSegment?.type || 'null'}`);
 
       // 🔥 关键修复：使用 source + id + episodeIndex 作为集数标识，确保不同集数有不同的ID
       const currentEpisodeId = `${source}_${id}_${episodeIndex}`;
@@ -523,35 +472,27 @@ export default function SkipController({
 
       // 比较片段类型而不是对象引用（避免临时对象导致的重复触发）
       if (currentSegment && currentSegment.type !== currentSkipSegment?.type) {
-        console.log(`🎯 [SkipController] 检测到${currentSegment.type}片段: ${currentSegment.start}s-${currentSegment.end}s, autoSkip=${currentSegment.autoSkip}`);
-        console.log(`📌 [SkipController] 防重复检查: lastProcessed=${lastProcessed ? `${lastProcessed.type}@${lastProcessed.episodeId}` : 'null'}, currentEpisodeId=${currentEpisodeId}`);
-
         // 🔥 关键修复：检查是否已经处理过这个片段（同一集同一片段类型）
         if (lastProcessed && lastProcessed.type === currentSegment.type && lastProcessed.episodeId === currentEpisodeId) {
-          console.log(`⚠️ [防重复] 已处理过 ${currentSegment.type} 片段，跳过重复触发`);
           return;
         }
 
         setCurrentSkipSegment(currentSegment);
 
-        // 检查当前片段是否开启自动跳过（默认为true）
-        const shouldAutoSkip = currentSegment.autoSkip !== false;
-        console.log(`🔧 [SkipController] shouldAutoSkip=${shouldAutoSkip}, currentSegment.autoSkip=${currentSegment.autoSkip}`);
+        // 🔑 全局开关作为总闸：必须全局开启自动跳过 且 片段允许自动跳过，才会执行自动跳
+        const shouldAutoSkip = Boolean(currentBatchSettings.autoSkip) && currentSegment.autoSkip !== false;
 
         if (shouldAutoSkip) {
-          // 🔥 标记已处理
           lastProcessedSegmentRef.current = { type: currentSegment.type, episodeId: currentEpisodeId };
-          console.log(`🚀 [SkipController] 执行自动跳过: ${currentSegment.type}`);
-
-          // 🔥 关键修复：立即执行跳过，不延迟！
-          handleAutoSkip(currentSegment);
-          setShowSkipButton(false); // 自动跳过时不显示按钮
+          handleAutoSkip({
+            ...currentSegment,
+            autoNextEpisode: Boolean(currentBatchSettings.autoNextEpisode) && currentSegment.autoNextEpisode !== false,
+          });
+          setShowSkipButton(false);
         } else {
-          console.log(`👆 [SkipController] 显示手动跳过按钮`);
-          // 手动模式：显示跳过按钮
+          // 手动模式：仅显示跳过按钮，不自动跳
           setShowSkipButton(true);
 
-          // 自动隐藏跳过按钮
           if (skipTimeoutRef.current) {
             clearTimeout(skipTimeoutRef.current);
           }
@@ -823,8 +764,8 @@ export default function SkipController({
   useEffect(() => {
     const savedEnableAutoSkip = localStorage.getItem('enableAutoSkip');
     const savedEnableAutoNextEpisode = localStorage.getItem('enableAutoNextEpisode');
-    const userAutoSkip = savedEnableAutoSkip !== null ? JSON.parse(savedEnableAutoSkip) : true;
-    const userAutoNextEpisode = savedEnableAutoNextEpisode !== null ? JSON.parse(savedEnableAutoNextEpisode) : true;
+    const userAutoSkip = savedEnableAutoSkip !== null ? JSON.parse(savedEnableAutoSkip) : false;
+    const userAutoNextEpisode = savedEnableAutoNextEpisode !== null ? JSON.parse(savedEnableAutoNextEpisode) : false;
 
     console.log(`📖 [SkipController] 读取用户设置: autoSkip=${userAutoSkip}, autoNextEpisode=${userAutoNextEpisode}`);
 
@@ -1086,509 +1027,515 @@ export default function SkipController({
 
   return (
     <div className="skip-controller">
-      {/* 跳过按钮 - 放在播放器内左上角 */}
+      {/* 手动跳过浮条 - 播放器内左上角（影院毛玻璃胶囊） */}
       {showSkipButton && currentSkipSegment && (
-        <div className="absolute top-4 left-4 z-30 bg-black/80 text-white px-4 py-2 rounded-lg backdrop-blur-sm border border-white/20 shadow-lg animate-fade-in">
-          <div className="flex items-center space-x-3">
-            <span className="text-sm">
-              {currentSkipSegment.type === 'opening' ? '检测到片头' : '检测到片尾'}
-            </span>
-            <button
-              onClick={handleSkip}
-              className="px-3 py-1 bg-green-600 hover:bg-green-700 rounded text-sm font-medium transition-colors"
-            >
-              {currentSkipSegment.type === 'ending' && onNextEpisode ? '下一集 ▶' : '跳过'}
-            </button>
-          </div>
+        <div className="absolute top-4 left-4 z-30 flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/[0.14] shadow-xl animate-fade-in">
+          <span className="text-xs text-white/80">
+            {currentSkipSegment.type === 'opening' ? '片头区间' : '片尾区间'}
+          </span>
+          <button
+            onClick={handleSkip}
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-gray-950 hover:bg-white/90 text-xs font-semibold transition-colors"
+          >
+            {currentSkipSegment.type === 'ending' && onNextEpisode ? (
+              <>
+                <span>下一集</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </>
+            ) : (
+              <>
+                <FastForward className="w-3 h-3" />
+                <span>跳过</span>
+              </>
+            )}
+          </button>
         </div>
       )}
 
-      {/* 设置模式面板 - 增强版批量设置 */}
+      {/* 智能跳过设置弹窗 - Apple macOS 影院玻璃风格 */}
       {isSettingMode && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-9999 p-4 animate-fade-in"
+          className="fixed inset-0 bg-black/65 backdrop-blur-sm flex items-center justify-center z-9999 p-4 animate-fade-in"
           onClick={handleCloseDialog}
         >
           <div
-            className="bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl rounded-2xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-[0_20px_60px_0_rgba(0,0,0,0.4)] border border-white/20 dark:border-gray-700/50 animate-scale-in"
-            style={{
-              backdropFilter: 'blur(20px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-            }}
+            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#111216] border border-black/[0.08] dark:border-white/[0.1] shadow-2xl shadow-black/50 animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* 标题栏带关闭按钮 */}
-            <div className="flex items-center justify-between mb-6 border-b border-gray-200/50 dark:border-gray-700/50 pb-4">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-                <span className="text-2xl">⚙️</span>
-                智能跳过设置
-              </h3>
+            {/* 顶部标题栏 */}
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 bg-white/95 dark:bg-[#111216]/95 backdrop-blur-md border-b border-black/[0.06] dark:border-white/[0.08]">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <SlidersHorizontal className="w-4 h-4 text-sky-400 shrink-0" />
+                <h3 className="text-base font-semibold tracking-tight text-gray-900 dark:text-white truncate">
+                  智能跳过设置
+                </h3>
+                <div className="hidden sm:inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-[11px] text-gray-500 dark:text-white/55 tabular-nums">
+                  <Clock className="w-3 h-3 text-gray-400 dark:text-white/40" />
+                  <span>当前 {secondsToTime(currentTime)}</span>
+                  {duration > 0 && (
+                    <>
+                      <span className="opacity-40">/</span>
+                      <span>总 {secondsToTime(duration)}</span>
+                    </>
+                  )}
+                </div>
+              </div>
               <button
                 onClick={handleCloseDialog}
-                className="flex items-center justify-center w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+                className="flex items-center justify-center w-8 h-8 rounded-full bg-black/[0.05] hover:bg-black/[0.1] dark:bg-white/[0.07] dark:hover:bg-white/[0.14] text-gray-500 dark:text-white/60 hover:text-gray-900 dark:hover:text-white transition-colors shrink-0"
                 title="关闭 (ESC)"
+                aria-label="关闭"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* 全局开关 */}
-            <div className="bg-linear-to-br from-blue-50/80 to-indigo-50/80 dark:from-blue-900/30 dark:to-indigo-900/30 p-5 rounded-xl mb-6 border border-blue-100/50 dark:border-blue-800/50 shadow-sm backdrop-blur-sm">
-              <div className="flex items-center justify-between mb-2">
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={batchSettings.autoSkip}
-                    onChange={(e) => {
-                      const newValue = e.target.checked;
-                      setBatchSettings({...batchSettings, autoSkip: newValue});
-                      // 🔑 保存到 localStorage，确保跨集保持
-                      localStorage.setItem('enableAutoSkip', JSON.stringify(newValue));
-                      // 🔑 通知其他组件 localStorage 已更新
-                      window.dispatchEvent(new Event('localStorageChanged'));
-                    }}
-                    className="rounded"
-                  />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    启用自动跳过
-                  </span>
-                </label>
-              </div>
-              <div className="flex items-center justify-between">
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={batchSettings.autoNextEpisode}
-                    onChange={(e) => {
-                      const newValue = e.target.checked;
-                      setBatchSettings({...batchSettings, autoNextEpisode: newValue});
-                      // 🔑 保存到 localStorage，确保跨集保持
-                      localStorage.setItem('enableAutoNextEpisode', JSON.stringify(newValue));
-                      // 🔑 通知其他组件 localStorage 已更新
-                      window.dispatchEvent(new Event('localStorageChanged'));
-                    }}
-                    className="rounded"
-                  />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    片尾自动播放下一集
-                  </span>
-                </label>
-              </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                开启后将自动跳过设定的片头片尾，无需手动点击
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* 片头设置 */}
-              <div className="space-y-4 bg-linear-to-br from-green-50/50 to-emerald-50/50 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-xl border border-green-100/50 dark:border-green-800/50 backdrop-blur-sm">
-                <h4 className="font-semibold text-gray-900 dark:text-gray-100 border-b border-green-200/50 dark:border-green-700/50 pb-2 flex items-center gap-2">
-                  <span className="text-xl">🎬</span>
-                  片头设置
-                </h4>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                    开始时间 (分:秒)
-                  </label>
-                  <input
-                    type="text"
-                    value={batchSettings.openingStart}
-                    onChange={(e) => setBatchSettings({...batchSettings, openingStart: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-300/50 dark:border-gray-600/50 rounded-lg bg-white/80 dark:bg-gray-700/80 text-gray-900 dark:text-gray-100 backdrop-blur-sm focus:ring-2 focus:ring-green-500/50 focus:border-green-500 transition-all"
-                    placeholder="0:00"
-                  />
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5">格式: 分:秒 (如 0:00)</p>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                    结束时间 (分:秒)
-                  </label>
-                  <input
-                    type="text"
-                    value={batchSettings.openingEnd}
-                    onChange={(e) => setBatchSettings({...batchSettings, openingEnd: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-300/50 dark:border-gray-600/50 rounded-lg bg-white/80 dark:bg-gray-700/80 text-gray-900 dark:text-gray-100 backdrop-blur-sm focus:ring-2 focus:ring-green-500/50 focus:border-green-500 transition-all mb-2"
-                    placeholder="1:30"
-                  />
-                  <button
-                    onClick={markCurrentAsOpeningEnd}
-                    className="w-full px-4 py-2 bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-lg text-sm font-medium transition-all shadow-md hover:shadow-lg hover:scale-105 backdrop-blur-sm"
-                    title="标记当前播放时间为片头结束时间"
-                  >
-                      📍 标记当前时间
-                  </button>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5">格式: 分:秒 (如 1:30)</p>
-                </div>
-              </div>
-
-              {/* 片尾设置 */}
-              <div className="space-y-4 bg-linear-to-br from-purple-50/50 to-pink-50/50 dark:from-purple-900/20 dark:to-pink-900/20 p-4 rounded-xl border border-purple-100/50 dark:border-purple-800/50 backdrop-blur-sm">
-                <h4 className="font-semibold text-gray-900 dark:text-gray-100 border-b border-purple-200/50 dark:border-purple-700/50 pb-2 flex items-center gap-2">
-                  <span className="text-xl">🎭</span>
-                  片尾设置
-                </h4>
-
-                {/* 片尾模式选择 */}
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                    计时模式
-                  </label>
-                  <div className="flex gap-4">
-                    <label className="flex items-center">
-                      <input
-                        type="radio"
-                        name="endingMode"
-                        value="remaining"
-                        checked={batchSettings.endingMode === 'remaining'}
-                        onChange={(e) => setBatchSettings({...batchSettings, endingMode: e.target.value})}
-                        className="mr-2"
-                      />
-                      剩余时间（推荐）
-                    </label>
-                    <label className="flex items-center">
-                      <input
-                        type="radio"
-                        name="endingMode"
-                        value="absolute"
-                        checked={batchSettings.endingMode === 'absolute'}
-                        onChange={(e) => setBatchSettings({...batchSettings, endingMode: e.target.value})}
-                        className="mr-2"
-                      />
-                      绝对时间
-                    </label>
+            <div className="p-5 space-y-5">
+              {/* 全局开关组（Apple iOS Switch） */}
+              <div className="rounded-xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+                <div className="flex items-center justify-between gap-4 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">
+                      启用自动跳过
+                    </div>
+                    <div className="text-xs text-gray-500 dark:text-white/45 mt-0.5">
+                      仅对已保存跳过配置的影片生效，关闭后不自动跳转
+                    </div>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
-                    {batchSettings.endingMode === 'remaining'
-                      ? '基于剩余时间倒计时（如：还剩2分钟时开始）'
-                      : '基于播放时间（如：播放到第20分钟时开始）'
-                    }
-                  </p>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={batchSettings.autoSkip}
+                    onClick={() => {
+                      const newValue = !batchSettings.autoSkip;
+                      setBatchSettings({ ...batchSettings, autoSkip: newValue });
+                      localStorage.setItem('enableAutoSkip', JSON.stringify(newValue));
+                      window.dispatchEvent(new Event('localStorageChanged'));
+                    }}
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                      batchSettings.autoSkip ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                        batchSettings.autoSkip ? 'translate-x-5' : 'translate-x-0.5'
+                      }`}
+                    />
+                  </button>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                    {batchSettings.endingMode === 'remaining' ? '剩余时间 (分:秒)' : '开始时间 (分:秒)'}
-                  </label>
+                <div className="flex items-center justify-between gap-4 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-gray-900 dark:text-white">
+                      片尾自动播放下一集
+                    </div>
+                    <div className="text-xs text-gray-500 dark:text-white/45 mt-0.5">
+                      到达已设定的片尾时间时自动切换至下一集
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={batchSettings.autoNextEpisode}
+                    onClick={() => {
+                      const newValue = !batchSettings.autoNextEpisode;
+                      setBatchSettings({ ...batchSettings, autoNextEpisode: newValue });
+                      localStorage.setItem('enableAutoNextEpisode', JSON.stringify(newValue));
+                      window.dispatchEvent(new Event('localStorageChanged'));
+                    }}
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
+                      batchSettings.autoNextEpisode ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform ${
+                        batchSettings.autoNextEpisode ? 'translate-x-5' : 'translate-x-0.5'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+
+              {/* 双栏：片头设置 | 片尾设置 */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* 片头设置 */}
+                <div className="space-y-3.5 p-4 rounded-xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
+                  <div className="flex items-center gap-2 pb-2 border-b border-black/[0.05] dark:border-white/[0.07]">
+                    <Film className="w-4 h-4 text-sky-400" />
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
+                      片头区间
+                    </h4>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium mb-1.5 text-gray-600 dark:text-white/65">
+                      开始时间（分:秒）
+                    </label>
+                    <input
+                      type="text"
+                      value={batchSettings.openingStart}
+                      onChange={(e) => setBatchSettings({ ...batchSettings, openingStart: e.target.value })}
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-sky-400/70 transition-colors tabular-nums"
+                      placeholder="0:00"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium mb-1.5 text-gray-600 dark:text-white/65">
+                      结束时间（分:秒）
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={batchSettings.openingEnd}
+                        onChange={(e) => setBatchSettings({ ...batchSettings, openingEnd: e.target.value })}
+                        className="flex-1 min-w-0 px-3 py-2 text-sm rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-sky-400/70 transition-colors tabular-nums"
+                        placeholder="1:30"
+                      />
+                      <button
+                        type="button"
+                        onClick={markCurrentAsOpeningEnd}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-black/[0.06] dark:border-white/[0.1] text-xs font-medium text-gray-800 dark:text-white/90 transition-colors shrink-0"
+                        title="标记当前播放时间为片头结束时间"
+                      >
+                        <Crosshair className="w-3.5 h-3.5 text-sky-400" />
+                        <span>当前时间</span>
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-gray-400 dark:text-white/40 mt-1.5">
+                      支持 1:30 或 90（秒）
+                    </p>
+                  </div>
+                </div>
+
+                {/* 片尾设置 */}
+                <div className="space-y-3.5 p-4 rounded-xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-black/[0.05] dark:border-white/[0.07]">
+                    <div className="flex items-center gap-2">
+                      <FastForward className="w-4 h-4 text-sky-400" />
+                      <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
+                        片尾区间
+                      </h4>
+                    </div>
+                    <div className="inline-flex p-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08]">
+                      {[
+                        { id: 'remaining', label: '剩余' },
+                        { id: 'absolute', label: '绝对' },
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => setBatchSettings({ ...batchSettings, endingMode: m.id })}
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium transition-colors ${
+                            batchSettings.endingMode === m.id
+                              ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                              : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium mb-1.5 text-gray-600 dark:text-white/65">
+                      {batchSettings.endingMode === 'remaining' ? '剩余时间（分:秒）' : '开始时间（分:秒）'}
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={batchSettings.endingStart}
+                        onChange={(e) => setBatchSettings({ ...batchSettings, endingStart: e.target.value })}
+                        className="flex-1 min-w-0 px-3 py-2 text-sm rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-sky-400/70 transition-colors tabular-nums"
+                        placeholder={batchSettings.endingMode === 'remaining' ? '2:00' : '20:00'}
+                      />
+                      <button
+                        type="button"
+                        onClick={markCurrentAsEndingStart}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] border border-black/[0.06] dark:border-white/[0.1] text-xs font-medium text-gray-800 dark:text-white/90 transition-colors shrink-0"
+                        title="标记当前播放时间为片尾开始时间"
+                      >
+                        <Crosshair className="w-3.5 h-3.5 text-sky-400" />
+                        <span>当前时间</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium mb-1.5 text-gray-600 dark:text-white/65">
+                      结束时间（可选，留空直接跳下一集）
+                    </label>
+                    <input
+                      type="text"
+                      value={batchSettings.endingEnd}
+                      onChange={(e) => setBatchSettings({ ...batchSettings, endingEnd: e.target.value })}
+                      className="w-full px-3 py-2 text-sm rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 focus:outline-none focus:border-sky-400/70 transition-colors tabular-nums"
+                      placeholder="留空直接跳下一集"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 主操作栏 */}
+              <div className="flex items-center justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleCloseDialog}
+                  className="px-4 py-2 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.13] border border-black/[0.06] dark:border-white/[0.1] text-xs font-medium text-gray-700 dark:text-white/80 transition-colors"
+                >
+                  取消
+                </button>
+                <button
+                  type="button"
+                  onClick={handleSaveBatchSettings}
+                  className="px-5 py-2 rounded-full bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 text-xs font-semibold transition-colors"
+                >
+                  保存配置到当前影片
+                </button>
+              </div>
+
+              {/* 跳过预设组 */}
+              <div className="p-4 rounded-xl bg-black/[0.025] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+                <input
+                  ref={importInputRef}
+                  type="file"
+                  accept="application/json"
+                  className="hidden"
+                  onChange={handleImportPresets}
+                />
+
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <Bookmark className="w-4 h-4 text-sky-400" />
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white">
+                      跳过预设组
+                    </h4>
+                  </div>
+                  <span className="text-[11px] text-gray-400 dark:text-white/40 tabular-nums">
+                    {skipPresets.length}/{MAX_PRESET_COUNT}
+                  </span>
+                </div>
+
+                {/* 下拉选择 + 套用 */}
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <select
+                    value={selectedPresetId}
+                    onChange={(e) => setSelectedPresetId(e.target.value)}
+                    className="flex-1 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#181a20] text-gray-900 dark:text-white text-xs focus:outline-none focus:border-sky-400/70 transition-colors"
+                  >
+                    <option value="">选择一个预设模板</option>
+                    {skipPresets.map(preset => (
+                      <option key={preset.id} value={preset.id}>
+                        {preset.name} · 片头 {secondsToTime(preset.openingEnd)}
+                        {preset.endingStart > 0 ? ` / 片尾提前 ${secondsToTime(preset.endingStart)}` : ''}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={handleApplyPreset}
+                    disabled={!selectedPresetId}
+                    className="px-4 py-2 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-xs font-medium shrink-0"
+                  >
+                    套用到当前
+                  </button>
+                </div>
+
+                {/* 从当前配置新建预设 */}
+                <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
-                    value={batchSettings.endingStart}
-                    onChange={(e) => setBatchSettings({...batchSettings, endingStart: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-300/50 dark:border-gray-600/50 rounded-lg bg-white/80 dark:bg-gray-700/80 text-gray-900 dark:text-gray-100 backdrop-blur-sm focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all mb-2"
-                    placeholder={batchSettings.endingMode === 'remaining' ? '2:00' : '20:00'}
+                    value={newPresetName}
+                    onChange={(e) => setNewPresetName(e.target.value)}
+                    maxLength={30}
+                    className="flex-1 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/30 text-xs focus:outline-none focus:border-sky-400/70 transition-colors"
+                    placeholder="新建预设名，例如：国产剧通用 90s/120s"
                   />
                   <button
-                    onClick={markCurrentAsEndingStart}
-                    className="w-full px-4 py-2 bg-linear-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white rounded-lg text-sm font-medium transition-all shadow-md hover:shadow-lg hover:scale-105 backdrop-blur-sm"
-                    title="标记当前播放时间为片尾开始时间"
+                    type="button"
+                    onClick={handleCreatePreset}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white text-xs font-medium transition-colors shrink-0"
                   >
-                    📍 标记当前时间
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>存为预设</span>
                   </button>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5">
-                    {batchSettings.endingMode === 'remaining'
-                      ? '当剩余时间达到此值时开始倒计时'
-                      : '从视频开始播放此时间后开始检测片尾'
-                    }
-                  </p>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
-                    结束时间 (分:秒) - 可选
-                  </label>
-                  <input
-                    type="text"
-                    value={batchSettings.endingEnd}
-                    onChange={(e) => setBatchSettings({...batchSettings, endingEnd: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-300/50 dark:border-gray-600/50 rounded-lg bg-white/80 dark:bg-gray-700/80 text-gray-900 dark:text-gray-100 backdrop-blur-sm focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all"
-                    placeholder="留空直接跳下一集"
-                  />
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5">空白=直接跳下一集</p>
+                {/* 辅助操作行 */}
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    onClick={handleUpdatePreset}
+                    disabled={!selectedPresetId}
+                    className="px-2.5 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.1] text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-[11px]"
+                  >
+                    覆盖已选
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDeletePreset}
+                    disabled={!selectedPresetId}
+                    className="px-2.5 py-1 rounded-lg border border-rose-500/25 text-rose-500 dark:text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-[11px]"
+                  >
+                    删除已选
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportPresets}
+                    disabled={skipPresets.length === 0}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.1] text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed transition-colors text-[11px]"
+                  >
+                    <Download className="w-3 h-3" />
+                    <span>导出</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => importInputRef.current?.click()}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.1] text-gray-600 dark:text-white/70 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors text-[11px]"
+                  >
+                    <Upload className="w-3 h-3" />
+                    <span>导入</span>
+                  </button>
+                  {presetFeedback && (
+                    <span className="text-[11px] text-sky-400 ml-auto">
+                      {presetFeedback}
+                    </span>
+                  )}
                 </div>
-              </div>
-            </div>
 
-            <div className="mt-6 p-5 bg-linear-to-br from-gray-50/80 to-slate-50/80 dark:from-gray-700/80 dark:to-slate-700/80 rounded-xl border border-gray-200/50 dark:border-gray-600/50 backdrop-blur-sm shadow-inner">
-              <div className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                <p><strong>当前播放时间:</strong> {secondsToTime(currentTime)}</p>
-                {duration > 0 && (
-                  <>
-                    <p><strong>视频总长度:</strong> {secondsToTime(duration)}</p>
-                    <p><strong>剩余时间:</strong> {secondsToTime(duration - currentTime)}</p>
-                  </>
-                )}
-                <div className="text-xs mt-3 text-gray-500 dark:text-gray-400 space-y-1 border-t border-gray-300 dark:border-gray-600 pt-2">
-                  <p className="font-semibold text-gray-700 dark:text-gray-300">📝 使用说明：</p>
-                  <p>🎬 <strong>片头设置:</strong> 播放到片头结束位置，点击"📍 标记"按钮</p>
-                  <p>🎭 <strong>片尾设置:</strong> 播放到片尾开始位置，点击"📍 标记"按钮</p>
-                  <p>💾 设置完成后点击"保存智能配置"即可</p>
-                  <p className="mt-2">💡 也可手动输入时间，支持格式: 1:30 (1分30秒) 或 90 (90秒)</p>
-                </div>
-              </div>
-            </div>
+                {/* 导入确认对话框 */}
+                {isImportDialogOpen && (
+                  <div className="mt-2 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-black/[0.03] dark:bg-black/30 p-3 space-y-2.5">
+                    {(() => {
+                      const byName = (name: string) => name.trim().toLowerCase();
+                      const overwriteCount = pendingImportedPresets.filter(imp =>
+                        skipPresets.some(
+                          local => local.id === imp.id || byName(local.name) === byName(imp.name),
+                        ),
+                      ).length;
+                      const addCount = pendingImportedPresets.length - overwriteCount;
+                      const conflictNames = Array.from(new Set(
+                        skipPresets
+                          .filter(local => pendingImportedPresets.some(
+                            imp => imp.id === local.id || byName(imp.name) === byName(imp.name),
+                          ))
+                          .map(item => item.name),
+                      ));
+                      const conflictPreview = conflictNames.slice(0, 10);
+                      const hiddenCount = Math.max(conflictNames.length - conflictPreview.length, 0);
 
-            <div className="flex space-x-3 mt-6">
-              <button
-                onClick={handleSaveBatchSettings}
-                className="flex-1 px-6 py-3 bg-linear-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl hover:scale-105 backdrop-blur-sm"
-              >
-                💾 保存智能配置
-              </button>
-              <button
-                onClick={handleCloseDialog}
-                className="flex-1 px-6 py-3 bg-linear-to-r from-gray-400 to-gray-500 hover:from-gray-500 hover:to-gray-600 text-white rounded-xl font-semibold transition-all shadow-lg hover:shadow-xl hover:scale-105 backdrop-blur-sm"
-              >
-                ❌ 取消
-              </button>
-            </div>
-
-            {/* 分割线 */}
-            <div className="my-6 border-t border-gray-200 dark:border-gray-600"></div>
-
-            {/* 跳过预设组 */}
-            <div className="mb-6 bg-linear-to-br from-amber-50/50 to-orange-50/50 dark:from-amber-900/20 dark:to-orange-900/20 p-5 rounded-xl border border-amber-100/50 dark:border-amber-800/50 backdrop-blur-sm">
-              <input
-                ref={importInputRef}
-                type="file"
-                accept="application/json"
-                className="hidden"
-                onChange={handleImportPresets}
-              />
-
-              <div className="flex items-center justify-between gap-3 mb-3">
-                <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-gray-100 flex items-center gap-2">
-                    <span className="text-xl">⚡</span>
-                    跳过预设组
-                  </h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    一次设置片头片尾，多影片复用。选择预设后点「套用」，再保存到当前影片。
-                  </p>
-                </div>
-                <span className="text-xs text-gray-500 dark:text-gray-400">
-                  {skipPresets.length}/{MAX_PRESET_COUNT}
-                </span>
-              </div>
-
-              {/* 下拉选择 + 套用 */}
-              <div className="flex flex-col md:flex-row gap-2 mb-3">
-                <select
-                  value={selectedPresetId}
-                  onChange={(e) => setSelectedPresetId(e.target.value)}
-                  className="flex-1 px-3 py-2.5 border border-amber-300/50 dark:border-amber-600/50 rounded-lg bg-white/80 dark:bg-gray-700/80 text-gray-800 dark:text-gray-100 text-sm focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all"
-                >
-                  <option value="">选择一个预设</option>
-                  {skipPresets.map(preset => (
-                    <option key={preset.id} value={preset.id}>
-                      {preset.name} · 片头{secondsToTime(preset.openingEnd)}
-                      {preset.endingStart > 0 ? ` / 片尾提前${secondsToTime(preset.endingStart)}` : ''}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  onClick={handleApplyPreset}
-                  disabled={!selectedPresetId}
-                  className="px-4 py-2.5 rounded-lg bg-amber-600 text-white hover:bg-amber-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors text-sm font-medium"
-                >
-                  套用到当前
-                </button>
-              </div>
-
-              {/* 从当前配置新建预设 */}
-              <div className="flex flex-col md:flex-row gap-2 mb-3">
-                <input
-                  type="text"
-                  value={newPresetName}
-                  onChange={(e) => setNewPresetName(e.target.value)}
-                  maxLength={30}
-                  className="flex-1 px-3 py-2.5 border border-amber-300/50 dark:border-amber-600/50 rounded-lg bg-white/80 dark:bg-gray-700/80 text-gray-800 dark:text-gray-100 text-sm focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all"
-                  placeholder="新建预设名,例如:国产剧通用90s/120s"
-                />
-                <button
-                  onClick={handleCreatePreset}
-                  className="px-4 py-2.5 rounded-lg bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-sm font-medium transition-all shadow-md hover:shadow-lg hover:scale-105"
-                >
-                  以当前配置新建
-                </button>
-              </div>
-
-              {/* 操作按钮行 */}
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={handleUpdatePreset}
-                  disabled={!selectedPresetId}
-                  className="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-600 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs font-medium"
-                >
-                  用当前配置覆盖已选
-                </button>
-                <button
-                  onClick={handleDeletePreset}
-                  disabled={!selectedPresetId}
-                  className="px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-600 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs font-medium"
-                >
-                  删除已选
-                </button>
-                <button
-                  onClick={handleExportPresets}
-                  disabled={skipPresets.length === 0}
-                  className="px-3 py-1.5 rounded-lg border border-cyan-300 dark:border-cyan-600 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs font-medium"
-                >
-                  导出预设
-                </button>
-                <button
-                  onClick={() => importInputRef.current?.click()}
-                  className="px-3 py-1.5 rounded-lg border border-cyan-300 dark:border-cyan-600 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-100 dark:hover:bg-cyan-900/30 transition-colors text-xs font-medium"
-                >
-                  导入预设
-                </button>
-                {presetFeedback && (
-                  <span className="text-xs text-emerald-600 dark:text-emerald-400">
-                    {presetFeedback}
-                  </span>
-                )}
-              </div>
-
-              {/* 导入确认对话框 */}
-              {isImportDialogOpen && (
-                <div className="mt-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white/90 dark:bg-gray-900/70 p-3">
-                  {(() => {
-                    const byName = (name: string) => name.trim().toLowerCase();
-                    const overwriteCount = pendingImportedPresets.filter(imp =>
-                      skipPresets.some(
-                        local => local.id === imp.id || byName(local.name) === byName(imp.name),
-                      ),
-                    ).length;
-                    const addCount = pendingImportedPresets.length - overwriteCount;
-                    const conflictNames = Array.from(new Set(
-                      skipPresets
-                        .filter(local => pendingImportedPresets.some(
-                          imp => local.id === imp.id || byName(local.name) === byName(imp.name),
-                        ))
-                        .map(item => item.name),
-                    ));
-                    const conflictPreview = conflictNames.slice(0, 10);
-                    const hiddenCount = Math.max(conflictNames.length - conflictPreview.length, 0);
-
-                    return (
-                      <>
-                        <div className="text-sm text-gray-800 dark:text-gray-200 mb-2">
-                          检测到 {pendingImportedPresets.length} 条可导入预设
-                        </div>
-                        <div className="text-xs text-gray-600 dark:text-gray-300 mb-3">
-                          将覆盖 {overwriteCount} 条，新增 {addCount} 条
-                        </div>
-                        {conflictPreview.length > 0 && (
-                          <div className="mb-3 rounded-md border border-amber-200 bg-amber-50/70 p-2 dark:border-amber-700/60 dark:bg-amber-900/20">
-                            <div className="mb-1 text-xs text-amber-800 dark:text-amber-300">
-                              冲突预设（前 10 条）：
-                            </div>
+                      return (
+                        <>
+                          <div className="text-xs font-medium text-gray-900 dark:text-white">
+                            检测到 {pendingImportedPresets.length} 条可导入预设（覆盖 {overwriteCount} 条，新增 {addCount} 条）
+                          </div>
+                          {conflictPreview.length > 0 && (
                             <div className="flex flex-wrap gap-1.5">
                               {conflictPreview.map(name => (
                                 <span
                                   key={name}
-                                  className="rounded-full border border-amber-300 bg-white/80 px-2 py-0.5 text-xs text-amber-900 dark:border-amber-600 dark:bg-amber-900/40 dark:text-amber-200"
+                                  className="rounded-full border border-white/[0.1] bg-white/[0.06] px-2 py-0.5 text-[11px] text-gray-700 dark:text-white/75"
                                 >
                                   {name}
                                 </span>
                               ))}
                               {hiddenCount > 0 && (
-                                <span className="rounded-full border border-amber-300 bg-white/80 px-2 py-0.5 text-xs text-amber-900 dark:border-amber-600 dark:bg-amber-900/40 dark:text-amber-200">
-                                  还有 {hiddenCount} 条
+                                <span className="rounded-full border border-white/[0.1] bg-white/[0.06] px-2 py-0.5 text-[11px] text-gray-500 dark:text-white/50">
+                                  +{hiddenCount}
                                 </span>
                               )}
                             </div>
-                          </div>
-                        )}
-                      </>
-                    );
-                  })()}
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => handleConfirmImport('merge')}
-                      className="px-3 py-1.5 rounded-lg bg-cyan-600 text-white hover:bg-cyan-700 transition-colors text-xs font-medium"
-                    >
-                      合并导入
-                    </button>
-                    <button
-                      onClick={() => handleConfirmImport('overwrite')}
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors text-xs font-medium"
-                    >
-                      覆盖现有
-                    </button>
-                    <button
-                      onClick={() => { setPendingImportedPresets([]); setIsImportDialogOpen(false); }}
-                      className="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-xs font-medium"
-                    >
-                      取消
-                    </button>
+                          )}
+                        </>
+                      );
+                    })()}
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmImport('merge')}
+                        className="px-3 py-1.5 rounded-full bg-white text-gray-950 hover:bg-white/90 text-[11px] font-semibold transition-colors"
+                      >
+                        合并导入
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmImport('overwrite')}
+                        className="px-3 py-1.5 rounded-full bg-rose-500/15 text-rose-400 hover:bg-rose-500/25 text-[11px] font-medium transition-colors"
+                      >
+                        覆盖现有
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setPendingImportedPresets([]); setIsImportDialogOpen(false); }}
+                        className="px-3 py-1.5 rounded-full bg-white/[0.07] text-white/75 hover:bg-white/[0.12] text-[11px] transition-colors"
+                      >
+                        取消
+                      </button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-
-            {/* 传统单个设置模式 */}
-            <details className="mb-4">
-              <summary className="cursor-pointer text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200">
-                高级设置：添加单个片段
-              </summary>
-              <div className="mt-4 space-y-4 pl-4 border-l-2 border-gray-200 dark:border-gray-600">
-                <div>
-                  <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
-                    类型
-                  </label>
-                  <select
-                    value={newSegment.type || ''}
-                    onChange={(e) => setNewSegment({ ...newSegment, type: e.target.value as 'opening' | 'ending' })}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                  >
-                    <option value="">选择类型</option>
-                    <option value="opening">片头</option>
-                    <option value="ending">片尾</option>
-                  </select>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
-                      开始时间 (秒)
-                    </label>
-                    <input
-                      type="number"
-                      value={newSegment.start || ''}
-                      onChange={(e) => setNewSegment({ ...newSegment, start: parseFloat(e.target.value) })}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium mb-1 text-gray-700 dark:text-gray-300">
-                      结束时间 (秒)
-                    </label>
-                    <input
-                      type="number"
-                      value={newSegment.end || ''}
-                      onChange={(e) => setNewSegment({ ...newSegment, end: parseFloat(e.target.value) })}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                    />
-                  </div>
-                </div>
-
-                <button
-                  onClick={handleSaveSegment}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm font-medium transition-colors"
-                >
-                  添加片段
-                </button>
+                )}
               </div>
-            </details>
+
+              {/* 传统单个设置模式 */}
+              <details className="group">
+                <summary className="cursor-pointer text-xs font-medium text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white/80 select-none">
+                  高级设置：手动添加单个片段
+                </summary>
+                <div className="mt-3 p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/[0.06] dark:border-white/[0.07] space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-white/65">
+                        类型
+                      </label>
+                      <select
+                        value={newSegment.type || ''}
+                        onChange={(e) => setNewSegment({ ...newSegment, type: e.target.value as 'opening' | 'ending' })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#181a20] text-gray-900 dark:text-white"
+                      >
+                        <option value="">选择类型</option>
+                        <option value="opening">片头</option>
+                        <option value="ending">片尾</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-white/65">
+                        开始（秒）
+                      </label>
+                      <input
+                        type="number"
+                        value={newSegment.start || ''}
+                        onChange={(e) => setNewSegment({ ...newSegment, start: parseFloat(e.target.value) })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white tabular-nums"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium mb-1 text-gray-600 dark:text-white/65">
+                        结束（秒）
+                      </label>
+                      <input
+                        type="number"
+                        value={newSegment.end || ''}
+                        onChange={(e) => setNewSegment({ ...newSegment, end: parseFloat(e.target.value) })}
+                        className="w-full px-3 py-2 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white tabular-nums"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSaveSegment}
+                    className="px-4 py-1.5 rounded-full bg-black/[0.06] hover:bg-black/[0.1] dark:bg-white/[0.1] dark:hover:bg-white/[0.16] text-gray-900 dark:text-white text-xs font-medium transition-colors"
+                  >
+                    添加片段
+                  </button>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       )}
 
-      {/* 管理已有片段 - 优化为可拖动 */}
+      {/* 管理已有片段 - 极简可拖动毛玻璃小卡 */}
       {actualSegments.length > 0 && !isSettingMode && (
         <div
           ref={panelRef}
@@ -1601,54 +1548,56 @@ export default function SkipController({
             cursor: isDragging ? 'grabbing' : 'default',
             userSelect: isDragging ? 'none' : 'auto',
           }}
-          className="z-9998 max-w-sm bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-lg shadow-lg border border-gray-200 dark:border-gray-600 animate-fade-in"
+          className="z-9998 w-56 rounded-2xl bg-white/90 dark:bg-[#111216]/90 backdrop-blur-xl shadow-2xl shadow-black/40 border border-black/[0.08] dark:border-white/[0.1] animate-fade-in"
         >
-          <div className="p-3">
-            <h4 className="drag-handle font-medium mb-2 text-gray-900 dark:text-gray-100 text-sm flex items-center cursor-move select-none">
-              <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-              </svg>
-              跳过配置
-              <span className="ml-auto text-xs text-gray-500 dark:text-gray-400">可拖动</span>
-            </h4>
-            <div className="space-y-1">
+          <div className="p-3 space-y-2">
+            <div className="drag-handle flex items-center justify-between text-xs font-medium text-gray-700 dark:text-white/80 cursor-move select-none">
+              <span className="inline-flex items-center gap-1.5">
+                <FastForward className="w-3.5 h-3.5 text-sky-400" />
+                跳过配置
+              </span>
+              <GripHorizontal className="w-3.5 h-3.5 text-gray-400 dark:text-white/35" />
+            </div>
+            <div className="space-y-1.5">
               {actualSegments.map((segment, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700 rounded text-xs"
+                  className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.05] text-xs"
                 >
-                  <span className="text-gray-800 dark:text-gray-200 flex-1 mr-2">
-                    <span className="font-medium">
-                      {segment.type === 'opening' ? '🎬片头' : '🎭片尾'}
-                    </span>
-                    <br />
-                    <span className="text-gray-600 dark:text-gray-400">
-                      {formatTime(segment.start)} - {formatTime(segment.end)}
-                    </span>
-                    {segment.autoSkip && (
-                      <span className="ml-1 px-1 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 rounded text-xs">
-                        自动
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-medium text-gray-900 dark:text-white/90">
+                        {segment.type === 'opening' ? '片头' : '片尾'}
                       </span>
-                    )}
-                  </span>
+                      {batchSettings.autoSkip && segment.autoSkip !== false && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-400 text-[10px]">
+                          自动
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-gray-500 dark:text-white/45 tabular-nums">
+                      {formatTime(segment.start)} – {formatTime(segment.end)}
+                    </div>
+                  </div>
                   <button
+                    type="button"
                     onClick={() => handleDeleteSegment(index)}
-                    className="px-1.5 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded text-xs transition-colors shrink-0"
+                    className="p-1 rounded-lg text-gray-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0"
                     title="删除"
+                    aria-label="删除片段"
                   >
-                    ×
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
             </div>
-            <div className="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600">
-              <button
-                onClick={() => onSettingModeChange?.(true)}
-                className="w-full px-2 py-1 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900 dark:hover:bg-blue-800 text-blue-700 dark:text-blue-300 rounded text-xs transition-colors"
-              >
-                修改配置
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => onSettingModeChange?.(true)}
+              className="w-full py-1.5 rounded-xl bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] text-gray-700 dark:text-white/80 text-xs font-medium transition-colors"
+            >
+              修改配置
+            </button>
           </div>
         </div>
       )}
@@ -1657,7 +1606,7 @@ export default function SkipController({
         @keyframes fade-in {
           from {
             opacity: 0;
-            transform: translateY(-10px);
+            transform: translateY(-6px);
           }
           to {
             opacity: 1;
@@ -1667,7 +1616,7 @@ export default function SkipController({
         @keyframes scale-in {
           from {
             opacity: 0;
-            transform: scale(0.95);
+            transform: scale(0.97);
           }
           to {
             opacity: 1;
@@ -1675,44 +1624,27 @@ export default function SkipController({
           }
         }
         .animate-fade-in {
-          animation: fade-in 0.3s ease-out;
+          animation: fade-in 0.2s ease-out;
         }
         .animate-scale-in {
-          animation: scale-in 0.3s ease-out;
+          animation: scale-in 0.2s ease-out;
         }
       `}</style>
     </div>
   );
 }
 
-// 导出跳过控制器的设置按钮组件
+// 导出跳过控制器的设置按钮组件（极简低干扰影院胶囊）
 export function SkipSettingsButton({ onClick }: { onClick: () => void }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className='group flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 backdrop-blur-xl rounded-xl border border-white/30 hover:border-white/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] hover:shadow-[0_8px_32px_0_rgba(255,255,255,0.18)] hover:scale-105 transition-all duration-300 ease-out'
-      title='跳过设置'
-      style={{
-        backdropFilter: 'blur(20px) saturate(180%)',
-        WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-      }}
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/[0.12] hover:border-white/[0.22] text-xs font-medium text-white/75 hover:text-white transition-colors"
+      title="智能跳过设置"
     >
-      <svg
-        className='w-5 h-5 text-white drop-shadow-lg group-hover:rotate-90 transition-all duration-300'
-        fill='none'
-        stroke='currentColor'
-        viewBox='0 0 24 24'
-      >
-        <path
-          strokeLinecap='round'
-          strokeLinejoin='round'
-          strokeWidth={2}
-          d='M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4'
-        />
-      </svg>
-      <span className='text-sm font-medium text-white drop-shadow-lg transition-all duration-300 hidden sm:inline'>
-        跳过设置
-      </span>
+      <SlidersHorizontal className="w-3.5 h-3.5" />
+      <span className="hidden sm:inline">跳过设置</span>
     </button>
   );
 }

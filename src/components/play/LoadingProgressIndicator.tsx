@@ -8,52 +8,43 @@ interface LoadingProgressIndicatorProps {
 }
 
 /**
- * 加载进度指示器组件
+ * 加载进度指示器组件（Apple 影院极简细轨风格）
  */
 const LoadingProgressIndicator = memo(function LoadingProgressIndicator({
   loadingStage,
 }: LoadingProgressIndicatorProps) {
+  const step =
+    loadingStage === 'searching' || loadingStage === 'fetching'
+      ? 1
+      : loadingStage === 'preferring'
+      ? 2
+      : 3;
+
+  const width = step === 1 ? '34%' : step === 2 ? '68%' : '100%';
+
   return (
-    <div className='mb-6 w-80 mx-auto'>
-      <div className='flex justify-center space-x-2 mb-4'>
-        <div
-          className={`w-3 h-3 rounded-full transition-all duration-500 ${
-            loadingStage === 'searching' || loadingStage === 'fetching'
-              ? 'bg-green-500 scale-125'
-              : loadingStage === 'preferring' || loadingStage === 'ready'
-              ? 'bg-green-500'
-              : 'bg-gray-300'
-          }`}
-        ></div>
-        <div
-          className={`w-3 h-3 rounded-full transition-all duration-500 ${
-            loadingStage === 'preferring'
-              ? 'bg-green-500 scale-125'
-              : loadingStage === 'ready'
-              ? 'bg-green-500'
-              : 'bg-gray-300'
-          }`}
-        ></div>
-        <div
-          className={`w-3 h-3 rounded-full transition-all duration-500 ${
-            loadingStage === 'ready' ? 'bg-green-500 scale-125' : 'bg-gray-300'
-          }`}
-        ></div>
+    <div className='w-64 mx-auto space-y-3'>
+      <div className='flex justify-center items-center gap-2'>
+        {[1, 2, 3].map((dot) => (
+          <span
+            key={dot}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              dot === step
+                ? 'w-5 bg-sky-400'
+                : dot < step
+                ? 'w-1.5 bg-sky-400/60'
+                : 'w-1.5 bg-black/15 dark:bg-white/15'
+            }`}
+          />
+        ))}
       </div>
 
-      {/* 进度条 */}
-      <div className='w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden'>
+      {/* 2px 极简细进度条 */}
+      <div className='w-full bg-black/[0.08] dark:bg-white/[0.1] rounded-full h-1 overflow-hidden'>
         <div
-          className='h-full bg-linear-to-r from-green-500 to-emerald-600 rounded-full transition-all duration-1000 ease-out'
-          style={{
-            width:
-              loadingStage === 'searching' || loadingStage === 'fetching'
-                ? '33%'
-                : loadingStage === 'preferring'
-                ? '66%'
-                : '100%',
-          }}
-        ></div>
+          className='h-full bg-sky-400 rounded-full transition-all duration-500 ease-out'
+          style={{ width }}
+        />
       </div>
     </div>
   );

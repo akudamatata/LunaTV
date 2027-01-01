@@ -2,6 +2,7 @@
 'use client';
 
 import { memo } from 'react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 
 interface SpeedTestProgressProps {
   progress: {
@@ -13,65 +14,51 @@ interface SpeedTestProgressProps {
 }
 
 /**
- * 测速进度组件
+ * 测速进度组件（Apple 影院极简暗色玻璃风格）
  */
 const SpeedTestProgress = memo(function SpeedTestProgress({
   progress,
 }: SpeedTestProgressProps) {
-  return (
-    <div className='mt-6 space-y-3'>
-      {/* 进度条容器 */}
-      <div className='relative w-full'>
-        {/* 背景进度条 */}
-        <div className='h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden'>
-          {/* 动态进度条 - Netflix红色 */}
-          <div
-            className='h-full bg-gradient-to-r from-red-600 to-red-500 rounded-full transition-all duration-300 ease-out relative overflow-hidden'
-            style={{
-              width: `${(progress.current / progress.total) * 100}%`,
-            }}
-          >
-            {/* 闪烁效果 */}
-            <div className='absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer'></div>
-          </div>
-        </div>
+  const cleanSourceName = String(progress.currentSource || '').replace(
+    /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu,
+    ''
+  );
+  const pct = Math.min(100, Math.round((progress.current / Math.max(1, progress.total)) * 100));
 
-        {/* 进度数字 - 靠右显示 */}
-        <div className='absolute -top-6 right-0 text-xs font-medium text-gray-500 dark:text-gray-400'>
-          {progress.current}/{progress.total}
+  return (
+    <div className='mt-4 space-y-2.5 text-left'>
+      {/* 细轨进度条 */}
+      <div className='flex items-center gap-3'>
+        <div className='flex-1 h-1 bg-black/[0.08] dark:bg-white/[0.1] rounded-full overflow-hidden'>
+          <div
+            className='h-full bg-sky-400 rounded-full transition-all duration-300 ease-out'
+            style={{ width: `${pct}%` }}
+          />
         </div>
+        <span className='text-[11px] font-medium text-gray-500 dark:text-white/45 tabular-nums shrink-0'>
+          {progress.current}/{progress.total}
+        </span>
       </div>
 
       {/* 当前测试源信息卡片 */}
-      <div className='bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 border border-gray-200 dark:border-gray-700'>
+      <div className='rounded-xl px-3.5 py-2.5 bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08]'>
         <div className='flex items-center gap-2'>
-          {/* 脉动指示器 */}
-          <div className='relative'>
-            <div className='w-2 h-2 bg-red-500 rounded-full animate-pulse'></div>
-            <div className='absolute inset-0 w-2 h-2 bg-red-500 rounded-full animate-ping'></div>
-          </div>
-
-          {/* 源名称 */}
-          <span className='text-sm font-semibold text-gray-700 dark:text-gray-300 truncate flex-1'>
-            {progress.currentSource}
+          <span className='w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0' />
+          <span className='text-xs font-medium text-gray-800 dark:text-white/85 truncate flex-1'>
+            {cleanSourceName}
           </span>
         </div>
 
-        {/* 测试结果 */}
         {progress.result && (
-          <div className='mt-2 flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 font-mono'>
+          <div className='mt-1.5 pl-3.5 flex items-center gap-1.5 text-[11px] tabular-nums'>
             {progress.result === '测速失败' ? (
-              <span className='text-red-500 flex items-center gap-1'>
-                <svg className='w-3 h-3' fill='currentColor' viewBox='0 0 20 20'>
-                  <path fillRule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z' clipRule='evenodd' />
-                </svg>
+              <span className='text-rose-400 inline-flex items-center gap-1'>
+                <XCircle className='w-3 h-3' />
                 连接失败
               </span>
             ) : (
-              <span className='text-green-600 dark:text-green-400 flex items-center gap-1'>
-                <svg className='w-3 h-3' fill='currentColor' viewBox='0 0 20 20'>
-                  <path fillRule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z' clipRule='evenodd' />
-                </svg>
+              <span className='text-emerald-400/90 inline-flex items-center gap-1'>
+                <CheckCircle2 className='w-3 h-3' />
                 {progress.result}
               </span>
             )}
