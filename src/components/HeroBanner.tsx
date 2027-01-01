@@ -113,7 +113,7 @@ function HeroBanner({
 
   return (
     <div
-      className='relative w-full h-[74vh] min-h-[520px] max-h-[820px] overflow-hidden bg-black group select-none'
+      className='relative w-full h-[74vh] min-h-[540px] overflow-hidden bg-black group select-none'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...swipeHandlers}
@@ -154,8 +154,8 @@ function HeroBanner({
         })}
 
         {/* 电影感暗角与底部无缝衔接 */}
-        <div className='absolute inset-0 bg-gradient-to-t from-white via-black/25 to-black/40 dark:from-black dark:via-black/30 dark:to-black/45' />
-        <div className='absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent' />
+        <div className='absolute inset-0 bg-gradient-to-t from-white via-black/10 to-black/35 dark:from-black dark:via-black/15 dark:to-black/40' />
+        <div className='absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent' />
       </div>
 
       {/* 左下角信息区（Emby 最新版风格） */}

@@ -889,23 +889,22 @@ function HomeClient({ initialConfig }: {
 
               {/* 筛选标签 */}
               {reminderItems.length > 0 && (
-                <div className='mb-4 flex flex-wrap gap-2'>
+                <div className='mb-5 flex flex-wrap gap-1.5'>
                   {[
-                    { key: 'all' as const, label: '全部', icon: '📚' },
-                    { key: 'upcoming' as const, label: '即将上映', icon: '⏰' },
-                    { key: 'today' as const, label: '今日上映', icon: '🎉' },
-                    { key: 'released' as const, label: '已上映', icon: '✅' },
-                  ].map(({ key, label, icon }) => (
+                    { key: 'all' as const, label: '全部' },
+                    { key: 'upcoming' as const, label: '即将上映' },
+                    { key: 'today' as const, label: '今日上映' },
+                    { key: 'released' as const, label: '已上映' },
+                  ].map(({ key, label }) => (
                     <button
                       key={key}
                       onClick={() => setReminderFilter(key)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
                         reminderFilter === key
-                          ? 'bg-linear-to-r from-orange-500 to-red-500 text-white shadow-lg scale-105'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                          ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
+                          : 'bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-300 hover:bg-gray-200/80 dark:hover:bg-white/[0.12]'
                       }`}
                     >
-                      <span className='mr-1'>{icon}</span>
                       {label}
                     </button>
                   ))}
@@ -1004,7 +1003,7 @@ function HomeClient({ initialConfig }: {
                       暂无想看内容
                     </h3>
                     <p className='text-sm text-gray-500 dark:text-gray-400 text-center max-w-xs'>
-                      发现即将上映的内容，点击 🔔 标记想看吧！
+                      发现即将上映的内容，点击星标标记想看
                     </p>
                   </div>
                 )}
@@ -1093,26 +1092,25 @@ function HomeClient({ initialConfig }: {
 
               {/* 筛选标签 */}
               {favoriteItems.length > 0 && (
-                <div className='mb-4 flex flex-wrap gap-2'>
+                <div className='mb-5 flex flex-wrap gap-1.5'>
                   {[
-                    { key: 'all' as const, label: '全部', icon: '📚' },
-                    { key: 'movie' as const, label: '电影', icon: '🎬' },
-                    { key: 'tv' as const, label: '剧集', icon: '📺' },
-                    { key: 'anime' as const, label: '动漫', icon: '🎌' },
-                    { key: 'shortdrama' as const, label: '短剧', icon: '🎭' },
-                    { key: 'live' as const, label: '直播', icon: '📡' },
-                    { key: 'variety' as const, label: '综艺', icon: '🎪' },
-                  ].map(({ key, label, icon }) => (
+                    { key: 'all' as const, label: '全部' },
+                    { key: 'movie' as const, label: '电影' },
+                    { key: 'tv' as const, label: '剧集' },
+                    { key: 'anime' as const, label: '动漫' },
+                    { key: 'shortdrama' as const, label: '短剧' },
+                    { key: 'live' as const, label: '直播' },
+                    { key: 'variety' as const, label: '综艺' },
+                  ].map(({ key, label }) => (
                     <button
                       key={key}
                       onClick={() => setFavoriteFilter(key)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 ${
                         favoriteFilter === key
-                          ? 'bg-linear-to-r from-blue-500 to-purple-500 text-white shadow-lg scale-105'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
+                          ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
+                          : 'bg-gray-100 dark:bg-white/[0.06] text-gray-600 dark:text-gray-300 hover:bg-gray-200/80 dark:hover:bg-white/[0.12]'
                       }`}
                     >
-                      <span className='mr-1'>{icon}</span>
                       {label}
                     </button>
                   ))}

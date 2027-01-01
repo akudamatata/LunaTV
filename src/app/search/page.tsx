@@ -1198,7 +1198,7 @@ function SearchPageClient() {
                 <>
                   <div className='mb-4'>
                     <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
-                      🎌 动漫磁力搜索
+                      动漫磁力搜索
                     </h2>
                   </div>
                   <AcgSearch
@@ -1404,7 +1404,7 @@ function SearchPageClient() {
                   {/* 聚合开关 */}
                   <label className='flex items-center gap-3 cursor-pointer select-none shrink-0 group'>
                     <span className='text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors'>
-                      🔄 聚合
+                      聚合
                     </span>
                     <div className='relative'>
                       <input
@@ -1418,7 +1418,7 @@ function SearchPageClient() {
                       {/* 开关内图标 */}
                       <div className='absolute top-1.5 left-1.5 w-3 h-3 flex items-center justify-center pointer-events-none transition-all duration-300 peer-checked:translate-x-5'>
                         <span className='text-[10px] peer-checked:text-white text-gray-500'>
-                          {viewMode === 'agg' ? '🔗' : '○'}
+                          {viewMode === 'agg' ? '●' : '○'}
                         </span>
                       </div>
                     </div>

@@ -2865,8 +2865,8 @@ function PlayPageClient() {
       setLoadingStage(currentSource && currentId ? 'fetching' : 'searching');
       setLoadingMessage(
         currentSource && currentId
-          ? '🎬 正在获取视频详情...'
-          : '🔍 正在搜索播放源...'
+          ? '正在获取视频详情...'
+          : '正在搜索播放源...'
       );
 
       let detailData: SearchResult | null = null;
@@ -6354,7 +6354,7 @@ function PlayPageClient() {
             <div className='shrink-0 border-b border-gray-200 dark:border-gray-700 p-4 sm:p-6'>
               <div className='flex items-center justify-between'>
                 <div className='flex items-center gap-2 sm:gap-3'>
-                  <div className='text-2xl sm:text-3xl'>🎌</div>
+                  <div className='text-2xl sm:text-3xl'></div>
                   <div>
                     <h3 className='text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200'>
                       动漫磁力搜索
