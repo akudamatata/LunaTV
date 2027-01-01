@@ -113,7 +113,7 @@ function HeroBanner({
 
   return (
     <div
-      className='relative w-full h-[calc(100vh-275px)] min-h-[540px] overflow-hidden bg-black group select-none'
+      className='relative w-full h-[calc(100vh-360px)] min-h-[460px] overflow-hidden bg-black group select-none'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...swipeHandlers}
@@ -159,7 +159,7 @@ function HeroBanner({
       </div>
 
       {/* 左下角信息区（Emby 最新版风格） */}
-      <div className='absolute inset-x-0 bottom-0 z-10 max-w-[2560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-10 sm:pb-12 lg:pb-14'>
+      <div className='absolute inset-x-0 bottom-0 z-10 max-w-[2560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-8 sm:pb-10 lg:pb-12'>
         <div className='max-w-xl space-y-3 sm:space-y-4'>
           {currentItem.tmdbLogo ? (
             <div className='max-w-[70%] sm:max-w-[60%]'>
@@ -241,7 +241,7 @@ function HeroBanner({
 
       {/* 底部居中圆点指示器 */}
       {showIndicators && items.length > 1 && (
-        <div className='absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
+        <div className='absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
           {items.map((_, index) => (
             <button
               key={index}

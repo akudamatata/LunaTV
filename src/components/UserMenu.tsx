@@ -738,9 +738,9 @@ export const UserMenu: React.FC = () => {
         }}
       />
 
-      {/* 更新弹窗 */}
+      {/* 更新弹窗（Apple 毛玻璃） */}
       <div
-        className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl max-h-[90vh] bg-white dark:bg-gray-900 rounded-xl shadow-xl z-1001 flex flex-col'
+        className='fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] max-w-4xl max-h-[88vh] bg-white/95 dark:bg-[#141518]/92 backdrop-blur-2xl rounded-2xl border border-black/[0.06] dark:border-white/[0.08] shadow-2xl z-1001 flex flex-col overflow-hidden'
       >
         {/* 内容容器 - 独立的滚动区域 */}
         <div
@@ -825,7 +825,8 @@ export const UserMenu: React.FC = () => {
                           />
                         </div>
                         {/* 新上映徽章 */}
-                        <div className='absolute -top-2 -right-2 bg-green-600 text-white text-xs px-2 py-0.5 rounded-md shadow-lg animate-pulse z-10 font-bold'>
+                        <div className='absolute top-2 right-2 bg-black/65 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full border border-white/10 z-10 font-medium flex items-center gap-1'>
+                          <span className='w-1.5 h-1.5 rounded-full bg-emerald-400' />
                           新上映
                         </div>
                         {/* 不再提醒按钮 */}
@@ -921,22 +922,22 @@ export const UserMenu: React.FC = () => {
         }}
       />
 
-      {/* 继续观看弹窗 */}
+      {/* 继续观看弹窗（Apple 毛玻璃） */}
       <div
-        className='fixed inset-x-4 top-1/2 transform -translate-y-1/2 max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-1001 max-h-[80vh] overflow-y-auto'
+        className='fixed inset-x-4 top-1/2 transform -translate-y-1/2 max-w-4xl mx-auto bg-white/95 dark:bg-[#141518]/92 backdrop-blur-2xl rounded-2xl shadow-2xl border border-black/[0.06] dark:border-white/[0.08] z-1001 max-h-[84vh] overflow-y-auto'
         onClick={(e) => e.stopPropagation()}
       >
         <div className='p-6'>
-          <div className='flex items-center justify-between mb-4'>
-            <h3 className='text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2'>
-              <PlayCircle className='w-6 h-6 text-blue-500' />
+          <div className='flex items-center justify-between mb-5'>
+            <h3 className='text-lg font-semibold tracking-tight text-gray-900 dark:text-white flex items-center gap-2'>
+              <PlayCircle className='w-4 h-4 text-gray-500 dark:text-white/55' strokeWidth={1.75} />
               继续观看
             </h3>
             <button
               onClick={handleCloseContinueWatching}
-              className='p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
+              className='w-8 h-8 rounded-full flex items-center justify-center text-gray-500 dark:text-white/55 hover:bg-black/[0.06] dark:hover:bg-white/10 transition-colors'
             >
-              <X className='w-5 h-5' />
+              <X className='w-4 h-4' />
             </button>
           </div>
 
@@ -964,23 +965,23 @@ export const UserMenu: React.FC = () => {
                       remarks={record.remarks}
                     />
                   </div>
-                  {/* 新集数徽章 - Netflix 统一风格 */}
+                  {/* 新集数徽章 */}
                   {newEpisodesCount > 0 && (
-                    <div className='absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 py-0.5 rounded-md shadow-lg animate-pulse z-10 font-bold'>
+                    <div className='absolute top-2 right-2 bg-black/65 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded-full border border-white/10 z-10 font-medium tabular-nums'>
                       +{newEpisodesCount}
                     </div>
                   )}
                   {/* 进度指示器 */}
                   {getProgress(record) > 0 && (
-                    <div className='absolute bottom-2 left-2 right-2 bg-black/50 rounded px-2 py-1'>
-                      <div className='flex items-center gap-1'>
-                        <div className='flex-1 bg-gray-600 rounded-full h-1'>
+                    <div className='absolute bottom-2 left-2 right-2 bg-black/60 backdrop-blur-md rounded-md px-2 py-1'>
+                      <div className='flex items-center gap-1.5'>
+                        <div className='flex-1 bg-white/20 rounded-full h-[2px] overflow-hidden'>
                           <div
-                            className='bg-blue-500 h-1 rounded-full transition-all'
+                            className='bg-sky-400 h-full rounded-full transition-all'
                             style={{ width: `${Math.min(getProgress(record), 100)}%` }}
                           />
                         </div>
-                        <span className='text-xs text-white font-medium'>
+                        <span className='text-[10px] text-white/85 font-medium tabular-nums'>
                           {Math.round(getProgress(record))}%
                         </span>
                       </div>
@@ -1034,22 +1035,22 @@ export const UserMenu: React.FC = () => {
         }}
       />
 
-      {/* 收藏弹窗 */}
+      {/* 收藏弹窗（Apple 毛玻璃） */}
       <div
-        className='fixed inset-x-4 top-1/2 transform -translate-y-1/2 max-w-4xl mx-auto bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 z-1001 max-h-[80vh] overflow-y-auto'
+        className='fixed inset-x-4 top-1/2 transform -translate-y-1/2 max-w-4xl mx-auto bg-white/95 dark:bg-[#141518]/92 backdrop-blur-2xl rounded-2xl shadow-2xl border border-black/[0.06] dark:border-white/[0.08] z-1001 max-h-[84vh] overflow-y-auto'
         onClick={(e) => e.stopPropagation()}
       >
         <div className='p-6'>
-          <div className='flex items-center justify-between mb-4'>
-            <h3 className='text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2'>
-              <Heart className='w-6 h-6 text-red-500' />
+          <div className='flex items-center justify-between mb-5'>
+            <h3 className='text-lg font-semibold tracking-tight text-gray-900 dark:text-white flex items-center gap-2'>
+              <Heart className='w-4 h-4 text-gray-500 dark:text-white/55' strokeWidth={1.75} />
               我的收藏
             </h3>
             <button
               onClick={handleCloseFavorites}
-              className='p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors'
+              className='w-8 h-8 rounded-full flex items-center justify-center text-gray-500 dark:text-white/55 hover:bg-black/[0.06] dark:hover:bg-white/10 transition-colors'
             >
-              <X className='w-5 h-5' />
+              <X className='w-4 h-4' />
             </button>
           </div>
 
@@ -1101,9 +1102,10 @@ export const UserMenu: React.FC = () => {
                     releaseDate={favorite.releaseDate}
                   />
                   {/* 收藏心形图标 - 隐藏，使用VideoCard内部的hover爱心 */}
-                  {/* 新上映高亮标记 - Netflix 统一风格 - 7天内上映的显示 */}
+                  {/* 新上映高亮标记 */}
                   {isNewRelease && (
-                    <div className='absolute top-2 left-2 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-md shadow-lg animate-pulse z-40'>
+                    <div className='absolute top-2 left-2 bg-black/65 backdrop-blur-md text-white text-[10px] font-medium px-2 py-0.5 rounded-full border border-white/10 z-40 flex items-center gap-1'>
+                      <span className='w-1.5 h-1.5 rounded-full bg-emerald-400' />
                       新上映
                     </div>
                   )}
