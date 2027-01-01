@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   const apiKey = config.SiteConfig?.TMDBApiKey || process.env.TMDB_API_KEY;
   if (!apiKey) return NextResponse.json({ data: null });
 
-  const cacheKey = `tmdb-backdrop-${originalTitle || title}-${year || ''}`;
+  const cacheKey = `tmdb-backdrop-v2-${originalTitle || title}-${year || ''}`;
 
   // 服务端缓存
   const cached = await db.getCache(cacheKey);

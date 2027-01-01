@@ -138,7 +138,7 @@ function HeroBanner({
                 src={getProxiedImageUrl(getHDBackdrop(item.backdrop) || item.poster)}
                 alt={item.title}
                 fill
-                className='object-cover object-center'
+                className='object-cover object-[50%_22%] contrast-[1.04] saturate-[1.06]'
                 priority={index === 0}
                 quality={95}
                 sizes='100vw'

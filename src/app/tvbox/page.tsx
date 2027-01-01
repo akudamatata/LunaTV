@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertTriangle, Monitor, Shield, Smartphone, Tv, Activity, Heart, Wrench, Globe, Zap, CheckCircle2, XCircle, Clock, Search } from 'lucide-react';
+import { AlertTriangle, Copy, Monitor, Shield, Smartphone, Tv, Activity, Heart, Wrench, Globe, Zap, CheckCircle2, XCircle, Clock, Search } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
 import PageLayout from '@/components/PageLayout';
@@ -436,211 +436,113 @@ export default function TVBoxConfigPage() {
     <PageLayout activePath="/tvbox">
       <div className="max-w-4xl mx-auto px-4 md:px-6 pt-8 sm:pt-10 pb-40 md:pb-safe-bottom">
         {/* 页面标题 */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl">
-              <Tv className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            </div>
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <Tv className="w-6 h-6 text-sky-400" strokeWidth={1.75} />
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">
                 TVBox 配置
               </h1>
-              <p className="text-gray-600 dark:text-gray-400">
-                将 {siteName} 的视频源导入到 TVBox 应用中使用
-              </p>
             </div>
+            <p className="mt-1 text-sm text-gray-500 dark:text-white/50">
+              将 {siteName} 的视频源导入到 TVBox 应用中使用，支持智能搜索与内容过滤
+            </p>
           </div>
+          {!loading && userToken && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-sky-500/10 text-sky-500 dark:text-sky-400 border border-sky-400/20 self-start sm:self-auto">
+              <Shield className="w-3.5 h-3.5" strokeWidth={1.75} />
+              专属配置 · {userEnabledSources.length > 0 ? `${userEnabledSources.length} 个源` : `全部 ${allSources.length} 个源`}
+            </span>
+          )}
         </div>
 
-        {/* 新功能提示 */}
-        <div className="mb-6">
-          <div className="bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
-            <div className="flex items-start gap-3">
-              <div className="shrink-0 w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
-                <Search className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-blue-900 dark:text-blue-100 mb-2 flex items-center gap-2">
-                  智能搜索和内容过滤功能
-                  <span className="px-2 py-0.5 text-[10px] font-medium bg-sky-500/15 text-sky-400 border border-sky-400/25 rounded-full">NEW</span>
-                </h3>
-                <div className="text-sm text-blue-800 dark:text-blue-200 space-y-1.5">
-                  <p>
-                    <strong>智能搜索代理：</strong>
-                    自动优化搜索结果，相关度高的内容优先显示，解决 TVBox 搜索不精确的问题
-                  </p>
-                  <p>
-                    <strong>成人内容过滤：</strong>
-                    基于 29+ 敏感关键词智能过滤，保护家庭观看环境
-                  </p>
-                  <p>
-                    <strong>严格匹配模式：</strong>
-                    过滤不相关结果，只返回高度匹配的内容
-                  </p>
-                  <p className="text-xs mt-2 pt-2 border-t border-blue-200 dark:border-blue-700">
-                    默认已启用家庭安全模式，您可以在下方自定义配置。TVBox 端无需任何设置，自动生效！
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 用户专属配置提示 */}
-        {!loading && userToken && (
-          <div className="mb-6">
-            <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-700 rounded-lg p-4">
-              <div className="flex items-start gap-3">
-                <Shield className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
-                <div className="flex-1">
-                  <h3 className="font-semibold text-blue-800 dark:text-blue-200 mb-1">
-                    您的专属TVBox配置
-                  </h3>
-                  <div className="text-sm text-blue-700 dark:text-blue-300 space-y-1">
-                    <p>• 此配置链接仅供您个人使用，请勿分享给他人</p>
-                    {userEnabledSources.length > 0 ? (
-                      <p>• 源限制：您可以访问 {userEnabledSources.length} 个指定源</p>
-                    ) : (
-                      <p>• 源权限：您可以访问所有可用源（{allSources.length} 个）</p>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 安全状态提示 */}
+        {/* 安全状态单行提示（精简中性毛玻璃） */}
         {!loading && securityConfig && !userToken && (
-          <div className="mb-6">
+          <div className="mb-5">
             {(securityConfig.enableAuth || securityConfig.enableIpWhitelist || securityConfig.enableRateLimit) ? (
-              <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-700 rounded-lg p-4">
-                <div className="flex items-start gap-3">
-                  <Shield className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5" />
-                  <div>
-                    <h3 className="font-semibold text-green-800 dark:text-green-200 mb-1">
-                      已启用安全配置
-                    </h3>
-                    <div className="text-sm text-green-700 dark:text-green-300 space-y-1">
-                      {securityConfig.enableAuth && (
-                        <p>• Token验证：已启用（URL已自动包含token）</p>
-                      )}
-                      {securityConfig.enableIpWhitelist && (
-                        <p>• IP白名单：已启用（限制 {securityConfig.allowedIPs.length} 个IP访问）</p>
-                      )}
-                      {securityConfig.enableRateLimit && (
-                        <p>• 频率限制：每分钟最多 {securityConfig.rateLimit} 次请求</p>
-                      )}
-                    </div>
-                  </div>
-                </div>
+              <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] text-xs text-gray-600 dark:text-white/65">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                <span className="font-medium text-gray-900 dark:text-white">已启用安全保护：</span>
+                <span className="truncate">
+                  {[
+                    securityConfig.enableAuth ? 'Token 验证' : null,
+                    securityConfig.enableIpWhitelist ? `IP 白名单 (${securityConfig.allowedIPs.length})` : null,
+                    securityConfig.enableRateLimit ? `限流 ${securityConfig.rateLimit}/min` : null,
+                  ].filter(Boolean).join(' · ')}
+                </span>
               </div>
             ) : (
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 rounded-lg p-4">
-                <div className="flex items-start gap-3">
-                  <AlertTriangle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5" />
-                  <div>
-                    <h3 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">
-                      安全提醒
-                    </h3>
-                    <p className="text-sm text-yellow-700 dark:text-yellow-300">
-                      当前未启用任何安全配置，任何人都可以访问您的TVBox配置。建议在管理后台启用安全选项。
-                    </p>
-                  </div>
-                </div>
+              <div className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] text-xs text-gray-500 dark:text-white/55">
+                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" strokeWidth={1.75} />
+                <span>当前未启用安全保护，任何人均可访问配置链接，建议在管理面板开启 Token 验证。</span>
               </div>
             )}
           </div>
         )}
 
-        {/* 配置链接卡片 */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-6 border border-gray-200 dark:border-gray-700">
-          <h2 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+        {/* 配置链接卡片（Apple Settings 分组材质） */}
+        <div className="rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 mb-6">
+          <h2 className="text-base font-semibold tracking-tight mb-5 text-gray-900 dark:text-white">
             配置链接
           </h2>
 
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <div className="mb-5">
+            <label className="block text-xs font-medium text-gray-500 dark:text-white/50 mb-2">
               格式类型
             </label>
             <select
               value={format}
               onChange={(e) => setFormat(e.target.value as 'json' | 'base64')}
-              className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500/40"
             >
               <option value="json">JSON 格式（推荐）</option>
               <option value="base64">Base64 格式</option>
             </select>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-xs text-gray-400 dark:text-white/40 mt-1.5">
               {format === 'json'
                 ? '标准 JSON 配置，TVBox 主流分支支持'
                 : 'Base64 编码配置，适合特殊环境'}
             </p>
           </div>
 
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <div className="mb-5">
+            <label className="block text-xs font-medium text-gray-500 dark:text-white/50 mb-2">
               配置模式
             </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
-                <input
-                  type="radio"
-                  name="configMode"
-                  value="standard"
-                  checked={configMode === 'standard'}
-                  onChange={(e) => setConfigMode(e.target.value as 'standard' | 'safe' | 'fast' | 'yingshicang')}
-                  className="mr-2 w-4 h-4 text-blue-600 focus:ring-blue-500"
-                />
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white block">标准</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">日常使用</span>
-                </div>
-              </label>
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
-                <input
-                  type="radio"
-                  name="configMode"
-                  value="safe"
-                  checked={configMode === 'safe'}
-                  onChange={(e) => setConfigMode(e.target.value as 'standard' | 'safe' | 'fast' | 'yingshicang')}
-                  className="mr-2 w-4 h-4 text-blue-600 focus:ring-blue-500"
-                />
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white block">精简</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">兼容性</span>
-                </div>
-              </label>
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-green-500 dark:hover:border-green-400 transition-colors">
-                <input
-                  type="radio"
-                  name="configMode"
-                  value="fast"
-                  checked={configMode === 'fast'}
-                  onChange={(e) => setConfigMode(e.target.value as 'standard' | 'safe' | 'fast' | 'yingshicang')}
-                  className="mr-2 w-4 h-4 text-green-600 focus:ring-green-500"
-                />
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white block">快速</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">频繁换源</span>
-                </div>
-              </label>
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-purple-500 dark:hover:border-purple-400 transition-colors">
-                <input
-                  type="radio"
-                  name="configMode"
-                  value="yingshicang"
-                  checked={configMode === 'yingshicang'}
-                  onChange={(e) => setConfigMode(e.target.value as 'standard' | 'safe' | 'fast' | 'yingshicang')}
-                  className="mr-2 w-4 h-4 text-purple-600 focus:ring-purple-500"
-                />
-                <div className="text-sm">
-                  <span className="font-medium text-gray-900 dark:text-white block">影视仓</span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">专用优化</span>
-                </div>
-              </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {[
+                { value: 'standard' as const, title: '标准', desc: '日常使用' },
+                { value: 'safe' as const, title: '精简', desc: '兼容性' },
+                { value: 'fast' as const, title: '快速', desc: '频繁换源' },
+                { value: 'yingshicang' as const, title: '影视仓', desc: '专用优化' },
+              ].map((m) => {
+                const active = configMode === m.value;
+                return (
+                  <label
+                    key={m.value}
+                    className={`flex items-center cursor-pointer p-3 rounded-xl border transition-colors ${
+                      active
+                        ? 'border-sky-500/50 bg-sky-500/[0.08] dark:bg-sky-400/[0.1]'
+                        : 'border-black/[0.07] dark:border-white/[0.08] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="configMode"
+                      value={m.value}
+                      checked={active}
+                      onChange={(e) => setConfigMode(e.target.value as 'standard' | 'safe' | 'fast' | 'yingshicang')}
+                      className="sr-only"
+                    />
+                    <div className="text-sm">
+                      <span className="font-medium text-gray-900 dark:text-white block">{m.title}</span>
+                      <span className="text-[11px] text-gray-500 dark:text-white/45">{m.desc}</span>
+                    </div>
+                  </label>
+                );
+              })}
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+            <p className="text-xs text-gray-400 dark:text-white/40 mt-2">
               {configMode === 'standard'
                 ? '包含 IJK 优化、DoH DNS、广告过滤，适合日常使用'
                 : configMode === 'safe'
@@ -652,262 +554,182 @@ export default function TVBoxConfigPage() {
           </div>
 
           {/* 智能搜索和内容过滤 */}
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-              智能搜索和内容过滤
+          <div className="mb-5">
+            <label className="block text-xs font-medium text-gray-500 dark:text-white/50 mb-2.5">
+              智能搜索与内容过滤
             </label>
-            <div className="space-y-3">
+            <div className="rounded-xl border border-black/[0.06] dark:border-white/[0.08] divide-y divide-black/[0.06] dark:divide-white/[0.06] overflow-hidden">
               {/* 成人内容过滤 */}
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+              <label className="flex items-center justify-between gap-3 cursor-pointer px-4 py-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Shield className="w-4 h-4 text-gray-400 dark:text-white/45 shrink-0" strokeWidth={1.75} />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">启用成人内容过滤</span>
+                      <span className="px-1.5 py-0.5 text-[10px] font-medium bg-sky-500/10 text-sky-500 dark:text-sky-400 rounded-full">推荐</span>
+                    </div>
+                    <p className="text-xs text-gray-500 dark:text-white/45 mt-0.5">基于 29+ 敏感关键词过滤不良内容，保护家庭环境</p>
+                  </div>
+                </div>
                 <input
                   type="checkbox"
                   checked={enableAdultFilter}
                   onChange={(e) => setEnableAdultFilter(e.target.checked)}
-                  className="mr-3 w-4 h-4 text-blue-600 focus:ring-blue-500 rounded"
+                  className="w-4 h-4 accent-sky-500 rounded shrink-0"
                 />
-                <div className="flex-1">
-                  <div className="flex items-center">
-                    <Shield className="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" />
-                    <span className="font-medium text-gray-900 dark:text-white">
-                      启用成人内容过滤
-                    </span>
-                    <span className="ml-2 px-2 py-0.5 text-xs bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded">
-                      推荐
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    基于 29+ 敏感关键词过滤不良内容，保护家庭环境
-                  </p>
-                </div>
               </label>
 
               {/* 智能搜索代理 */}
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+              <label className="flex items-center justify-between gap-3 cursor-pointer px-4 py-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Search className="w-4 h-4 text-gray-400 dark:text-white/45 shrink-0" strokeWidth={1.75} />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">启用智能搜索代理</span>
+                      <span className="px-1.5 py-0.5 text-[10px] font-medium bg-sky-500/10 text-sky-500 dark:text-sky-400 rounded-full">推荐</span>
+                    </div>
+                    <p className="text-xs text-gray-500 dark:text-white/45 mt-0.5">智能排序搜索结果，最相关的内容优先显示</p>
+                  </div>
+                </div>
                 <input
                   type="checkbox"
                   checked={enableSmartProxy}
                   onChange={(e) => setEnableSmartProxy(e.target.checked)}
-                  className="mr-3 w-4 h-4 text-blue-600 focus:ring-blue-500 rounded"
+                  className="w-4 h-4 accent-sky-500 rounded shrink-0"
                 />
-                <div className="flex-1">
-                  <div className="flex items-center">
-                    <Search className="w-4 h-4 mr-2 text-blue-600 dark:text-blue-400" />
-                    <span className="font-medium text-gray-900 dark:text-white">
-                      启用智能搜索代理
-                    </span>
-                    <span className="ml-2 px-2 py-0.5 text-xs bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded">
-                      推荐
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    智能排序搜索结果，最相关的内容优先显示
-                  </p>
-                </div>
               </label>
 
               {/* 严格匹配模式 */}
-              <label className="flex items-center cursor-pointer p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-yellow-500 dark:hover:border-yellow-400 transition-colors">
+              <label className="flex items-center justify-between gap-3 cursor-pointer px-4 py-3 hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
+                  <AlertTriangle className="w-4 h-4 text-gray-400 dark:text-white/45 shrink-0" strokeWidth={1.75} />
+                  <div className="min-w-0">
+                    <span className="text-sm font-medium text-gray-900 dark:text-white">严格匹配模式</span>
+                    <p className="text-xs text-gray-500 dark:text-white/45 mt-0.5">只返回高度相关的搜索结果，过滤不精确匹配</p>
+                  </div>
+                </div>
                 <input
                   type="checkbox"
                   checked={enableStrictMode}
                   onChange={(e) => setEnableStrictMode(e.target.checked)}
-                  className="mr-3 w-4 h-4 text-yellow-600 focus:ring-yellow-500 rounded"
+                  className="w-4 h-4 accent-sky-500 rounded shrink-0"
                 />
-                <div className="flex-1">
-                  <div className="flex items-center">
-                    <AlertTriangle className="w-4 h-4 mr-2 text-yellow-600 dark:text-yellow-400" />
-                    <span className="font-medium text-gray-900 dark:text-white">
-                      严格匹配模式
-                    </span>
-                  </div>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                    只返回高度相关的搜索结果，过滤不精确匹配
-                  </p>
-                </div>
               </label>
             </div>
-            <div className="mt-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-              <p className="text-xs text-blue-800 dark:text-blue-300">
-                <strong>提示：</strong>
-                {enableAdultFilter && enableSmartProxy
-                  ? ' 家庭模式已启用，搜索结果已优化且过滤不良内容'
-                  : !enableAdultFilter
-                  ? ' 成人内容过滤已关闭，搜索结果可能包含敏感内容'
-                  : !enableSmartProxy
-                  ? ' 智能搜索已关闭，将直连原始 API（可能不精确）'
-                  : ''}
-              </p>
-            </div>
           </div>
 
-          {/* 快捷复制配置链接 */}
-          <div className="mb-4">
-            <div className="bg-linear-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border border-purple-200 dark:border-purple-700 rounded-lg p-4">
-              <div className="mb-3">
-                <h3 className="text-sm font-semibold text-purple-900 dark:text-purple-100 mb-1">
-                  快捷复制配置
-                </h3>
-                <p className="text-xs text-purple-700 dark:text-purple-300">
-                  一键复制不同模式的配置链接，支持 URL 参数和路径前缀两种方式
-                </p>
-              </div>
+          {/* 快捷复制配置链接（统一中性灰玻璃，告别紫/绿/橙/蓝霓虹框） */}
+          <div className="mb-5">
+            <label className="block text-xs font-medium text-gray-500 dark:text-white/50 mb-2.5">
+              快捷复制配置链接
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {/* 家庭安全模式 */}
+              <button
+                onClick={async () => {
+                  const baseUrl = window.location.origin;
+                  const params = new URLSearchParams();
+                  params.append('format', format);
+                  if (userToken) {
+                    params.append('token', userToken);
+                  } else if (securityConfig?.enableAuth && securityConfig.token) {
+                    params.append('token', securityConfig.token);
+                  }
+                  if (configMode !== 'standard') {
+                    params.append('mode', configMode);
+                  }
+                  const url = `${baseUrl}/api/tvbox?${params.toString()}`;
+                  const success = await copyToClipboard(url);
+                  if (success) {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }
+                }}
+                className="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-white/70 dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] hover:border-sky-500/40 hover:bg-black/[0.03] dark:hover:bg-white/[0.07] transition-colors text-left"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-gray-900 dark:text-white">家庭安全模式</div>
+                  <div className="text-[11px] text-gray-500 dark:text-white/45 mt-0.5">过滤成人内容 + 智能搜索</div>
+                </div>
+                <Copy className="w-3.5 h-3.5 text-gray-400 group-hover:text-sky-400 shrink-0 transition-colors" />
+              </button>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {/* 家庭安全模式按钮 */}
-                <button
-                  onClick={async () => {
-                    const baseUrl = window.location.origin;
-                    const params = new URLSearchParams();
-                    params.append('format', format);
-                    if (userToken) {
-                      params.append('token', userToken);
-                    } else if (securityConfig?.enableAuth && securityConfig.token) {
-                      params.append('token', securityConfig.token);
-                    }
-                    if (configMode !== 'standard') {
-                      params.append('mode', configMode);
-                    }
-                    const url = `${baseUrl}/api/tvbox?${params.toString()}`;
+              {/* 完整内容模式（URL 参数） */}
+              <button
+                onClick={async () => {
+                  const baseUrl = window.location.origin;
+                  const params = new URLSearchParams();
+                  params.append('format', format);
+                  if (userToken) {
+                    params.append('token', userToken);
+                  } else if (securityConfig?.enableAuth && securityConfig.token) {
+                    params.append('token', securityConfig.token);
+                  }
+                  if (configMode !== 'standard') {
+                    params.append('mode', configMode);
+                  }
+                  params.append('filter', 'off');
+                  const url = `${baseUrl}/api/tvbox?${params.toString()}`;
+                  const success = await copyToClipboard(url);
+                  if (success) {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }
+                }}
+                className="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-white/70 dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] hover:border-sky-500/40 hover:bg-black/[0.03] dark:hover:bg-white/[0.07] transition-colors text-left"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-gray-900 dark:text-white">完整内容模式</div>
+                  <div className="text-[11px] text-gray-500 dark:text-white/45 mt-0.5">URL 参数模式</div>
+                </div>
+                <Copy className="w-3.5 h-3.5 text-gray-400 group-hover:text-sky-400 shrink-0 transition-colors" />
+              </button>
 
-                    const success = await copyToClipboard(url);
-                    if (success) {
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    }
-                  }}
-                  className="group flex items-center justify-between px-3 py-2.5 bg-green-50 dark:bg-green-900/20 border-2 border-green-200 dark:border-green-700 rounded-lg hover:border-green-400 dark:hover:border-green-500 hover:shadow-md transition-all"
-                >
-                  <div className="flex items-center space-x-2.5">
-                    <span className="text-xl"></span>
-                    <div className="text-left">
-                      <div className="text-xs font-semibold text-green-700 dark:text-green-300">
-                        家庭安全模式
-                      </div>
-                      <div className="text-xs text-green-600 dark:text-green-400">
-                        过滤成人内容 + 智能搜索
-                      </div>
-                    </div>
-                  </div>
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                    <svg className="w-4 h-4 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                </button>
-
-                {/* 完整内容模式按钮（URL 参数） */}
-                <button
-                  onClick={async () => {
-                    const baseUrl = window.location.origin;
-                    const params = new URLSearchParams();
-                    params.append('format', format);
-                    if (userToken) {
-                      params.append('token', userToken);
-                    } else if (securityConfig?.enableAuth && securityConfig.token) {
-                      params.append('token', securityConfig.token);
-                    }
-                    if (configMode !== 'standard') {
-                      params.append('mode', configMode);
-                    }
-                    params.append('filter', 'off'); // 关闭过滤
-                    const url = `${baseUrl}/api/tvbox?${params.toString()}`;
-
-                    const success = await copyToClipboard(url);
-                    if (success) {
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    }
-                  }}
-                  className="group flex items-center justify-between px-3 py-2.5 bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-200 dark:border-orange-700 rounded-lg hover:border-orange-400 dark:hover:border-orange-500 hover:shadow-md transition-all"
-                >
-                  <div className="flex items-center space-x-2.5">
-                    <span className="text-xl"></span>
-                    <div className="text-left">
-                      <div className="text-xs font-semibold text-orange-700 dark:text-orange-300">
-                        完整内容模式
-                      </div>
-                      <div className="text-xs text-orange-600 dark:text-orange-400">
-                        URL 参数模式
-                      </div>
-                    </div>
-                  </div>
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                    <svg className="w-4 h-4 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                </button>
-
-                {/* 完整内容模式按钮（路径前缀） */}
-                <button
-                  onClick={async () => {
-                    const baseUrl = window.location.origin;
-                    const params = new URLSearchParams();
-                    params.append('format', format);
-                    if (userToken) {
-                      params.append('token', userToken);
-                    } else if (securityConfig?.enableAuth && securityConfig.token) {
-                      params.append('token', securityConfig.token);
-                    }
-                    if (configMode !== 'standard') {
-                      params.append('mode', configMode);
-                    }
-                    // 使用 /adult/ 路径前缀
-                    const url = `${baseUrl}/adult/api/tvbox?${params.toString()}`;
-
-                    const success = await copyToClipboard(url);
-                    if (success) {
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 2000);
-                    }
-                  }}
-                  className="group flex items-center justify-between px-3 py-2.5 bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-700 rounded-lg hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all"
-                >
-                  <div className="flex items-center space-x-2.5">
-                    <span className="text-xl"></span>
-                    <div className="text-left">
-                      <div className="text-xs font-semibold text-blue-700 dark:text-blue-300">
-                        完整内容模式
-                      </div>
-                      <div className="text-xs text-blue-600 dark:text-blue-400">
-                        路径前缀（OrionTV）
-                      </div>
-                    </div>
-                  </div>
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                    <svg className="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                </button>
-              </div>
-
-              <div className="mt-3 p-2.5 bg-purple-100 dark:bg-purple-900/30 border border-purple-200 dark:border-purple-800 rounded-lg">
-                <p className="text-xs text-purple-800 dark:text-purple-200 mb-1.5">
-                  <strong>提示：</strong>点击按钮即可复制对应模式的配置链接
-                </p>
-                <ul className="text-xs text-purple-700 dark:text-purple-300 space-y-0.5 ml-4">
-                  <li><strong>家庭安全模式：</strong>过滤成人内容（推荐家庭用户）</li>
-                  <li><strong>URL 参数模式：</strong>适用于 TVBox 等标准客户端</li>
-                  <li><strong>路径前缀模式：</strong>适用于 OrionTV 等不支持 URL 参数的客户端</li>
-                </ul>
-              </div>
+              {/* 完整内容模式（路径前缀） */}
+              <button
+                onClick={async () => {
+                  const baseUrl = window.location.origin;
+                  const params = new URLSearchParams();
+                  params.append('format', format);
+                  if (userToken) {
+                    params.append('token', userToken);
+                  } else if (securityConfig?.enableAuth && securityConfig.token) {
+                    params.append('token', securityConfig.token);
+                  }
+                  if (configMode !== 'standard') {
+                    params.append('mode', configMode);
+                  }
+                  const url = `${baseUrl}/adult/api/tvbox?${params.toString()}`;
+                  const success = await copyToClipboard(url);
+                  if (success) {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }
+                }}
+                className="group flex items-center justify-between px-3.5 py-3 rounded-xl bg-white/70 dark:bg-white/[0.04] border border-black/[0.07] dark:border-white/[0.08] hover:border-sky-500/40 hover:bg-black/[0.03] dark:hover:bg-white/[0.07] transition-colors text-left"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-gray-900 dark:text-white">完整内容模式</div>
+                  <div className="text-[11px] text-gray-500 dark:text-white/45 mt-0.5">路径前缀（OrionTV）</div>
+                </div>
+                <Copy className="w-3.5 h-3.5 text-gray-400 group-hover:text-sky-400 shrink-0 transition-colors" />
+              </button>
             </div>
           </div>
-
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-2">
             <input
               type="text"
               readOnly
               value={getConfigUrl()}
-              className="flex-1 p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white font-mono text-sm focus:outline-none"
+              className="flex-1 px-3.5 py-2.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white font-mono text-xs sm:text-sm focus:outline-none"
             />
             <button
               onClick={handleCopy}
-              className={`px-6 py-3 rounded-lg font-medium transition-all duration-200 ${copied
-                  ? 'bg-green-500 hover:bg-green-600 text-white'
-                  : 'bg-blue-500 hover:bg-blue-600 text-white'
-                } transform hover:scale-105`}
+              className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-colors shrink-0 ${
+                copied
+                  ? 'bg-sky-500 text-white'
+                  : 'bg-gray-900 text-white dark:bg-white dark:text-gray-950 hover:opacity-90'
+              }`}
             >
               {copied ? '已复制' : '复制'}
             </button>

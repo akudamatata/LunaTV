@@ -5870,7 +5870,19 @@ function PlayPageClient() {
   return (
     <>
       <PageLayout activePath='/play'>
-      <div className='flex flex-col gap-3 py-4 px-5 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
+      <div className='relative flex flex-col gap-4 pt-6 sm:pt-8 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
+        {/* Selene 影院级极弱剧照环境光 */}
+        {(tmdbData?.backdrop || videoCover) && (
+          <div className='pointer-events-none fixed inset-x-0 top-0 h-[560px] -z-10 overflow-hidden opacity-0 dark:opacity-[0.16]'>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={tmdbData?.backdrop || videoCover}
+              alt=''
+              className='w-full h-full object-cover blur-3xl scale-110 saturate-125'
+            />
+            <div className='absolute inset-0 bg-gradient-to-b from-black/30 via-black/60 to-black' />
+          </div>
+        )}
         {/* 第一行：影片标题（小屏幕用，大屏幕在 PlayInfoPanel 里） */}
         <div className='py-1 lg:hidden'>
           <h1 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>

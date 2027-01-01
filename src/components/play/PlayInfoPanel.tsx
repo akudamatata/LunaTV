@@ -101,62 +101,62 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
   const episodeText = totalEpisodes > 1 ? (episodeName || `第 ${currentEpisodeIndex + 1} 集`) : null;
 
   return (
-    <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700/50">
+    <div className="rounded-2xl overflow-hidden bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08]">
 
-      {/* ── Hero 背景图 ── */}
+      {/* ── 紧凑影院头图（告别 620px 重复超大 Hero） ── */}
       {bgUrl && (
-        <section className="relative overflow-hidden rounded-t-xl min-h-[360px] sm:min-h-[420px] md:min-h-[520px] lg:min-h-[620px]">
+        <section className="relative overflow-hidden min-h-[240px] sm:min-h-[280px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={bgUrl} alt={title}
-            className="absolute inset-0 w-full h-full object-cover object-top" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/70 to-black/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
+            className="absolute inset-0 w-full h-full object-cover object-[50%_22%]" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-black/45 to-transparent" />
 
           {/* 右下角竖版海报 */}
           {posterUrl && (
-            <div className="hidden lg:block absolute bottom-4 right-5 w-24 xl:w-28 overflow-hidden rounded-lg border border-white/20 shadow-2xl z-10">
+            <div className="hidden lg:block absolute bottom-4 right-5 w-24 xl:w-28 overflow-hidden rounded-xl border border-white/15 shadow-2xl z-10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={posterUrl} alt={title} className="w-full aspect-[2/3] object-cover" />
             </div>
           )}
 
           {/* 内容区 — 右边留出海报宽度 */}
-          <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2.5 p-4 sm:p-6 lg:pr-36 xl:pr-40">
+          <div className="relative z-10 flex flex-col justify-end gap-2.5 p-5 sm:p-6 min-h-[240px] sm:min-h-[280px] lg:pr-36 xl:pr-40">
 
-            {/* 标签行 */}
+            {/* 标签行（克制毛玻璃微标） */}
             <div className="flex flex-wrap items-center gap-1.5">
               {sourceName && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white/90 border border-white/20">
-                  {sourceName}
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15">
+                  {String(sourceName).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
                 </span>
               )}
               {(detail?.year || year) && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white/90 border border-white/20">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15 tabular-nums">
                   {detail?.year || year}
                 </span>
               )}
               {displayRating && displayRating > 0 && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/80 text-white font-medium">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-amber-400 border border-white/15 font-medium tabular-nums">
                   ★ {displayRating.toFixed(1)}
                 </span>
               )}
               {bangumiDetails?.rating?.score && !tmdbRating && parseFloat(bangumiDetails.rating.score) > 0 && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/80 text-white font-medium">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-amber-400 border border-white/15 font-medium tabular-nums">
                   ★ {parseFloat(bangumiDetails.rating.score).toFixed(1)}
                 </span>
               )}
               {detail?.class && String(detail.class) !== '0' && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-500/80 text-white font-medium">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15">
                   {detail.class}
                 </span>
               )}
               {episodeText && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white/90 border border-white/20">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15">
                   {episodeText}
                 </span>
               )}
               {tmdbNumberOfSeasons && tmdbNumberOfSeasons > 1 && (
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/15 text-white/90 border border-white/20">
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85 border border-white/15 tabular-nums">
                   共 {tmdbNumberOfSeasons} 季
                 </span>
               )}
@@ -215,7 +215,7 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
             ))}
             {indicator.ready && (
               <div
-                className="absolute bottom-0 h-0.5 bg-green-500 rounded-full transition-all duration-300 ease-out"
+                className="absolute bottom-0 h-0.5 bg-sky-400 rounded-full transition-all duration-300 ease-out"
                 style={{ left: indicator.x, width: indicator.width }}
               />
             )}
@@ -316,10 +316,10 @@ function OverviewTab({ detail, year, movieDetails, bangumiDetails, shortdramaDet
           )}
           <div className="flex flex-wrap gap-2 pt-1">
             {bangumiDetails.tags?.slice(0, 6).map((tag: any, i: number) => (
-              <span key={i} className="bg-blue-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">{tag.name}</span>
+              <span key={i} className="bg-black/[0.05] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/75 px-2.5 py-0.5 rounded-full text-xs">{tag.name}</span>
             ))}
             {bangumiDetails.total_episodes && (
-              <span className="bg-green-500/90 text-white px-3 py-1 rounded-full text-xs font-medium">共{bangumiDetails.total_episodes}话</span>
+              <span className="bg-sky-500/10 text-sky-500 dark:text-sky-400 px-2.5 py-0.5 rounded-full text-xs tabular-nums">共 {bangumiDetails.total_episodes} 话</span>
             )}
           </div>
         </div>

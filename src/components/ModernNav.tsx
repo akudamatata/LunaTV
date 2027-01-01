@@ -68,7 +68,6 @@ export default function ModernNav({
     { icon: Cat, label: '动漫', href: '/douban?type=anime' },
     { icon: Clover, label: '综艺', href: '/douban?type=show' },
     { icon: Globe, label: '源浏览器', href: '/source-browser' },
-    { icon: Calendar, label: '上映日历', href: '/release-calendar' },
   ]);
 
   useEffect(() => {
@@ -326,21 +325,21 @@ export default function ModernNav({
         </div>
       </nav>
 
-      {/* 左侧可折叠媒体库抽屉（Emby 风格） */}
+      {/* 左侧可折叠媒体库抽屉（Emby 风格，60fps GPU 合成层优化） */}
       <div
-        className={`fixed inset-0 z-[60] transition-opacity duration-250 ${
-          drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        className={`fixed inset-0 z-[60] transition-[opacity,visibility] duration-250 ${
+          drawerOpen ? 'opacity-100 visible pointer-events-auto' : 'opacity-0 invisible pointer-events-none'
         }`}
         aria-hidden={!drawerOpen}
       >
-        {/* 遮罩 */}
+        {/* 遮罩（移除实时模糊，消除全屏剧照掉帧） */}
         <div
-          className='absolute inset-0 bg-black/65 backdrop-blur-[2px]'
+          className='absolute inset-0 bg-black/60'
           onClick={() => setDrawerOpen(false)}
         />
-        {/* 抽屉本体 */}
+        {/* 抽屉本体（近实色高质感深空灰 + GPU 合成层） */}
         <aside
-          className={`absolute top-0 bottom-0 left-0 w-64 bg-white/88 dark:bg-[#0f1014]/82 backdrop-blur-2xl border-r border-black/[0.06] dark:border-white/[0.08] flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`absolute top-0 bottom-0 left-0 w-64 bg-white/97 dark:bg-[#111216]/96 border-r border-black/[0.06] dark:border-white/[0.08] flex flex-col will-change-transform transform-gpu transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             drawerOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >

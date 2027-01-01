@@ -1693,7 +1693,7 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
                 }}
               >
                 <span
-                  className={`relative inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full border border-gray-300/60 dark:border-gray-600/60 text-gray-600 dark:text-gray-400 transition-all duration-300 ease-out overflow-hidden group-hover:shadow-md group-hover:scale-105 ${colorClasses}`}
+                  className='inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] text-gray-500 dark:text-white/55 transition-colors duration-200'
                   style={{
                     WebkitUserSelect: 'none',
                     userSelect: 'none',
@@ -1704,20 +1704,13 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
                     return false;
                   }}
                 >
-                  {/* 背景渐变效果 */}
-                  <span className={`absolute inset-0 bg-linear-to-r from-transparent via-green-50/0 to-transparent dark:via-green-500/0 transition-all duration-300 ${bgGradient}`}></span>
-
-                  {/* 左侧装饰点 */}
-                  <span className={`relative w-1.5 h-1.5 rounded-full bg-gray-400 dark:bg-gray-500 transition-all duration-300 ${dotColor}`}></span>
-
                   {origin === 'live' && (
-                    <Radio size={12} className={`relative inline-block transition-all duration-300 ${iconColor}`} />
+                    <Radio size={11} className='shrink-0 opacity-75' />
                   )}
 
-                  <span className='relative font-semibold'>{displayText}</span>
-
-                  {/* 右侧装饰点 */}
-                  <span className={`relative w-1.5 h-1.5 rounded-full bg-gray-400 dark:bg-gray-500 transition-all duration-300 ${dotColor}`}></span>
+                  <span className='truncate max-w-[130px]'>
+                    {String(displayText || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu, '')}
+                  </span>
                 </span>
               </div>
             );

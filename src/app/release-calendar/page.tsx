@@ -412,110 +412,93 @@ export default function ReleaseCalendarPage() {
               </div>
             </div>
 
-            {/* 网格视图 */}
-            {viewMode === 'grid' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
-                {(() => {
-                  // 去重：按title和director去重
-                  const uniqueCurrentItems = currentItems.filter((item, index, self) =>
-                    index === self.findIndex(t => t.title === item.title && t.director === item.director)
-                  );
-                  return uniqueCurrentItems;
-                })().map((item) => {
-                  const isToday = item.releaseDate === new Date().toISOString().split('T')[0];
-                  const isUpcoming = new Date(item.releaseDate) > new Date();
-                  const isPast = new Date(item.releaseDate) < new Date();
+            {/* 网格视图（互斥三态 + 隐藏未知噪音 + 无重叠流式布局） */}
+            {viewMode === 'grid' && (() => {
+              const now = new Date();
+              const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+              const isValidMeta = (v?: string) => Boolean(v && v.trim() && v.trim() !== '未知' && v.trim() !== '未知/未知');
+              const uniqueCurrentItems = currentItems.filter((item, index, self) =>
+                index === self.findIndex(t => t.title === item.title && t.director === item.director)
+              );
 
-                  return (
-                    <div key={item.id} className="group relative bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-                      {/* 状态指示器（语义小圆点 + 毛玻璃徽标） */}
-                      <div className="absolute top-3 right-3 z-10">
-                        {isToday && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md text-white/95 border border-white/10">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                            今日上映
-                          </span>
-                        )}
-                        {isUpcoming && !isToday && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md text-white/90 border border-white/10">
-                            <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-                            即将上映
-                          </span>
-                        )}
-                        {isPast && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md text-white/70 border border-white/10">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            已上映
-                          </span>
-                        )}
-                      </div>
+              return (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                  {uniqueCurrentItems.map((item) => {
+                    const releaseStr = String(item.releaseDate || '').slice(0, 10);
+                    const isToday = releaseStr === todayStr;
+                    const isUpcoming = releaseStr > todayStr;
+                    const isPast = releaseStr < todayStr;
+                    const statusLabel = isToday ? '今日上映' : isUpcoming ? '即将上映' : '已上映';
+                    const statusDot = isToday ? 'bg-amber-400' : isUpcoming ? 'bg-sky-400' : 'bg-emerald-400';
 
-                      {/* 内容区域 */}
-                      <div className="p-6">
-                        {/* 头部信息 */}
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex items-center gap-2">
-                            <div className={`p-2 rounded-lg ${item.type === 'movie' ? 'bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400' : 'bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400'}`}>
-                              {getTypeIcon(item.type)}
-                            </div>
-                            <div>
-                              <span className="text-sm font-medium text-gray-900 dark:text-white">
-                                {getTypeLabel(item.type)}
+                    return (
+                      <div
+                        key={item.id}
+                        className="group rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] p-4 hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors flex flex-col justify-between gap-3"
+                      >
+                        <div className="space-y-2.5">
+                          {/* 顶行：自然流，永不重叠 */}
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-white/50 min-w-0">
+                              <span className="inline-flex items-center gap-1 shrink-0">
+                                {getTypeIcon(item.type)}
+                                <span>{getTypeLabel(item.type)}</span>
                               </span>
-                              <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                <Clock className="w-3 h-3" />
-                                {formatDate(item.releaseDate)}
-                              </div>
+                              <span className="opacity-40">·</span>
+                              <span className="tabular-nums truncate">{formatDate(item.releaseDate)}</span>
                             </div>
+                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-black/[0.05] dark:bg-white/[0.07] text-gray-700 dark:text-white/85 shrink-0">
+                              <span className={`w-1.5 h-1.5 rounded-full ${statusDot}`} />
+                              {statusLabel}
+                            </span>
                           </div>
+
+                          {/* 片名 */}
+                          <h3 className="font-semibold text-base text-gray-900 dark:text-white line-clamp-2 leading-snug">
+                            {item.title}
+                          </h3>
+
+                          {/* 仅渲染非未知的导演 / 主演 */}
+                          {(isValidMeta(item.director) || isValidMeta(item.actors)) && (
+                            <div className="space-y-1 text-xs text-gray-500 dark:text-white/45">
+                              {isValidMeta(item.director) && (
+                                <p className="line-clamp-1">导演：{item.director}</p>
+                              )}
+                              {isValidMeta(item.actors) && (
+                                <p className="line-clamp-2">主演：{item.actors}</p>
+                              )}
+                            </div>
+                          )}
                         </div>
 
-                        {/* 标题 */}
-                        <h3 className="font-bold text-lg text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                          {item.title}
-                        </h3>
-
-                        {/* 详细信息 */}
-                        <div className="space-y-3 text-sm">
-                          <div className="flex items-start gap-2">
-                            <span className="font-medium text-gray-700 dark:text-gray-300 min-w-0 shrink-0">导演:</span>
-                            <span className="text-gray-600 dark:text-gray-400 line-clamp-1">{item.director}</span>
-                          </div>
-                          <div className="flex items-start gap-2">
-                            <span className="font-medium text-gray-700 dark:text-gray-300 min-w-0 shrink-0">主演:</span>
-                            <span className="text-gray-600 dark:text-gray-400 line-clamp-2">{item.actors}</span>
-                          </div>
-
-                          {/* 标签区域 */}
-                          <div className="flex flex-wrap gap-2 pt-2">
-                            <div className="flex items-center gap-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md text-xs">
-                              <MapPin className="w-3 h-3" />
-                              <span className="text-gray-600 dark:text-gray-400">{item.region}</span>
-                            </div>
-                            <div className="flex items-center gap-1 px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded-md text-xs">
-                              <Tag className="w-3 h-3" />
-                              <span className="text-gray-600 dark:text-gray-400">{item.genre}</span>
-                            </div>
+                        {/* 底部标签（过滤未知） */}
+                        {(isValidMeta(item.region) || isValidMeta(item.genre) || item.episodes) && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {isValidMeta(item.region) && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-[11px] text-gray-600 dark:text-white/55">
+                                <MapPin className="w-3 h-3 opacity-70" />
+                                {item.region}
+                              </span>
+                            )}
+                            {isValidMeta(item.genre) && (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-[11px] text-gray-600 dark:text-white/55">
+                                <Tag className="w-3 h-3 opacity-70" />
+                                {item.genre}
+                              </span>
+                            )}
                             {item.episodes && (
-                              <div className="flex items-center gap-1 px-2 py-1 bg-green-100 dark:bg-green-900/30 rounded-md text-xs">
-                                <Tv className="w-3 h-3 text-green-600 dark:text-green-400" />
-                                <span className="text-green-600 dark:text-green-400 font-medium">{item.episodes}集</span>
-                              </div>
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-500/10 text-[11px] text-sky-500 dark:text-sky-400 tabular-nums">
+                                {item.episodes} 集
+                              </span>
                             )}
                           </div>
-                        </div>
-
-                        {/* 底部渐变效果 */}
-                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-linear-to-r from-blue-500 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        )}
                       </div>
-
-                      {/* 悬停效果遮罩 */}
-                      <div className="absolute inset-0 bg-linear-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+                    );
+                  })}
+                </div>
+              );
+            })()}
 
             {/* 日历视图 */}
             {viewMode === 'calendar' && (

@@ -438,60 +438,40 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
   );
 
   return (
-    <div className='md:ml-2 px-4 sm:px-4 py-0 h-full rounded-xl bg-black/10 dark:bg-white/5 flex flex-col border border-white/0 dark:border-white/30 overflow-hidden'>
-      {/* 主要的 Tab 切换 - 美化版本 */}
-      <div className='flex mb-2 -mx-4 shrink-0 relative'>
+    <div className='md:ml-2 p-3.5 sm:p-4 h-full rounded-2xl bg-black/[0.02] dark:bg-white/[0.03] flex flex-col border border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
+      {/* 顶部 Apple Segmented Control（选集 | 换源） */}
+      <div className='flex items-center p-1 mb-3 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] shrink-0'>
         {totalEpisodes > 1 && (
-          <div
+          <button
+            type='button'
             onClick={() => setActiveTab('episodes')}
-            className={`group flex-1 py-3.5 sm:py-4 px-4 sm:px-6 text-center cursor-pointer transition-all duration-300 font-semibold relative overflow-hidden active:scale-[0.98] min-h-[44px]
-              ${activeTab === 'episodes'
-                ? 'text-green-600 dark:text-green-400'
-                : 'text-gray-700 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400'
-              }
-            `.trim()}
+            className={`flex-1 py-1.5 px-3 text-center text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
+              activeTab === 'episodes'
+                ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
+            }`}
           >
-            {/* 激活态背景光晕 */}
-            {activeTab === 'episodes' && (
-              <div className='absolute inset-0 bg-linear-to-r from-green-50 via-emerald-50 to-teal-50 dark:from-green-900/20 dark:via-emerald-900/20 dark:to-teal-900/20 -z-10'></div>
-            )}
-            {/* 非激活态背景 */}
-            {activeTab !== 'episodes' && (
-              <div className='absolute inset-0 bg-gray-100/50 dark:bg-gray-800/50 group-hover:bg-gray-100 dark:group-hover:bg-gray-800/70 transition-colors duration-300 -z-10'></div>
-            )}
-            {/* 悬浮光效 */}
-            <div className='absolute inset-0 bg-linear-to-r from-transparent via-green-100/0 to-transparent dark:via-green-500/0 group-hover:via-green-100/50 dark:group-hover:via-green-500/10 transition-all duration-300 -z-10'></div>
-            <span className='relative z-10 font-bold text-sm sm:text-base'>选集</span>
-          </div>
+            选集
+          </button>
         )}
-        <div
+        <button
+          type='button'
           onClick={handleSourceTabClick}
-          className={`group flex-1 py-3.5 sm:py-4 px-4 sm:px-6 text-center cursor-pointer transition-all duration-300 font-semibold relative overflow-hidden active:scale-[0.98] min-h-[44px]
-            ${activeTab === 'sources'
-              ? 'text-blue-600 dark:text-blue-400'
-              : 'text-gray-700 hover:text-blue-600 dark:text-gray-300 dark:hover:text-blue-400'
-            }
-          `.trim()}
+          className={`flex-1 py-1.5 px-3 text-center text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
+            activeTab === 'sources'
+              ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+              : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
+          }`}
         >
-          {/* 激活态背景光晕 */}
-          {activeTab === 'sources' && (
-            <div className='absolute inset-0 bg-linear-to-r from-blue-50 via-cyan-50 to-sky-50 dark:from-blue-900/20 dark:via-cyan-900/20 dark:to-sky-900/20 -z-10'></div>
-          )}
-          {/* 非激活态背景 */}
-          {activeTab !== 'sources' && (
-            <div className='absolute inset-0 bg-gray-100/50 dark:bg-gray-800/50 group-hover:bg-gray-100 dark:group-hover:bg-gray-800/70 transition-colors duration-300 -z-10'></div>
-          )}
-          {/* 悬浮光效 */}
-          <div className='absolute inset-0 bg-linear-to-r from-transparent via-blue-100/0 to-transparent dark:via-blue-500/0 group-hover:via-blue-100/50 dark:group-hover:via-blue-500/10 transition-all duration-300 -z-10'></div>
-          <span className='relative z-10 font-bold text-sm sm:text-base'>换源</span>
-        </div>
+          换源
+        </button>
       </div>
 
       {/* 选集 Tab 内容 */}
       {activeTab === 'episodes' && (
         <>
-          {/* 分类标签 */}
-          <div className='flex items-center gap-2 sm:gap-4 mb-3 sm:mb-4 border-b border-gray-300 dark:border-gray-700 -mx-4 px-4 shrink-0'>
+          {/* 分页标签与正/倒序 */}
+          <div className='flex items-center gap-2 mb-3 pb-2.5 border-b border-black/[0.06] dark:border-white/[0.06] shrink-0'>
             <div
               className='flex-1 overflow-x-auto scrollbar-hide'
               ref={categoryContainerRef}
@@ -503,7 +483,7 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                 msOverflowStyle: 'none'
               }}
             >
-              <div className='flex gap-2 min-w-max pb-2'>
+              <div className='flex gap-1.5 min-w-max'>
                 {categories.map((label, idx) => {
                   const isActive = idx === displayPage;
                   return (
@@ -513,48 +493,31 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                         buttonRefs.current[idx] = el;
                       }}
                       onClick={() => handleCategoryClick(idx)}
-                      className={`min-w-[64px] sm:min-w-[80px] relative py-2 sm:py-2.5 px-2 sm:px-3 text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 text-center rounded-t-lg active:scale-95
-                        ${isActive
-                          ? 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20'
-                          : 'text-gray-700 hover:text-green-600 dark:text-gray-300 dark:hover:text-green-400 hover:bg-gray-50 dark:hover:bg-white/5'
-                        }
-                      `.trim()}
+                      className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                        isActive
+                          ? 'bg-black/[0.08] dark:bg-white/[0.12] text-gray-900 dark:text-white'
+                          : 'text-gray-500 dark:text-white/45 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05]'
+                      }`}
                     >
                       {label}
-                      {isActive && (
-                        <div className='absolute bottom-0 left-0 right-0 h-0.5 bg-green-500 dark:bg-green-400 rounded-full' />
-                      )}
                     </button>
                   );
                 })}
               </div>
             </div>
-            {/* 向上/向下按钮 */}
             <button
-              className='shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-gray-700 hover:text-green-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-green-400 dark:hover:bg-white/20 transition-all duration-200 hover:scale-105 active:scale-95 transform translate-y-[-4px]'
-              onClick={() => {
-                // 切换集数排序（正序/倒序）
-                setDescending((prev) => !prev);
-              }}
+              className='shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white hover:bg-black/[0.06] dark:hover:bg-white/[0.08] transition-colors'
+              onClick={() => setDescending((prev) => !prev)}
+              title={descending ? '切换为正序' : '切换为倒序'}
             >
-              <svg
-                className='w-4 h-4'
-                fill='none'
-                stroke='currentColor'
-                viewBox='0 0 24 24'
-              >
-                <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  strokeWidth='2'
-                  d='M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4'
-                />
+              <svg className='w-3.5 h-3.5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+                <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4' />
               </svg>
             </button>
           </div>
 
           {/* 集数网格 */}
-          <div className='flex flex-wrap gap-2 sm:gap-3 overflow-y-auto flex-1 content-start pb-4'>
+          <div className='flex flex-wrap gap-2 overflow-y-auto flex-1 content-start pb-4'>
             {(() => {
               const len = currentEnd - currentStart + 1;
               const episodes = Array.from({ length: len }, (_, i) =>
@@ -567,34 +530,18 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                 <button
                   key={episodeNumber}
                   onClick={() => handleEpisodeClick(episodeNumber - 1)}
-                  className={`group min-h-[40px] sm:min-h-[44px] min-w-[40px] sm:min-w-[44px] px-2 sm:px-3 py-2 flex items-center justify-center text-xs sm:text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap font-mono relative overflow-hidden active:scale-95
-                    ${isActive
-                      ? 'bg-linear-to-r from-green-500 via-emerald-500 to-teal-500 text-white shadow-lg shadow-green-500/30 dark:from-green-600 dark:via-emerald-600 dark:to-teal-600 dark:shadow-green-500/20 scale-105'
-                      : 'bg-linear-to-r from-gray-200 to-gray-100 text-gray-700 hover:from-gray-300 hover:to-gray-200 hover:scale-105 hover:shadow-md dark:from-white/10 dark:to-white/5 dark:text-gray-300 dark:hover:from-white/20 dark:hover:to-white/15'
-                    }`.trim()}
+                  className={`min-h-[38px] min-w-[42px] px-2.5 py-1.5 flex items-center justify-center text-xs sm:text-sm font-medium rounded-xl transition-colors whitespace-nowrap tabular-nums active:scale-95 ${
+                    isActive
+                      ? 'bg-sky-400 text-gray-950 font-semibold'
+                      : 'bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/75 hover:bg-black/[0.09] dark:hover:bg-white/[0.12] hover:text-gray-900 dark:hover:text-white'
+                  }`}
                 >
-                  {/* 激活态光晕效果 */}
-                  {isActive && (
-                    <div className='absolute inset-0 bg-linear-to-r from-green-400 via-emerald-400 to-teal-400 opacity-30 blur'></div>
-                  )}
-                  {/* 悬浮态闪光效果 */}
-                  {!isActive && (
-                    <div className='absolute inset-0 bg-linear-to-r from-transparent via-white/0 to-transparent group-hover:via-white/20 dark:group-hover:via-white/10 transition-all duration-300'></div>
-                  )}
-                  <span className='relative z-10'>
-                    {(() => {
-                      const title = episodes_titles?.[episodeNumber - 1];
-                      if (!title) {
-                        return episodeNumber;
-                      }
-                      // 如果匹配"第X集"、"第X话"、"X集"、"X话"格式，提取中间的数字
-                      const match = title.match(/(?:第)?(\d+)(?:集|话)/);
-                      if (match) {
-                        return match[1];
-                      }
-                      return title;
-                    })()}
-                  </span>
+                  {(() => {
+                    const title = episodes_titles?.[episodeNumber - 1];
+                    if (!title) return episodeNumber;
+                    const match = title.match(/(?:第)?(\d+)(?:集|话)/);
+                    return match ? match[1] : title;
+                  })()}
                 </button>
               );
             })}
@@ -603,109 +550,68 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
       )}
 
       {activeTab === 'sources' && (
-        <div className='flex flex-col h-full mt-4'>
-          {/* 手动测速面板 */}
-          <div className='mb-4 p-3 bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-lg border border-blue-200 dark:border-blue-700'>
-            <div className='flex items-center justify-between'>
-              <div className='flex items-center gap-2'>
-                <Gauge className='w-5 h-5 text-blue-600 dark:text-blue-400' />
-                <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>
-                  视频源测速
-                </span>
+        <div className='flex flex-col h-full min-h-0'>
+          {/* 精简一行测速与排序工具栏（Selene 风格） */}
+          <div className='mb-3 space-y-2 shrink-0'>
+            <div className='flex items-center justify-between gap-2'>
+              <div className='inline-flex items-center p-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.07]'>
+                {[
+                  { id: 'original' as const, label: '原始' },
+                  { id: 'speed' as const, label: '速度' },
+                  { id: 'name' as const, label: '名称' },
+                ].map((m) => (
+                  <button
+                    key={m.id}
+                    type='button'
+                    onClick={() => {
+                      setSortMode(m.id);
+                      localStorage.setItem('episodeSelectorSortMode', m.id);
+                    }}
+                    className={`px-2.5 py-1 text-[11px] font-medium rounded-full transition-colors ${
+                      sortMode === m.id
+                        ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                        : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
               </div>
+
               <button
                 onClick={handleManualSpeedTest}
                 disabled={manualTesting || availableSources.length === 0}
-                className='flex items-center gap-2 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg text-sm font-medium transition-all duration-200 active:scale-95 disabled:cursor-not-allowed'
+                className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] disabled:opacity-40 text-gray-700 dark:text-white/85 text-xs font-medium transition-colors active:scale-95 disabled:cursor-not-allowed'
               >
-                <RefreshCw className={`w-4 h-4 ${manualTesting ? 'animate-spin' : ''}`} />
-                {manualTesting ? '测速中...' : '手动测速'}
+                <RefreshCw className={`w-3 h-3 ${manualTesting ? 'animate-spin text-sky-400' : ''}`} />
+                <span>{manualTesting ? `${manualProgress.done}/${manualProgress.total}` : '测速'}</span>
               </button>
             </div>
-            {manualTesting && (
-              <div className='mt-2 flex items-center gap-2'>
-                <div className='flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden'>
-                  <div
-                    className='h-full bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-300'
-                    style={{ width: `${(manualProgress.done / manualProgress.total) * 100}%` }}
-                  />
-                </div>
-                <span className='text-xs text-gray-600 dark:text-gray-400 font-mono'>
-                  {manualProgress.done}/{manualProgress.total}
-                </span>
-              </div>
-            )}
-          </div>
 
-          {/* 排序模式切换 */}
-          <div className='mb-4 flex items-center gap-2'>
-            <span className='text-xs text-gray-600 dark:text-gray-400'>排序:</span>
-            <div className='flex gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-lg'>
-              <button
-                onClick={() => {
-                  setSortMode('original');
-                  localStorage.setItem('episodeSelectorSortMode', 'original');
-                }}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-all duration-200 ${
-                  sortMode === 'original'
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
-                }`}
-              >
-                原始
-              </button>
-              <button
-                onClick={() => {
-                  setSortMode('speed');
-                  localStorage.setItem('episodeSelectorSortMode', 'speed');
-                }}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-all duration-200 flex items-center gap-1 ${
-                  sortMode === 'speed'
-                    ? 'bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
-                }`}
-              >
-                <Gauge className='w-3 h-3' />
-                速度
-              </button>
-              <button
-                onClick={() => {
-                  setSortMode('name');
-                  localStorage.setItem('episodeSelectorSortMode', 'name');
-                }}
-                className={`px-3 py-1 text-xs font-medium rounded-md transition-all duration-200 ${
-                  sortMode === 'name'
-                    ? 'bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
-                }`}
-              >
-                名称
-              </button>
-            </div>
-            {sortMode === 'speed' && (
-              <span className='text-xs text-blue-600 dark:text-blue-400 font-medium animate-fade-in'>
-                ⚡ 最快优先
-              </span>
+            {manualTesting && (
+              <div className='w-full h-1 bg-black/[0.06] dark:bg-white/[0.08] rounded-full overflow-hidden'>
+                <div
+                  className='h-full bg-sky-400 transition-all duration-300'
+                  style={{ width: `${(manualProgress.done / Math.max(1, manualProgress.total)) * 100}%` }}
+                />
+              </div>
             )}
           </div>
 
           {sourceSearchLoading && (
-            <div className='flex items-center justify-center py-8'>
-              <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-green-500'></div>
-              <span className='ml-2 text-sm text-gray-600 dark:text-gray-300'>
-                搜索中...
+            <div className='flex items-center justify-center py-8 gap-2'>
+              <div className='animate-spin rounded-full h-4 w-4 border-2 border-white/20 border-t-sky-400'></div>
+              <span className='text-xs text-gray-500 dark:text-white/50'>
+                搜索片源中...
               </span>
             </div>
           )}
 
           {sourceSearchError && (
             <div className='flex items-center justify-center py-8'>
-              <div className='text-center'>
-                <div className='text-red-500 text-2xl mb-2'>⚠️</div>
-                <p className='text-sm text-red-600 dark:text-red-400'>
-                  {sourceSearchError}
-                </p>
-              </div>
+              <p className='text-xs text-rose-500 dark:text-rose-400'>
+                {sourceSearchError}
+              </p>
             </div>
           )}
 
@@ -713,12 +619,9 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
             !sourceSearchError &&
             availableSources.length === 0 && (
               <div className='flex items-center justify-center py-8'>
-                <div className='text-center'>
-                  <div className='text-gray-400 text-2xl mb-2'>📺</div>
-                  <p className='text-sm text-gray-600 dark:text-gray-300'>
-                    暂无可用的换源
-                  </p>
-                </div>
+                <p className='text-xs text-gray-400 dark:text-white/40'>
+                  暂无可用的换源
+                </p>
               </div>
             )}
 
@@ -793,21 +696,19 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                         onClick={() =>
                           !isCurrentSource && handleSourceClick(source)
                         }
-                        className={`group flex items-start gap-2 sm:gap-3 px-2 sm:px-3 py-2 sm:py-3 rounded-xl transition-all select-none duration-200 relative overflow-hidden active:scale-[0.98]
-                      ${isCurrentSource
-                            ? 'bg-linear-to-r from-green-50 via-emerald-50 to-teal-50 dark:from-green-900/30 dark:via-emerald-900/30 dark:to-teal-900/30 border-2 border-green-500/50 dark:border-green-400/50 shadow-lg shadow-green-500/10'
-                            : 'bg-linear-to-r from-gray-50 to-gray-100/50 dark:from-white/5 dark:to-white/10 hover:from-blue-50 hover:to-cyan-50 dark:hover:from-blue-900/20 dark:hover:to-cyan-900/20 hover:scale-[1.02] hover:shadow-md cursor-pointer border border-gray-200/50 dark:border-white/10'
-                          }`.trim()}
+                        className={`group flex items-start gap-2.5 px-3 py-2.5 rounded-xl transition-colors select-none duration-200 relative overflow-hidden active:scale-[0.99] ${
+                          isCurrentSource
+                            ? 'bg-sky-500/[0.1] border border-sky-500/45'
+                            : 'bg-black/[0.03] dark:bg-white/[0.04] hover:bg-black/[0.06] dark:hover:bg-white/[0.08] cursor-pointer border border-black/[0.05] dark:border-white/[0.07]'
+                        }`}
                       >
                         {/* 当前源标记 */}
                         {isCurrentSource && (
-                          <div className='absolute top-2 right-2 z-10'>
-                            <div className='relative'>
-                              <div className='absolute inset-0 bg-green-500 rounded-full blur opacity-60 animate-pulse'></div>
-                              <div className='relative bg-linear-to-r from-green-500 to-emerald-500 text-white text-xs px-2 py-0.5 rounded-full font-semibold shadow-lg'>
-                                当前源
-                              </div>
-                            </div>
+                          <div className='absolute top-2.5 right-2.5 z-10'>
+                            <span className='inline-flex items-center gap-1 bg-sky-500/15 text-sky-500 dark:text-sky-400 border border-sky-400/25 text-[10px] px-2 py-0.5 rounded-full font-medium'>
+                              <span className='w-1.5 h-1.5 rounded-full bg-sky-400' />
+                              当前源
+                            </span>
                           </div>
                         )}
 
