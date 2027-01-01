@@ -1,18 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
-import { ChevronLeft, ChevronRight, Info, Play, Star, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MoreHorizontal, Play, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState, useRef, useCallback, memo } from 'react';
+import { memo, useState } from 'react';
+
 import { useAutoplay } from './hooks/useAutoplay';
 import { useSwipeGesture } from './hooks/useSwipeGesture';
-// 🚀 TanStack Query Queries & Mutations
-import {
-  useRefreshedTrailerUrlsQuery,
-  useRefreshTrailerUrlMutation,
-  useClearTrailerUrlMutation,
-} from '@/hooks/useHeroBannerQueries';
 
 interface BannerItem {
   id: string | number;
@@ -24,8 +19,8 @@ interface BannerItem {
   rate?: string;
   douban_id?: number;
   type?: string;
-  trailerUrl?: string; // 预告片视频URL（可选）
-  tmdbLogo?: string; // TMDB logo URL（可选）
+  trailerUrl?: string;
+  tmdbLogo?: string;
 }
 
 interface HeroBannerProps {
@@ -33,164 +28,49 @@ interface HeroBannerProps {
   autoPlayInterval?: number;
   showControls?: boolean;
   showIndicators?: boolean;
-  enableVideo?: boolean; // 是否启用视频自动播放
+  enableVideo?: boolean;
 }
 
-// 🚀 优化方案6：使用React.memo防止不必要的重渲染
+function getProxiedImageUrl(url: string) {
+  if (!url) return url;
+  if (url.includes('douban') || url.includes('doubanio')) {
+    return `/api/image-proxy?url=${encodeURIComponent(url)}`;
+  }
+  return url;
+}
+
+function getHDBackdrop(url?: string) {
+  if (!url) return url;
+  return url
+    .replace('/view/photo/s/', '/view/photo/l/')
+    .replace('/view/photo/m/', '/view/photo/l/')
+    .replace('/view/photo/sqxs/', '/view/photo/l/')
+    .replace('/s_ratio_poster/', '/l_ratio_poster/')
+    .replace('/m_ratio_poster/', '/l_ratio_poster/');
+}
+
 function HeroBanner({
   items,
-  autoPlayInterval = 8000, // Netflix风格：更长的停留时间
+  autoPlayInterval = 8000,
   showControls = true,
   showIndicators = true,
-  enableVideo = false,
 }: HeroBannerProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  // 仅当鼠标停留在当前海报上超过阈值后才加载并播放预告片 MP4
-  const [hoverTrailerActive, setHoverTrailerActive] = useState(false);
-  const HOVER_TRAILER_DELAY = 700;
 
-  // 记录每个影片的上次强制刷新时间（防止频繁刷新）
-  // 使用 localStorage 持久化，避免组件重新挂载时丢失
-  const FORCE_REFRESH_COOLDOWN = 60 * 1000; // 1 分钟冷却期
-  const FORCE_REFRESH_STORAGE_KEY = 'hero-banner-force-refresh-times';
-
-  // 记录每个 video 元素的 onError 触发时间（防止同一个 video 的 onError 被多次触发）
-  const videoErrorTimesRef = useRef<Record<string, number>>({});
-
-  // 🔥 记录已经请求过的 trailer ID，避免重复请求
-  const requestedTrailerIdsRef = useRef<Set<string>>(new Set());
-
-  // 获取上次强制刷新时间
-  const getLastForceRefreshTime = (doubanId: string): number => {
-    if (typeof window === 'undefined') return 0;
-    try {
-      const stored = localStorage.getItem(FORCE_REFRESH_STORAGE_KEY);
-      if (stored) {
-        const times = JSON.parse(stored) as Record<string, number>;
-        return times[doubanId] || 0;
-      }
-    } catch (e) {
-      console.error('[HeroBanner] 读取强制刷新时间失败:', e);
-    }
-    return 0;
-  };
-
-  // 设置上次强制刷新时间
-  const setLastForceRefreshTime = (doubanId: string, time: number): void => {
-    if (typeof window === 'undefined') return;
-    try {
-      const stored = localStorage.getItem(FORCE_REFRESH_STORAGE_KEY);
-      const times = stored ? JSON.parse(stored) : {};
-      times[doubanId] = time;
-      localStorage.setItem(FORCE_REFRESH_STORAGE_KEY, JSON.stringify(times));
-    } catch (e) {
-      console.error('[HeroBanner] 保存强制刷新时间失败:', e);
-    }
-  };
-
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // 🚀 TanStack Query - 刷新后的trailer URL缓存
-  // 替换 useState + localStorage 手动管理
-  const { data: refreshedTrailerUrls = {} } = useRefreshedTrailerUrlsQuery();
-  const refreshTrailerMutation = useRefreshTrailerUrlMutation();
-  const clearTrailerMutation = useClearTrailerUrlMutation();
-
-  // 处理图片 URL，使用代理绕过防盗链
-  const getProxiedImageUrl = (url: string) => {
-    if (url?.includes('douban') || url?.includes('doubanio')) {
-      return `/api/image-proxy?url=${encodeURIComponent(url)}`;
-    }
-    return url;
-  };
-
-  // 确保 backdrop 是高清版本
-  const getHDBackdrop = (url?: string) => {
-    if (!url) return url;
-    return url
-      .replace('/view/photo/s/', '/view/photo/l/')
-      .replace('/view/photo/m/', '/view/photo/l/')
-      .replace('/view/photo/sqxs/', '/view/photo/l/')
-      .replace('/s_ratio_poster/', '/l_ratio_poster/')
-      .replace('/m_ratio_poster/', '/l_ratio_poster/');
-  };
-
-  // 处理视频 URL，使用代理绕过防盗链
-  // 注意：refresh-trailer API 已经返回包含 douban_id 的代理 URL，这里只处理其他来源的 URL
-  const getProxiedVideoUrl = (url: string, doubanId?: string | number) => {
-    // 如果已经是代理 URL，直接返回
-    if (url?.startsWith('/api/video-proxy')) {
-      return url;
-    }
-    // 其他豆瓣 URL 需要代理
-    if (url?.includes('douban') || url?.includes('doubanio')) {
-      const proxyUrl = `/api/video-proxy?url=${encodeURIComponent(url)}`;
-      // 🔥 添加 douban_id 参数，确保使用 movie_ 文件名
-      if (doubanId) {
-        return `${proxyUrl}&douban_id=${doubanId}`;
-      }
-      return proxyUrl;
-    }
-    return url;
-  };
-
-  // 🚀 TanStack Query - 刷新过期的trailer URL
-  // 替换手动 useCallback + setState + localStorage
-  const refreshTrailerUrl = useCallback(async (doubanId: number | string, force = false) => {
-    const result = await refreshTrailerMutation.mutateAsync({ doubanId, force });
-    return result;
-  }, [refreshTrailerMutation]);
-
-  // 获取当前有效的trailer URL（优先使用刷新后的）
-  const getEffectiveTrailerUrl = (item: BannerItem) => {
-    if (item.douban_id && refreshedTrailerUrls[item.douban_id]) {
-      const cachedUrl = refreshedTrailerUrls[item.douban_id];
-      // 如果标记为NO_TRAILER或FAILED，返回null避免尝试播放
-      if (cachedUrl.startsWith('NO_TRAILER_') || cachedUrl.startsWith('FAILED_')) {
-        return null;
-      }
-      return cachedUrl;
-    }
-    return item.trailerUrl;
-  };
-
-  // 导航函数
-  const handleNext = useCallback(() => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setVideoLoaded(false); // 重置视频加载状态
+  const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % items.length);
-    setTimeout(() => setIsTransitioning(false), 800); // Netflix风格：更慢的过渡
-  }, [isTransitioning, items.length]);
+  };
 
-  const handlePrev = useCallback(() => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setVideoLoaded(false); // 重置视频加载状态
+  const handlePrev = () => {
     setCurrentIndex((prev) => (prev - 1 + items.length) % items.length);
-    setTimeout(() => setIsTransitioning(false), 800);
-  }, [isTransitioning, items.length]);
+  };
 
   const handleIndicatorClick = (index: number) => {
-    if (isTransitioning || index === currentIndex) return;
-    setIsTransitioning(true);
-    setVideoLoaded(false); // 重置视频加载状态
+    if (index === currentIndex) return;
     setCurrentIndex(index);
-    setTimeout(() => setIsTransitioning(false), 800);
   };
 
-  const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
-
-  // 使用自动轮播 Hook
   useAutoplay({
     currentIndex,
     isHovered,
@@ -199,105 +79,53 @@ function HeroBanner({
     onNext: handleNext,
   });
 
-  // 使用滑动手势 Hook
   const swipeHandlers = useSwipeGesture({
     onSwipeLeft: handleNext,
     onSwipeRight: handlePrev,
   });
-
-  // 预加载背景图片（只预加载当前和后一个，优化性能）
-  useEffect(() => {
-    // 预加载当前、后一张
-    if (typeof window === 'undefined') return; // SSR环境跳过
-
-    const indicesToPreload = [
-      currentIndex,
-      (currentIndex + 1) % items.length,
-    ];
-
-    indicesToPreload.forEach((index) => {
-      const item = items[index];
-      if (item) {
-        const img = new window.Image();
-        const imageUrl = getHDBackdrop(item.backdrop) || item.poster;
-        img.src = getProxiedImageUrl(imageUrl);
-      }
-    });
-  }, [items, currentIndex]);
 
   if (!items || items.length === 0) {
     return null;
   }
 
   const currentItem = items[currentIndex];
-  const backgroundImage = getHDBackdrop(currentItem.backdrop) || currentItem.poster;
+  const playHref =
+    currentItem.type === 'shortdrama'
+      ? `/play?title=${encodeURIComponent(currentItem.title)}&shortdrama_id=${currentItem.id}`
+      : `/play?title=${encodeURIComponent(currentItem.title)}${currentItem.year ? `&year=${currentItem.year}` : ''}${currentItem.douban_id ? `&douban_id=${currentItem.douban_id}` : ''}${currentItem.type ? `&stype=${currentItem.type}` : ''}`;
+  const detailHref =
+    currentItem.type === 'shortdrama'
+      ? '/shortdrama'
+      : `/douban?type=${currentItem.type === 'variety' ? 'show' : currentItem.type || 'movie'}`;
 
-  // 🔍 调试日志
-  console.log('[HeroBanner] 当前项目:', {
-    title: currentItem.title,
-    hasBackdrop: !!currentItem.backdrop,
-    hasTrailer: !!currentItem.trailerUrl,
-    trailerUrl: currentItem.trailerUrl,
-    enableVideo,
-  });
-
-  // 鼠标停留指定时长后才请求并激活当前项的预告片，避免首屏并发拉取大体积 MP4
-  useEffect(() => {
-    setHoverTrailerActive(false);
-    setVideoLoaded(false);
-
-    if (!enableVideo || !isHovered) {
-      return;
-    }
-
-    const item = items[currentIndex];
-    if (!item) return;
-
-    const timer = setTimeout(async () => {
-      setHoverTrailerActive(true);
-
-      if (!item.douban_id) return;
-      const doubanIdStr = item.douban_id.toString();
-      if (requestedTrailerIdsRef.current.has(doubanIdStr)) return;
-
-      const cachedValue = refreshedTrailerUrls[item.douban_id];
-      const RETRY_COOLDOWN = 5 * 60 * 1000;
-      const NO_TRAILER_COOLDOWN = 24 * 60 * 60 * 1000;
-      const now = Date.now();
-
-      const shouldFetch =
-        !cachedValue ||
-        (cachedValue.startsWith('NO_TRAILER_') &&
-          now - parseInt(cachedValue.split('_')[2]) > NO_TRAILER_COOLDOWN) ||
-        (cachedValue.startsWith('FAILED_') &&
-          now - parseInt(cachedValue.split('_')[1]) > RETRY_COOLDOWN);
-
-      if (shouldFetch) {
-        requestedTrailerIdsRef.current.add(doubanIdStr);
-        await refreshTrailerUrl(item.douban_id);
-      }
-    }, HOVER_TRAILER_DELAY);
-
-    return () => clearTimeout(timer);
-  }, [items, currentIndex, isHovered, enableVideo, refreshTrailerUrl, refreshedTrailerUrls]);
+  const typeLabel =
+    currentItem.type === 'movie'
+      ? '电影'
+      : currentItem.type === 'tv'
+        ? '剧集'
+        : currentItem.type === 'variety'
+          ? '综艺'
+          : currentItem.type === 'shortdrama'
+            ? '短剧'
+            : currentItem.type === 'anime'
+              ? '动漫'
+              : '影视';
 
   return (
     <div
-      className="relative w-full h-[50vh] sm:h-[55vh] md:h-[60vh] overflow-hidden group"
+      className='relative w-full h-[64vh] sm:h-[72vh] lg:h-[78vh] min-h-[440px] max-h-[860px] overflow-hidden bg-black group select-none'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...swipeHandlers}
     >
-      {/* 背景图片/视频层 */}
-      <div className="absolute inset-0">
-        {/* 只渲染当前、前一张、后一张（性能优化） */}
+      {/* 全屏高清剧照（纯静态图片，不加载任何视频流） */}
+      <div className='absolute inset-0'>
         {items.map((item, index) => {
-          // 计算是否应该渲染此项
           const prevIndex = (currentIndex - 1 + items.length) % items.length;
           const nextIndex = (currentIndex + 1) % items.length;
-          const shouldRender = index === currentIndex || index === prevIndex || index === nextIndex;
-
-          if (!shouldRender) return null;
+          if (index !== currentIndex && index !== prevIndex && index !== nextIndex) {
+            return null;
+          }
 
           return (
             <div
@@ -306,273 +134,121 @@ function HeroBanner({
                 index === currentIndex ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              {/* 背景图片（始终显示，作为视频的占位符） */}
               <Image
                 src={getProxiedImageUrl(getHDBackdrop(item.backdrop) || item.poster)}
                 alt={item.title}
                 fill
-                className="object-cover object-center"
+                className='object-cover object-center'
                 priority={index === 0}
-                quality={100}
-                sizes="100vw"
-                unoptimized={item.backdrop?.includes('/l/') || item.backdrop?.includes('/l_ratio_poster/') || false}
+                quality={95}
+                sizes='100vw'
+                unoptimized={
+                  item.backdrop?.includes('tmdb.org') ||
+                  item.backdrop?.includes('/l/') ||
+                  item.backdrop?.includes('/l_ratio_poster/') ||
+                  false
+                }
               />
-
-              {/* 视频背景（仅在鼠标停留触发后才加载播放，加载完成平滑淡入） */}
-              {enableVideo && hoverTrailerActive && getEffectiveTrailerUrl(item) && index === currentIndex && (
-                <video
-                  key={`video-${item.id}-${currentIndex}`}
-                  ref={videoRef}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                    videoLoaded ? 'opacity-100' : 'opacity-0'
-                  }`}
-                  autoPlay
-                  muted={isMuted}
-                  loop
-                  playsInline
-                  preload="metadata"
-                  onError={async (e) => {
-                    const video = e.currentTarget;
-
-                    // 尝试获取更详细的错误信息
-                    const error = (video as any).error;
-                    const errorCode = error?.code;
-                    const errorMessage = error?.message;
-                    const networkState = video.networkState;
-                    const readyState = video.readyState;
-                    const errorType = errorCode === 1 ? 'ABORTED' :
-                                     errorCode === 2 ? 'NETWORK' :
-                                     errorCode === 3 ? 'DECODE' :
-                                     errorCode === 4 ? 'SRC_NOT_SUPPORTED' : 'UNKNOWN';
-
-                    const errorData = {
-                      title: item.title,
-                      douban_id: item.douban_id,
-                      trailerUrl: item.trailerUrl,
-                      effectiveUrl: getEffectiveTrailerUrl(item),
-                      errorCode,
-                      errorMessage,
-                      networkState,
-                      readyState,
-                      errorType,
-                      // 记录当前时间，用于计算 URL 有效期
-                      failedAt: new Date().toISOString(),
-                    };
-
-                    console.error('[HeroBanner] 视频加载失败:', errorData);
-
-                    // 发送错误日志到服务端（不阻塞，静默失败）
-                    fetch('/api/client-log', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({
-                        level: 'error',
-                        message: `视频加载失败: ${item.title} (douban_id: ${item.douban_id})`,
-                        data: errorData,
-                        timestamp: Date.now(),
-                      }),
-                    }).catch(() => {}); // 静默失败，不影响用户体验
-
-                    // 检测是否是403错误（trailer URL过期）
-                    if (item.douban_id) {
-                      const doubanIdStr = item.douban_id.toString();
-                      const now = Date.now();
-
-                      // 防抖：如果同一个 video 的 onError 在 5 秒内被触发多次，忽略
-                      const lastErrorTime = videoErrorTimesRef.current[doubanIdStr] || 0;
-                      if (now - lastErrorTime < 5000) {
-                        console.warn(`[HeroBanner] 影片 ${item.title} onError 触发过于频繁，忽略`);
-                        return;
-                      }
-                      videoErrorTimesRef.current[doubanIdStr] = now;
-
-                      // 只有在网络错误（可能是 403/404）时才尝试强制刷新
-                      // errorCode 2 = MEDIA_ERR_NETWORK
-                      if (errorCode !== 2) {
-                        console.warn(`[HeroBanner] 影片 ${item.title} 非网络错误（code=${errorCode}），不触发强制刷新`);
-                        return;
-                      }
-
-                      const lastRefreshTime = getLastForceRefreshTime(doubanIdStr);
-                      const timeSinceLastRefresh = now - lastRefreshTime;
-
-                      // 检查冷却期：如果距离上次强制刷新不到 1 分钟，跳过
-                      if (timeSinceLastRefresh < FORCE_REFRESH_COOLDOWN) {
-                        const remainingSeconds = Math.ceil((FORCE_REFRESH_COOLDOWN - timeSinceLastRefresh) / 1000);
-                        console.warn(`[HeroBanner] 影片 ${item.title} 强制刷新冷却中，${remainingSeconds}秒后可重试`);
-                        return;
-                      }
-
-                      // 记录本次强制刷新时间
-                      setLastForceRefreshTime(doubanIdStr, now);
-
-                      // 如果缓存中有URL，说明之前刷新过，但现在又失败了
-                      // 需要清除缓存中的旧URL，重新刷新
-                      if (refreshedTrailerUrls[item.douban_id]) {
-                        clearTrailerMutation.mutate({ doubanId: item.douban_id });
-                      }
-
-                      // 🔥 清除请求记录，允许重新请求
-                      requestedTrailerIdsRef.current.delete(doubanIdStr);
-
-                      // 重新刷新URL（强制刷新，跳过服务端缓存）
-                      console.log(`[HeroBanner] 强制刷新 trailer URL: ${item.title}`);
-                      const newUrl = await refreshTrailerUrl(item.douban_id, true);
-                      if (newUrl) {
-                        // 重新加载视频
-                        video.load();
-                      }
-                    }
-                  }}
-                  onLoadedData={(e) => {
-                    console.log('[HeroBanner] 视频加载成功:', item.title);
-                    setVideoLoaded(true); // 视频加载完成，淡入显示
-                    // 确保视频开始播放
-                    const video = e.currentTarget;
-                    video.play().catch((error) => {
-                      console.error('[HeroBanner] 视频自动播放失败:', error);
-                    });
-                  }}
-                >
-                  <source src={getProxiedVideoUrl(getEffectiveTrailerUrl(item) || '', item.douban_id)} type="video/mp4" />
-                </video>
-              )}
             </div>
           );
         })}
 
-        {/* Netflix经典渐变遮罩：底部黑→中间透明→顶部黑 */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/80" />
-
-        {/* 左侧额外渐变（增强文字可读性） */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent" />
+        {/* 电影感暗角与底部无缝衔接 */}
+        <div className='absolute inset-0 bg-gradient-to-t from-white via-black/25 to-black/40 dark:from-black dark:via-black/30 dark:to-black/45' />
+        <div className='absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-transparent' />
       </div>
 
-      {/* 内容叠加层 - Netflix风格：左下角 */}
-      <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 pb-12 sm:pb-16 md:pb-20 lg:pb-24">
-        <div className="space-y-3 sm:space-y-4 md:space-y-5 lg:space-y-6">
-          {/* 标题 - Netflix风格：超大字体，有 TMDB logo 就显示图片 */}
+      {/* 左下角信息区（Emby 最新版风格） */}
+      <div className='absolute inset-x-0 bottom-0 z-10 max-w-[2560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-14 sm:pb-20 lg:pb-24'>
+        <div className='max-w-xl space-y-3 sm:space-y-4'>
           {currentItem.tmdbLogo ? (
-            <div className="relative inline-block max-w-[70%]">
+            <div className='max-w-[70%] sm:max-w-[60%]'>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={currentItem.tmdbLogo}
                 alt={currentItem.title}
-                className="max-h-14 sm:max-h-20 md:max-h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]"
+                className='max-h-14 sm:max-h-20 lg:max-h-24 w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)]'
               />
             </div>
           ) : (
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.08] break-words drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
+            <h1 className='text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]'>
               {currentItem.title}
             </h1>
           )}
 
-          {/* 元数据 */}
-          <div className="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-base flex-wrap">
+          {/* 单行元数据 */}
+          <div className='flex items-center gap-2.5 text-xs sm:text-sm text-white/90 flex-wrap'>
             {currentItem.rate && (
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-white/15 backdrop-blur-md rounded-full border border-white/20 text-white">
-                <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                <span className="font-medium tabular-nums">{currentItem.rate}</span>
-              </div>
+              <span className='inline-flex items-center gap-1 font-medium tabular-nums'>
+                <Star className='w-3.5 h-3.5 text-amber-400 fill-amber-400' />
+                {currentItem.rate}
+              </span>
             )}
             {currentItem.year && (
-              <span className="text-white/85 font-medium tabular-nums">
-                {currentItem.year}
-              </span>
+              <span className='tabular-nums text-white/80'>{currentItem.year}</span>
             )}
-            {currentItem.type && (
-              <span className="px-2.5 py-0.5 bg-white/12 backdrop-blur-md rounded-full text-white/85 font-medium border border-white/15">
-                {currentItem.type === 'movie' ? '电影' :
-                 currentItem.type === 'tv' ? '剧集' :
-                 currentItem.type === 'variety' ? '综艺' :
-                 currentItem.type === 'shortdrama' ? '短剧' :
-                 currentItem.type === 'anime' ? '动漫' : '剧集'}
-              </span>
-            )}
+            <span className='px-2 py-0.5 rounded bg-white/15 backdrop-blur-md text-[11px] sm:text-xs font-medium text-white/90 border border-white/15'>
+              {typeLabel}
+            </span>
           </div>
 
-          {/* 描述 - 限制2-3行 */}
+          {/* 精简简介 */}
           {currentItem.description && (
-            <p className="text-sm sm:text-base text-white/80 line-clamp-2 sm:line-clamp-3 leading-relaxed max-w-xl">
+            <p className='text-sm sm:text-[15px] text-white/80 line-clamp-2 leading-relaxed max-w-lg drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]'>
               {currentItem.description}
             </p>
           )}
 
-          {/* 操作按钮 - Apple TV 风格 */}
-          <div className="flex gap-3 pt-1">
+          {/* 主操作按钮 */}
+          <div className='flex items-center gap-2.5 pt-1'>
             <Link
-              href={
-                currentItem.type === 'shortdrama'
-                  ? `/play?title=${encodeURIComponent(currentItem.title)}&shortdrama_id=${currentItem.id}`
-                  : `/play?title=${encodeURIComponent(currentItem.title)}${currentItem.year ? `&year=${currentItem.year}` : ''}${currentItem.douban_id ? `&douban_id=${currentItem.douban_id}` : ''}${currentItem.type ? `&stype=${currentItem.type}` : ''}`
-              }
-              className="inline-flex items-center gap-2 px-6 sm:px-7 py-2.5 sm:py-3 bg-white text-gray-950 font-medium rounded-full hover:bg-white/90 transition-[background-color,transform] duration-200 active:scale-[0.97] text-sm sm:text-base"
+              href={playHref}
+              className='inline-flex items-center gap-2 px-6 sm:px-7 py-2.5 bg-white text-gray-950 font-medium rounded-full hover:bg-white/90 transition-[background-color,transform] duration-200 active:scale-[0.97] text-sm sm:text-[15px]'
             >
-              <Play className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" />
+              <Play className='w-4 h-4 fill-current' />
               <span>播放</span>
             </Link>
             <Link
-              href={
-                currentItem.type === 'shortdrama'
-                  ? '/shortdrama'
-                  : `/douban?type=${
-                      currentItem.type === 'variety' ? 'show' : (currentItem.type || 'movie')
-                    }`
-              }
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-white/15 backdrop-blur-md text-white font-medium rounded-full hover:bg-white/25 transition-[background-color,transform] duration-200 active:scale-[0.97] text-sm sm:text-base border border-white/20"
+              href={detailHref}
+              className='inline-flex items-center justify-center w-10 h-10 bg-white/15 backdrop-blur-md text-white rounded-full hover:bg-white/25 transition-[background-color,transform] duration-200 active:scale-[0.95] border border-white/20'
+              aria-label='更多内容'
             >
-              <Info className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>详情</span>
+              <MoreHorizontal className='w-5 h-5' />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* 音量控制按钮（仅悬停加载预告片后显示） */}
-      {enableVideo && hoverTrailerActive && getEffectiveTrailerUrl(currentItem) && (
-        <button
-          onClick={toggleMute}
-          className="absolute bottom-6 sm:bottom-8 right-4 sm:right-8 md:right-12 lg:right-16 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/60 transition-[background-color,transform] duration-200 active:scale-95 border border-white/20 z-10"
-          aria-label={isMuted ? '取消静音' : '静音'}
-        >
-          {isMuted ? (
-            <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />
-          ) : (
-            <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
-          )}
-        </button>
-      )}
-
-      {/* 导航按钮 - 桌面端悬停时淡入 */}
+      {/* 左右切换按钮（桌面端悬停淡入） */}
       {showControls && items.length > 1 && (
         <>
           <button
             onClick={handlePrev}
-            className="hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/35 backdrop-blur-md text-white items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-black/55 transition-[opacity,background-color,transform] duration-200 active:scale-95 border border-white/15"
-            aria-label="上一张"
+            className='hidden md:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 dark:bg-black/45 backdrop-blur-md text-gray-900 dark:text-white items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-105 transition-[opacity,transform,background-color] duration-200 active:scale-95 border border-black/5 dark:border-white/15'
+            aria-label='上一张'
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className='w-5 h-5' />
           </button>
           <button
             onClick={handleNext}
-            className="hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/35 backdrop-blur-md text-white items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-black/55 transition-[opacity,background-color,transform] duration-200 active:scale-95 border border-white/15"
-            aria-label="下一张"
+            className='hidden md:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 dark:bg-black/45 backdrop-blur-md text-gray-900 dark:text-white items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-105 transition-[opacity,transform,background-color] duration-200 active:scale-95 border border-black/5 dark:border-white/15'
+            aria-label='下一张'
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className='w-5 h-5' />
           </button>
         </>
       )}
 
-      {/* 指示器 */}
+      {/* 底部居中圆点指示器 */}
       {showIndicators && items.length > 1 && (
-        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5">
+        <div className='absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
           {items.map((_, index) => (
             <button
               key={index}
               onClick={() => handleIndicatorClick(index)}
-              className={`h-1 rounded-full transition-[width,background-color] duration-300 ease-out ${
+              className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
                 index === currentIndex
-                  ? 'w-6 bg-white'
+                  ? 'w-5 bg-white'
                   : 'w-1.5 bg-white/40 hover:bg-white/70'
               }`}
               aria-label={`跳转到第 ${index + 1} 张`}
@@ -580,13 +256,6 @@ function HeroBanner({
           ))}
         </div>
       )}
-
-      {/* 页码标识 */}
-      <div className="absolute top-4 sm:top-6 right-4 sm:right-8 md:right-12">
-        <div className="px-2.5 py-0.5 bg-black/35 backdrop-blur-md border border-white/15 rounded-full text-white/85 text-xs font-medium tabular-nums">
-          {currentIndex + 1} / {items.length}
-        </div>
-      </div>
     </div>
   );
 }

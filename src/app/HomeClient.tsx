@@ -814,39 +814,28 @@ function HomeClient({ initialConfig }: {
 
   return (
     <PageLayout>
-      <div className='overflow-visible -mt-4 md:mt-0 pb-32 md:pb-safe-bottom'>
-        {/* 顶部非阻塞轻量加载指示条，绝不遮挡导航栏 */}
+      <div className='overflow-visible pb-32 md:pb-safe-bottom'>
+        {/* 顶部非阻塞轻量加载指示条 */}
         {showCinematicLoading && (
-          <div className='mb-4 h-0.5 w-full overflow-hidden rounded-full bg-gray-200/70 dark:bg-white/10'>
-            <div className='h-full w-1/3 rounded-full bg-gray-900/70 dark:bg-white/70 animate-pulse' />
+          <div className='fixed top-0 left-0 right-0 z-[60] h-0.5 overflow-hidden bg-transparent pointer-events-none'>
+            <div className='h-full w-1/3 bg-white/80 animate-pulse' />
           </div>
         )}
 
-        {/* 简洁问候标题 */}
-        <header className='mb-6 flex items-baseline justify-between gap-4 px-1'>
-          <div className='min-w-0'>
-            <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
-              {greeting}
-              {username ? `，${username}` : ''}
-            </h1>
-            <p className='mt-1 text-sm text-gray-500 dark:text-gray-400'>
-              继续观看或浏览今日片单
-            </p>
+        {/* 当处于收藏夹或想看视图时显示简洁标题与切换栏 */}
+        {activeTab !== 'home' && (
+          <div className='mb-6 pt-4 flex items-center justify-between gap-4'>
+            <CapsuleSwitch
+              options={[
+                { label: '首页', value: 'home' },
+                { label: '收藏夹', value: 'favorites' },
+                { label: '想看', value: 'reminders' },
+              ]}
+              active={activeTab}
+              onChange={(value) => startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: value as 'home' | 'favorites' | 'reminders' }))}
+            />
           </div>
-        </header>
-
-        {/* 顶部 Tab 切换 - AI 按钮已移至右上角导航栏 */}
-        <div className='mb-8 flex items-center justify-center'>
-          <CapsuleSwitch
-            options={[
-              { label: '首页', value: 'home' },
-              { label: '收藏夹', value: 'favorites' },
-              { label: '想看', value: 'reminders' },
-            ]}
-            active={activeTab}
-            onChange={(value) => startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: value as 'home' | 'favorites' | 'reminders' }))}
-          />
-        </div>
+        )}
 
         <div className={`w-full mx-auto ${isPending ? 'opacity-70 transition-opacity duration-150' : ''}`}>
           {activeTab === 'reminders' ? (
@@ -1280,22 +1269,51 @@ function HomeClient({ initialConfig }: {
           ) : (
             // 首页视图
             <>
-              {/* Hero Banner 轮播 */}
+              {/* Hero Banner 全屏沉浸剧照（突破容器宽度，直抵顶部透明导航栏下方） */}
               {state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 && (
-                <section className='mb-8'>
+                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-6'>
                   <HeroBanner
                     items={heroBannerItemsWithLogos}
                     autoPlayInterval={8000}
                     showControls={true}
                     showIndicators={true}
-                    enableVideo={enableVideo}
+                    enableVideo={false}
                   />
+                  {/* 右下角轻巧切换：首页 / 收藏夹 / 想看 */}
+                  <div className='hidden sm:block absolute bottom-8 lg:bottom-10 right-4 sm:right-6 md:right-8 lg:right-12 xl:right-16 2xl:right-20 z-20'>
+                    <CapsuleSwitch
+                      options={[
+                        { label: '首页', value: 'home' },
+                        { label: '收藏夹', value: 'favorites' },
+                        { label: '想看', value: 'reminders' },
+                      ]}
+                      active={activeTab}
+                      onChange={(value) => startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: value as 'home' | 'favorites' | 'reminders' }))}
+                      className='!bg-black/40 !border-white/15 backdrop-blur-xl'
+                    />
+                  </div>
                 </section>
               )}
 
-              {/* 继续观看 */}
-              {/* 继续观看 */}
-              {state.homePageConfig.showContinueWatching && <ContinueWatching />}
+              {/* 如果关闭了 HeroBanner，仍提供切换栏 */}
+              {!(state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0) && (
+                <div className='mb-6 pt-2 flex justify-center'>
+                  <CapsuleSwitch
+                    options={[
+                      { label: '首页', value: 'home' },
+                      { label: '收藏夹', value: 'favorites' },
+                      { label: '想看', value: 'reminders' },
+                    ]}
+                    active={activeTab}
+                    onChange={(value) => startTransition(() => dispatch({ type: 'SET_ACTIVE_TAB', payload: value as 'home' | 'favorites' | 'reminders' }))}
+                  />
+                </div>
+              )}
+
+              {/* 继续观看（紧贴 Hero 底部渐变无缝露出） */}
+              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 ? '-mt-2 relative z-10' : ''}>
+                {state.homePageConfig.showContinueWatching && <ContinueWatching />}
+              </div>
 
               {/* 即将上映 */}
               {(() => {

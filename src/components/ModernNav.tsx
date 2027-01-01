@@ -32,6 +32,23 @@ export default function ModernNav({ showAIButton = false, onAIButtonClick }: Mod
   const [active, setActive] = useState(pathname);
   const { siteName } = useSite();
   const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const top = document.body.scrollTop || document.documentElement.scrollTop || window.scrollY || 0;
+      setScrolled(top > 40);
+    };
+    onScroll();
+    document.body.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      document.body.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [pathname]);
+
+  const isOverlayNav = pathname === '/' && !scrolled;
 
   const [menuItems, setMenuItems] = useState<NavItem[]>([
     {
@@ -147,19 +164,31 @@ export default function ModernNav({ showAIButton = false, onAIButtonClick }: Mod
 
   return (
     <>
-      {/* Desktop Top Navigation - 2025 Disney+ Style */}
-      <nav className='hidden md:block fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-700/50'>
+      {/* Desktop Top Navigation - Transparent floating over Hero, frosted glass on scroll */}
+      <nav
+        className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+          isOverlayNav
+            ? 'bg-gradient-to-b from-black/65 via-black/25 to-transparent border-b border-transparent'
+            : 'bg-white/85 dark:bg-[#0b0c0f]/85 backdrop-blur-xl border-b border-gray-200/50 dark:border-white/[0.08]'
+        }`}
+      >
         <div className='max-w-[2560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20'>
           <div className='flex items-center justify-between h-16 gap-4'>
             {/* Logo */}
             <FastLink href='/' className='shrink-0'>
-              <div className='text-xl font-bold bg-linear-to-r from-green-600 via-emerald-600 to-teal-600 dark:from-green-400 dark:via-emerald-400 dark:to-teal-400 bg-clip-text text-transparent'>
+              <div
+                className={`text-lg font-semibold tracking-tight transition-colors duration-200 ${
+                  isOverlayNav
+                    ? 'text-white'
+                    : 'text-gray-900 dark:text-white'
+                }`}
+              >
                 {siteName}
               </div>
             </FastLink>
 
             {/* Navigation Items */}
-            <div className='flex items-center justify-center gap-1 lg:gap-2 overflow-x-auto scrollbar-hide flex-1 px-4'>
+            <div className='flex items-center justify-center gap-1 lg:gap-1.5 overflow-x-auto scrollbar-hide flex-1 px-4'>
               {menuItems.map((item) => {
               const Icon = item.icon;
               const active = isActive(item.href);
@@ -171,9 +200,13 @@ export default function ModernNav({ showAIButton = false, onAIButtonClick }: Mod
                   useTransitionNav
                   onClick={() => setActive(item.href)}
                   className={`group relative flex items-center gap-1.5 px-3 lg:px-3.5 py-1.5 rounded-full transition-[background-color,color] duration-200 whitespace-nowrap shrink-0 active:scale-[0.97] ${
-                    active
-                      ? 'bg-gray-900/[0.07] dark:bg-white/[0.12] text-gray-900 dark:text-white'
-                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-900/[0.04] dark:hover:bg-white/[0.06]'
+                    isOverlayNav
+                      ? active
+                        ? 'bg-white/20 backdrop-blur-md text-white'
+                        : 'text-white/75 hover:text-white hover:bg-white/10'
+                      : active
+                        ? 'bg-gray-900/[0.07] dark:bg-white/[0.12] text-gray-900 dark:text-white'
+                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-900/[0.04] dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   <Icon
