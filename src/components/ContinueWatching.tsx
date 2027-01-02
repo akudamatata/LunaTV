@@ -109,7 +109,7 @@ function ContinueWatching({ className }: ContinueWatchingProps) {
 
   return (
     <section className={`mb-8 ${className || ''}`}>
-      <div className='mb-3.5 flex items-center justify-between'>
+      <div className='mb-0 flex items-center justify-between'>
         <SectionTitle title="继续观看" icon={Clock} />
         {!loading && playRecords.length > 0 && (
           <button

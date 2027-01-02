@@ -105,7 +105,7 @@ export default function PlayInfoPanel(props: PlayInfoPanelProps) {
   const episodeText = totalEpisodes > 1 ? (episodeName || `第 ${currentEpisodeIndex + 1} 集`) : null;
 
   return (
-    <div className="pt-2 space-y-5">
+    <div className="pt-1 space-y-4">
       {/* ── 无框影院详情头（左竖版海报 + 右 Logo/单行元数据/唯一简介/收藏，彻底去重去割裂） ── */}
       <section className="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
         {posterUrl && (

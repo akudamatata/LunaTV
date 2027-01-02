@@ -1276,9 +1276,9 @@ function HomeClient({ initialConfig }: {
           ) : (
             // 首页视图
             <>
-              {/* Hero Banner 全屏沉浸剧照（直抵顶部透明导航栏下方，首屏完整露出 Hero + 第一行） */}
+              {/* Hero Banner：浅色模式为与卡片齐平的 Apple TV+ 悬浮圆角影院画布，深色模式保持全屏无边沉浸 */}
               {state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 && (
-                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-0'>
+                <section className='relative pt-2 sm:pt-3 dark:pt-0 dark:-mx-4 dark:sm:-mx-6 dark:md:-mx-8 dark:lg:-mx-12 dark:xl:-mx-16 dark:2xl:-mx-20 dark:-mt-[calc(44px+env(safe-area-inset-top))] dark:md:-mt-16 mb-0'>
                   <HeroBanner
                     items={heroBannerItemsWithLogos}
                     autoPlayInterval={8000}
@@ -1304,8 +1304,8 @@ function HomeClient({ initialConfig }: {
                 </div>
               )}
 
-              {/* 继续观看（去掉 -mt-2 负边距，彻底消除无继续观看时 8px 上拉吞顶） */}
-              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 ? 'relative z-10 pt-2' : ''}>
+              {/* 继续观看（上 pt-4=16px 与下方 ScrollableRow sm:pt-4=16px 严格 1:1 对称） */}
+              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 ? 'relative z-10 pt-4' : ''}>
                 {state.homePageConfig.showContinueWatching && <ContinueWatching />}
               </div>
 
@@ -1316,7 +1316,7 @@ function HomeClient({ initialConfig }: {
               })()}
               {state.homePageConfig.showUpcomingReleases && upcomingReleases.length > 0 && (
                 <section className='relative z-10 mb-8'>
-                  <div className='mb-4 flex flex-wrap items-center justify-between gap-2'>
+                  <div className='mb-0 flex flex-wrap items-center justify-between gap-2'>
                     <div className='flex flex-wrap items-center gap-3'>
                       <SectionTitle title="即将上映" icon={Calendar} />
                       {/* 筛选胶囊整合至标题同行右侧，省去一整行 44px 高度避免无继续观看时首屏被裁 */}

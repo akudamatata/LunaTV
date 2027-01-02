@@ -5886,7 +5886,7 @@ function PlayPageClient() {
           <div className='absolute inset-0 bg-gradient-to-b from-white/55 via-white/80 to-white dark:from-[#09090b]/25 dark:via-[#09090b]/58 dark:to-[#09090b]/94' />
         </div>
       )}
-      <div className='relative z-10 flex flex-col gap-4 pt-6 sm:pt-8 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
+      <div className='relative z-10 flex flex-col gap-3 pt-1.5 sm:pt-2.5 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
         {/* 顶部紧凑影院信息条（左：片名/集数/来源，右：磁力/收起选集 — 消除上方 37px 死黑空带） */}
         <div className='flex items-center justify-between gap-3'>
           <div className='flex items-center gap-2 min-w-0'>

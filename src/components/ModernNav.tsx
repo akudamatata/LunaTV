@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState } from 'react';
 
 import { FastLink } from './FastLink';
@@ -50,6 +51,7 @@ export default function ModernNav({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { resolvedTheme } = useTheme();
   const { siteName } = useSite();
 
   const [active, setActive] = useState(pathname);
@@ -159,20 +161,21 @@ export default function ModernNav({
     );
   };
 
-  const isHomeOverlay = pathname === '/' && homeTab === 'home' && !scrolled;
+  const isDark = resolvedTheme !== 'light';
+  const isHomeOverlay = pathname === '/' && homeTab === 'home' && !scrolled && isDark;
   const isPlayOverlay = pathname === '/play' && !scrolled;
   const isOverlayNav = isHomeOverlay;
 
   return (
     <>
-      {/* 顶部极简导航栏（首页 Hero 用暗色透明渐变，播放页浅色用冰蓝浅渐变/深色用暗色透明渐变） */}
+      {/* 顶部极简导航栏（深色首页用暗色透明渐变，浅色首页用清爽 Apple 浅灰毛玻璃，播放页随主题透明融合） */}
       <nav
         className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter] duration-300 ${
           isHomeOverlay
             ? 'bg-gradient-to-b from-black/65 via-black/25 to-transparent border-b-0 shadow-none'
             : isPlayOverlay
-              ? 'bg-gradient-to-b from-[#e6f3fb]/85 via-[#e6f3fb]/40 to-transparent dark:from-black/65 dark:via-black/25 dark:to-transparent border-b-0 shadow-none'
-              : 'bg-white/85 dark:bg-[#0e0f12]/85 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/[0.08]'
+              ? 'bg-gradient-to-b from-[#f5f5f7]/85 via-[#f5f5f7]/40 to-transparent dark:from-black/65 dark:via-black/25 dark:to-transparent border-b-0 shadow-none'
+              : 'bg-[#f5f5f7]/85 dark:bg-[#0e0f12]/85 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.08]'
         }`}
       >
         <div className='max-w-[2560px] mx-auto px-4 sm:px-6 lg:px-8'>

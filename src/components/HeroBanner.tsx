@@ -113,7 +113,7 @@ function HeroBanner({
 
   return (
     <div
-      className='relative w-full h-[clamp(360px,calc(100vh-380px),72vh)] overflow-hidden bg-black group select-none'
+      className='relative w-full h-[clamp(300px,calc(100vh-480px),62vh)] dark:h-[clamp(340px,calc(100vh-404px),70vh)] rounded-2xl sm:rounded-3xl dark:rounded-none shadow-[0_18px_48px_rgba(0,0,0,0.14)] dark:shadow-none ring-1 ring-black/[0.06] dark:ring-0 overflow-hidden bg-black group select-none'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...swipeHandlers}
@@ -153,9 +153,9 @@ function HeroBanner({
           );
         })}
 
-        {/* 电影感暗角与底部/超宽屏左右无缝衔接（浅色底部匹配冰蓝灰页面背景，消除纯白断层） */}
-        <div className='absolute inset-0 bg-gradient-to-t from-[#e8f2f9] via-black/10 to-black/35 dark:from-black dark:via-black/15 dark:to-black/40' />
-        <div className='absolute inset-0 bg-gradient-to-r from-black/65 via-black/18 to-black/25' />
+        {/* 电影感暗角（浅色悬浮圆角卡片内保留纯净影院暗底，彻底告别灰白雾发脏；深色保持无缝融黑） */}
+        <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25 dark:from-black dark:via-black/15 dark:to-black/40' />
+        <div className='absolute inset-0 bg-gradient-to-r from-black/65 via-black/18 to-black/20' />
       </div>
 
       {/* 左下角信息区（Emby 最新版风格） */}
@@ -248,8 +248,8 @@ function HeroBanner({
               onClick={() => handleIndicatorClick(index)}
               className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
                 index === currentIndex
-                  ? 'w-5 bg-gray-900/75 dark:bg-white'
-                  : 'w-1.5 bg-gray-900/25 hover:bg-gray-900/50 dark:bg-white/40 dark:hover:bg-white/70'
+                  ? 'w-5 bg-white'
+                  : 'w-1.5 bg-white/40 hover:bg-white/70'
               }`}
               aria-label={`跳转到第 ${index + 1} 张`}
             />
