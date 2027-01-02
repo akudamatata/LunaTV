@@ -113,7 +113,7 @@ function HeroBanner({
 
   return (
     <div
-      className='relative w-full h-[clamp(300px,calc(100vh-480px),62vh)] dark:h-[clamp(340px,calc(100vh-404px),70vh)] rounded-2xl sm:rounded-3xl dark:rounded-none shadow-[0_18px_48px_rgba(0,0,0,0.14)] dark:shadow-none ring-1 ring-black/[0.06] dark:ring-0 overflow-hidden bg-black group select-none'
+      className='relative w-full h-[clamp(340px,calc(100vh-404px),70vh)] overflow-hidden bg-black group select-none'
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       {...swipeHandlers}
@@ -239,9 +239,9 @@ function HeroBanner({
         </>
       )}
 
-      {/* 底部居中圆点指示器 */}
+      {/* 底部居中圆点指示器（留足底部间距避免被浅色微弧承接层遮挡） */}
       {showIndicators && items.length > 1 && (
-        <div className='absolute bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
+        <div className='absolute bottom-7 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
           {items.map((_, index) => (
             <button
               key={index}

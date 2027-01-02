@@ -20,7 +20,6 @@ import {
   X,
 } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState } from 'react';
 
 import { FastLink } from './FastLink';
@@ -51,7 +50,6 @@ export default function ModernNav({
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { resolvedTheme } = useTheme();
   const { siteName } = useSite();
 
   const [active, setActive] = useState(pathname);
@@ -161,14 +159,13 @@ export default function ModernNav({
     );
   };
 
-  const isDark = resolvedTheme !== 'light';
-  const isHomeOverlay = pathname === '/' && homeTab === 'home' && !scrolled && isDark;
+  const isHomeOverlay = pathname === '/' && homeTab === 'home' && !scrolled;
   const isPlayOverlay = pathname === '/play' && !scrolled;
   const isOverlayNav = isHomeOverlay;
 
   return (
     <>
-      {/* 顶部极简导航栏（深色首页用暗色透明渐变，浅色首页用清爽 Apple 浅灰毛玻璃，播放页随主题透明融合） */}
+      {/* 顶部极简导航栏（纯 CSS dark: 控制零水合闪烁：首页全屏剧照上始终透明暗渐变，播放页随主题透明融合） */}
       <nav
         className={`hidden md:block fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter] duration-300 ${
           isHomeOverlay

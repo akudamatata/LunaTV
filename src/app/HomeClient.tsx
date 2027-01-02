@@ -1276,9 +1276,9 @@ function HomeClient({ initialConfig }: {
           ) : (
             // 首页视图
             <>
-              {/* Hero Banner：浅色模式为与卡片齐平的 Apple TV+ 悬浮圆角影院画布，深色模式保持全屏无边沉浸 */}
+              {/* Hero Banner：深浅模式像素级原地同位全屏展示（切换主题大图零位移） */}
               {state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 && (
-                <section className='relative pt-2 sm:pt-3 dark:pt-0 dark:-mx-4 dark:sm:-mx-6 dark:md:-mx-8 dark:lg:-mx-12 dark:xl:-mx-16 dark:2xl:-mx-20 dark:-mt-[calc(44px+env(safe-area-inset-top))] dark:md:-mt-16 mb-0'>
+                <section className='relative -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 -mt-[calc(44px+env(safe-area-inset-top))] md:-mt-16 mb-0'>
                   <HeroBanner
                     items={heroBannerItemsWithLogos}
                     autoPlayInterval={8000}
@@ -1304,8 +1304,10 @@ function HomeClient({ initialConfig }: {
                 </div>
               )}
 
-              {/* 继续观看（上 pt-4=16px 与下方 ScrollableRow sm:pt-4=16px 严格 1:1 对称） */}
-              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0 ? 'relative z-10 pt-4' : ''}>
+              {/* 继续观看（浅色模式以 #f5f5f7 微弧叠层自然承接全屏剧照，深色保持无缝融黑；上 16px : 下 16px 严格对称） */}
+              <div className={state.homePageConfig.showHeroBanner && heroBannerItemsWithLogos.length > 0
+                ? 'relative z-10 -mx-4 sm:-mx-6 md:-mx-8 lg:-mx-12 xl:-mx-16 2xl:-mx-20 px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 -mt-5 pt-9 dark:mt-0 dark:pt-4 bg-[#f5f5f7] dark:bg-transparent rounded-t-[24px] dark:rounded-none shadow-[0_-10px_28px_rgba(0,0,0,0.08)] dark:shadow-none'
+                : ''}>
                 {state.homePageConfig.showContinueWatching && <ContinueWatching />}
               </div>
 
