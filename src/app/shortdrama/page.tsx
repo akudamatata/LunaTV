@@ -276,70 +276,72 @@ export default function ShortDramaPage() {
             </label>
           </div>
 
-          {/* 短剧网格 */}
-          {useVirtualization ? (
-            <VirtualGrid
-              items={filteredDramas}
-              className='grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
-              rowGapClass='pb-4'
-              estimateRowHeight={280}
-              endReached={() => {
-                // 搜索时不自动翻页，由用户点击"加载更多"
-                if (!isSearchMode && hasNextPage && !isFetchingNextPage) {
-                  fetchNextPage();
-                }
-              }}
-              endReachedThreshold={3}
-              restoreKey={`shortdrama:cat:${selectedCategory ?? ''}${isSearchMode ? `:search:${trimmedQuery}` : ''}`}
-              renderItem={(drama, index) => (
-                <ShortDramaCard drama={drama} priority={index < 30} />
-              )}
-            />
-          ) : (
-            <div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'>
-              {filteredDramas.map((drama, index) => (
-                <div
-                  key={`${drama.id}-${index}`}
-                  ref={
-                    index === filteredDramas.length - 1
-                      ? lastDramaElementRef
-                      : null
+          {/* 短剧网格（尺寸与电影/剧集/动漫/综艺频道完全同步） */}
+          <div className='max-w-[95%] mx-auto mt-6 overflow-visible'>
+            {useVirtualization ? (
+              <VirtualGrid
+                items={filteredDramas}
+                className='grid-cols-3 gap-x-2 px-0 sm:px-2 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:gap-x-8'
+                rowGapClass='pb-12 sm:pb-16'
+                estimateRowHeight={320}
+                endReached={() => {
+                  // 搜索时不自动翻页，由用户点击"加载更多"
+                  if (!isSearchMode && hasNextPage && !isFetchingNextPage) {
+                    fetchNextPage();
                   }
-                >
-                  <ShortDramaCard drama={drama} />
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* 加载状态 */}
-          {(isLoading || isFetchingNextPage) && (
-            <div className='mt-8'>
-              <div className='flex justify-center mb-6'>
-                <div className='flex items-center gap-2.5 px-5 py-2.5 bg-black/[0.04] dark:bg-white/[0.06] rounded-full border border-black/[0.06] dark:border-white/[0.08]'>
-                  <div className='animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-900 dark:border-white/20 dark:border-t-white'></div>
-                  <span className='text-sm text-gray-600 dark:text-white/70'>
-                    加载更多短剧...
-                  </span>
-                </div>
-              </div>
-              <div className='grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'>
-                {Array.from({ length: 12 }).map((_, index) => (
-                  <div key={index} className='relative overflow-hidden'>
-                    <div className='aspect-[2/3] w-full rounded-lg bg-linear-to-br from-gray-100 via-gray-200 to-gray-100 dark:from-gray-800 dark:via-gray-700 dark:to-gray-800'>
-                      <div className='absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/20 to-transparent'></div>
-                    </div>
-                    <div className='mt-2 h-4 rounded bg-linear-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 relative overflow-hidden'>
-                      <div className='absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/20 to-transparent'></div>
-                    </div>
-                    <div className='mt-1 h-3 w-2/3 rounded bg-linear-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 relative overflow-hidden'>
-                      <div className='absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/20 to-transparent'></div>
-                    </div>
+                }}
+                endReachedThreshold={3}
+                restoreKey={`shortdrama:cat:${selectedCategory ?? ''}${isSearchMode ? `:search:${trimmedQuery}` : ''}`}
+                renderItem={(drama, index) => (
+                  <ShortDramaCard drama={drama} priority={index < 30} />
+                )}
+              />
+            ) : (
+              <div className='justify-start grid grid-cols-3 gap-x-2 gap-y-12 px-0 sm:px-2 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:gap-x-8 sm:gap-y-16'>
+                {filteredDramas.map((drama, index) => (
+                  <div
+                    key={`${drama.id}-${index}`}
+                    ref={
+                      index === filteredDramas.length - 1
+                        ? lastDramaElementRef
+                        : null
+                    }
+                  >
+                    <ShortDramaCard drama={drama} />
                   </div>
                 ))}
               </div>
-            </div>
-          )}
+            )}
+
+            {/* 加载状态 */}
+            {(isLoading || isFetchingNextPage) && (
+              <div className='mt-8'>
+                <div className='flex justify-center mb-6'>
+                  <div className='flex items-center gap-2.5 px-5 py-2.5 bg-black/[0.04] dark:bg-white/[0.06] rounded-full border border-black/[0.06] dark:border-white/[0.08]'>
+                    <div className='animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-900 dark:border-white/20 dark:border-t-white'></div>
+                    <span className='text-sm text-gray-600 dark:text-white/70'>
+                      加载更多短剧...
+                    </span>
+                  </div>
+                </div>
+                <div className='justify-start grid grid-cols-3 gap-x-2 gap-y-12 px-0 sm:px-2 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:gap-x-8 sm:gap-y-16'>
+                  {Array.from({ length: 12 }).map((_, index) => (
+                    <div key={index} className='relative overflow-hidden'>
+                      <div className='aspect-[2/3] w-full rounded-lg bg-linear-to-br from-gray-100 via-gray-200 to-gray-100 dark:from-gray-800 dark:via-gray-700 dark:to-gray-800'>
+                        <div className='absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/20 to-transparent'></div>
+                      </div>
+                      <div className='mt-2 h-4 rounded bg-linear-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 relative overflow-hidden'>
+                        <div className='absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/20 to-transparent'></div>
+                      </div>
+                      <div className='mt-1 h-3 w-2/3 rounded bg-linear-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 relative overflow-hidden'>
+                        <div className='absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/20 to-transparent'></div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* 搜索范围提示：仅搜索已加载内容，可手动加载更多 */}
           {isSearchMode && !isLoading && hasNextPage && (
