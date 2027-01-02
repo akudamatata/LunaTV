@@ -1019,32 +1019,119 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
 
   return (
     <div className='space-y-6'>
-      {/* 用户注册设置 - 仅站长可见 */}
+      {/* 顶部 4 列 Apple KPI 概览条 */}
+      <div className='grid grid-cols-2 sm:grid-cols-4 gap-3'>
+        <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+          <div className='text-xs text-gray-500 dark:text-white/45'>总用户数</div>
+          <div className='mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums'>
+            {config.UserConfig.Users.length}
+          </div>
+        </div>
+        <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+          <div className='text-xs text-gray-500 dark:text-white/45'>管理员</div>
+          <div className='mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums'>
+            {config.UserConfig.Users.filter((u) => u.role === 'owner' || u.role === 'admin').length}
+          </div>
+        </div>
+        <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+          <div className='text-xs text-gray-500 dark:text-white/45'>正常账号</div>
+          <div className='mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums'>
+            {config.UserConfig.Users.filter((u) => !u.banned).length}
+          </div>
+        </div>
+        <div className='rounded-xl p-4 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+          <div className='text-xs text-gray-500 dark:text-white/45'>用户组</div>
+          <div className='mt-1.5 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums'>
+            {userGroups.length}
+          </div>
+        </div>
+      </div>
+
+      {/* 注册与清理策略 - 单一扁平 divide-y 分组（零套娃，仅站长可见） */}
       {role === 'owner' && (
-        <div>
-          <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
-            注册设置
+        <div className='space-y-2.5'>
+          <h4 className='text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-white/45 px-1'>
+            注册与清理策略
           </h4>
-          <div className='p-4 bg-black/[0.02] dark:bg-white/[0.03] rounded-xl border border-black/[0.06] dark:border-white/[0.08]'>
-            <div className='flex items-center justify-between'>
-              <div>
-                <div className='font-medium text-gray-900 dark:text-gray-100'>
+          <div className='rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] divide-y divide-black/[0.06] dark:divide-white/[0.06]'>
+            {/* 1. 允许用户注册 */}
+            <div className='flex items-center justify-between gap-4 p-4'>
+              <div className='min-w-0 flex-1'>
+                <div className='text-sm font-medium text-gray-900 dark:text-white'>
                   允许用户注册
                 </div>
-                <div className='text-sm text-gray-600 dark:text-gray-400'>
+                <div className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
                   控制是否允许新用户通过注册页面自行注册账户
                 </div>
               </div>
-              <div className='flex items-center'>
-                <button
-                  type="button"
-                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${
-                    config.UserConfig.AllowRegister ? buttonStyles.toggleOn : buttonStyles.toggleOff
+              <button
+                type='button'
+                role='switch'
+                aria-checked={config.UserConfig.AllowRegister}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                  config.UserConfig.AllowRegister ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                }`}
+                onClick={async () => {
+                  await withLoading('toggleAllowRegister', async () => {
+                    try {
+                      const response = await fetch('/api/admin/config', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          ...config,
+                          UserConfig: {
+                            ...config.UserConfig,
+                            AllowRegister: !config.UserConfig.AllowRegister,
+                          },
+                        }),
+                      });
+
+                      if (response.ok) {
+                        await refreshConfig();
+                        showAlert({
+                          type: 'success',
+                          title: '设置已更新',
+                          message: config.UserConfig.AllowRegister ? '已禁止用户注册' : '已允许用户注册',
+                          timer: 2000,
+                        });
+                      } else {
+                        throw new Error('更新配置失败');
+                      }
+                    } catch (err) {
+                      showError(err instanceof Error ? err.message : '操作失败', showAlert);
+                    }
+                  });
+                }}
+              >
+                <span
+                  aria-hidden='true'
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                    config.UserConfig.AllowRegister ? 'translate-x-5' : 'translate-x-0.5'
                   }`}
-                  role="switch"
-                  aria-checked={config.UserConfig.AllowRegister}
+                />
+              </button>
+            </div>
+
+            {/* 2. 需要邀请码注册 */}
+            {config.UserConfig.AllowRegister && (
+              <div className='flex items-center justify-between gap-4 p-4'>
+                <div className='min-w-0 flex-1'>
+                  <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                    需要邀请码注册
+                  </div>
+                  <div className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                    开启后，用户注册时必须提供有效的邀请码
+                  </div>
+                </div>
+                <button
+                  type='button'
+                  role='switch'
+                  aria-checked={config.UserConfig.RequireInviteCode}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                    config.UserConfig.RequireInviteCode ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                  }`}
                   onClick={async () => {
-                    await withLoading('toggleAllowRegister', async () => {
+                    await withLoading('toggleRequireInviteCode', async () => {
                       try {
                         const response = await fetch('/api/admin/config', {
                           method: 'POST',
@@ -1053,18 +1140,18 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                             ...config,
                             UserConfig: {
                               ...config.UserConfig,
-                              AllowRegister: !config.UserConfig.AllowRegister
-                            }
-                          })
+                              RequireInviteCode: !config.UserConfig.RequireInviteCode,
+                            },
+                          }),
                         });
-                        
+
                         if (response.ok) {
                           await refreshConfig();
                           showAlert({
                             type: 'success',
                             title: '设置已更新',
-                            message: config.UserConfig.AllowRegister ? '已禁止用户注册' : '已允许用户注册',
-                            timer: 2000
+                            message: config.UserConfig.RequireInviteCode ? '已关闭邀请码注册' : '已开启邀请码注册',
+                            timer: 2000,
                           });
                         } else {
                           throw new Error('更新配置失败');
@@ -1076,167 +1163,89 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   }}
                 >
                   <span
-                    aria-hidden="true"
-                    className={`pointer-events-none inline-block h-5 w-5 rounded-full ${buttonStyles.toggleThumb} shadow transform ring-0 transition duration-200 ease-in-out ${
-                      config.UserConfig.AllowRegister ? buttonStyles.toggleThumbOn : buttonStyles.toggleThumbOff
+                    aria-hidden='true'
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      config.UserConfig.RequireInviteCode ? 'translate-x-5' : 'translate-x-0.5'
                     }`}
                   />
                 </button>
-                <span className='ml-3 text-sm font-medium text-gray-900 dark:text-gray-100'>
-                  {config.UserConfig.AllowRegister ? '开启' : '关闭'}
-                </span>
-              </div>
-            </div>
-
-            {/* 需要邀请码注册设置 */}
-            {config.UserConfig.AllowRegister && (
-              <div className='p-4 bg-gray-50 dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
-                <div className='flex items-center justify-between'>
-                  <div>
-                    <div className='font-medium text-gray-900 dark:text-gray-100'>
-                      需要邀请码注册
-                    </div>
-                    <div className='text-sm text-gray-600 dark:text-gray-400'>
-                      开启后，用户注册时必须提供有效的邀请码
-                    </div>
-                  </div>
-                  <div className='flex items-center'>
-                    <button
-                      type="button"
-                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${
-                        config.UserConfig.RequireInviteCode ? buttonStyles.toggleOn : buttonStyles.toggleOff
-                      }`}
-                      role="switch"
-                      aria-checked={config.UserConfig.RequireInviteCode}
-                      onClick={async () => {
-                        await withLoading('toggleRequireInviteCode', async () => {
-                          try {
-                            const response = await fetch('/api/admin/config', {
-                              method: 'POST',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                ...config,
-                                UserConfig: {
-                                  ...config.UserConfig,
-                                  RequireInviteCode: !config.UserConfig.RequireInviteCode
-                                }
-                              })
-                            });
-
-                            if (response.ok) {
-                              await refreshConfig();
-                              showAlert({
-                                type: 'success',
-                                title: '设置已更新',
-                                message: config.UserConfig.RequireInviteCode ? '已关闭邀请码注册' : '已开启邀请码注册',
-                                timer: 2000
-                              });
-                            } else {
-                              throw new Error('更新配置失败');
-                            }
-                          } catch (err) {
-                            showError(err instanceof Error ? err.message : '操作失败', showAlert);
-                          }
-                        });
-                      }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none inline-block h-5 w-5 rounded-full ${buttonStyles.toggleThumb} shadow transform ring-0 transition duration-200 ease-in-out ${
-                          config.UserConfig.RequireInviteCode ? buttonStyles.toggleThumbOn : buttonStyles.toggleThumbOff
-                        }`}
-                      />
-                    </button>
-                    <span className='ml-3 text-sm font-medium text-gray-900 dark:text-gray-100'>
-                      {config.UserConfig.RequireInviteCode ? '开启' : '关闭'}
-                    </span>
-                  </div>
-                </div>
               </div>
             )}
 
-            {/* 自动清理非活跃用户设置 */}
-            <div className='p-4 bg-gray-50 dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
-              <div className='flex items-center justify-between mb-4'>
-                <div>
-                  <div className='font-medium text-gray-900 dark:text-gray-100'>
+            {/* 3. 自动清理非活跃用户 */}
+            <div className='p-4 space-y-3'>
+              <div className='flex items-center justify-between gap-4'>
+                <div className='min-w-0 flex-1'>
+                  <div className='text-sm font-medium text-gray-900 dark:text-white'>
                     自动清理非活跃用户
                   </div>
-                  <div className='text-sm text-gray-600 dark:text-gray-400'>
+                  <div className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
                     自动删除指定天数内未登录的非活跃用户账号
                   </div>
                 </div>
-                <div className='flex items-center'>
-                  <button
-                    type="button"
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 ${
-                      config.UserConfig.AutoCleanupInactiveUsers ? buttonStyles.toggleOn : buttonStyles.toggleOff
-                    }`}
-                    role="switch"
-                    aria-checked={config.UserConfig.AutoCleanupInactiveUsers}
-                    onClick={async () => {
-                      await withLoading('toggleAutoCleanup', async () => {
-                        try {
-                          const response = await fetch('/api/admin/config', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                              ...config,
-                              UserConfig: {
-                                ...config.UserConfig,
-                                AutoCleanupInactiveUsers: !config.UserConfig.AutoCleanupInactiveUsers
-                              }
-                            })
-                          });
+                <button
+                  type='button'
+                  role='switch'
+                  aria-checked={config.UserConfig.AutoCleanupInactiveUsers}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                    config.UserConfig.AutoCleanupInactiveUsers ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                  }`}
+                  onClick={async () => {
+                    await withLoading('toggleAutoCleanup', async () => {
+                      try {
+                        const response = await fetch('/api/admin/config', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            ...config,
+                            UserConfig: {
+                              ...config.UserConfig,
+                              AutoCleanupInactiveUsers: !config.UserConfig.AutoCleanupInactiveUsers,
+                            },
+                          }),
+                        });
 
-                          if (response.ok) {
-                            await refreshConfig();
-                            showAlert({
-                              type: 'success',
-                              title: '设置已更新',
-                              message: config.UserConfig.AutoCleanupInactiveUsers ? '已禁用自动清理' : '已启用自动清理',
-                              timer: 2000
-                            });
-                          } else {
-                            throw new Error('更新失败');
-                          }
-                        } catch (err) {
+                        if (response.ok) {
+                          await refreshConfig();
                           showAlert({
-                            type: 'error',
-                            title: '更新失败',
-                            message: err instanceof Error ? err.message : '未知错误'
+                            type: 'success',
+                            title: '设置已更新',
+                            message: config.UserConfig.AutoCleanupInactiveUsers ? '已禁用自动清理' : '已启用自动清理',
+                            timer: 2000,
                           });
+                        } else {
+                          throw new Error('更新失败');
                         }
-                      });
-                    }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`pointer-events-none inline-block h-5 w-5 rounded-full ${buttonStyles.toggleThumb} shadow transform ring-0 transition duration-200 ease-in-out ${
-                        config.UserConfig.AutoCleanupInactiveUsers ? buttonStyles.toggleThumbOn : buttonStyles.toggleThumbOff
-                      }`}
-                    />
-                  </button>
-                  <span className='ml-3 text-sm font-medium text-gray-900 dark:text-gray-100'>
-                    {config.UserConfig.AutoCleanupInactiveUsers ? '开启' : '关闭'}
-                  </span>
-                </div>
+                      } catch (err) {
+                        showAlert({
+                          type: 'error',
+                          title: '更新失败',
+                          message: err instanceof Error ? err.message : '未知错误',
+                        });
+                      }
+                    });
+                  }}
+                >
+                  <span
+                    aria-hidden='true'
+                    className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      config.UserConfig.AutoCleanupInactiveUsers ? 'translate-x-5' : 'translate-x-0.5'
+                    }`}
+                  />
+                </button>
               </div>
 
-              {/* 天数设置 */}
-              <div className='flex items-center space-x-3'>
-                <label className='text-sm font-medium text-gray-700 dark:text-gray-300'>
-                  保留天数：
-                </label>
+              <div className='flex flex-wrap items-center gap-2.5 text-xs text-gray-500 dark:text-white/50'>
+                <span>保留天数</span>
                 <input
-                  type="number"
-                  min="1"
-                  max="365"
+                  type='number'
+                  min='1'
+                  max='365'
                   defaultValue={config.UserConfig.InactiveUserDays || 7}
                   onBlur={async (e) => {
                     const days = parseInt(e.target.value) || 7;
                     if (days === (config.UserConfig.InactiveUserDays || 7)) {
-                      return; // 没有变化，不需要保存
+                      return;
                     }
 
                     await withLoading('updateInactiveDays', async () => {
@@ -1248,9 +1257,9 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                             ...config,
                             UserConfig: {
                               ...config.UserConfig,
-                              InactiveUserDays: days
-                            }
-                          })
+                              InactiveUserDays: days,
+                            },
+                          }),
                         });
 
                         if (response.ok) {
@@ -1258,8 +1267,8 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                           showAlert({
                             type: 'success',
                             title: '设置已更新',
-                            message: `保留天数已设置为${days}天`,
-                            timer: 2000
+                            message: `保留天数已设置为 ${days} 天`,
+                            timer: 2000,
                           });
                         } else {
                           throw new Error('更新失败');
@@ -1268,42 +1277,45 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         showAlert({
                           type: 'error',
                           title: '更新失败',
-                          message: err instanceof Error ? err.message : '未知错误'
+                          message: err instanceof Error ? err.message : '未知错误',
                         });
                       }
                     });
                   }}
-                  className='w-20 px-3 py-1 text-sm border border-gray-300 dark:border-white/[0.1] rounded-md bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+                  className='w-20 px-2.5 py-1 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70 tabular-nums'
                 />
-                <span className='text-sm text-gray-600 dark:text-gray-400'>
-                  天（最后登入超过此天数的用户将被自动删除）
-                </span>
+                <span>天（超过未登录自动清理）</span>
               </div>
             </div>
 
-            {/* 默认用户组设置 */}
-            <div className='mt-4 p-4 bg-gray-50 dark:bg-[#14161c] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
-              <div className='mb-3'>
-                <div className='font-medium text-gray-900 dark:text-gray-100 mb-1'>
-                  默认用户组
+            {/* 4. 默认用户组 */}
+            <div className='p-4 space-y-3'>
+              <div className='flex flex-wrap items-center justify-between gap-2'>
+                <div>
+                  <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                    默认用户组
+                  </div>
+                  <div className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                    新注册用户自动加入所选分组；不选则默认无限制访问所有源
+                  </div>
                 </div>
-                <div className='text-sm text-gray-600 dark:text-gray-400'>
-                  新注册用户将自动加入以下分组（不选择则默认无限制访问所有源）
-                </div>
+                {config.SiteConfig.DefaultUserTags && config.SiteConfig.DefaultUserTags.length > 0 && (
+                  <span className='text-xs px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400'>
+                    已选 {config.SiteConfig.DefaultUserTags.length} 组
+                  </span>
+                )}
               </div>
 
               {config.UserConfig.Tags && config.UserConfig.Tags.length > 0 ? (
-                <div className='space-y-2'>
-                  {config.UserConfig.Tags.map(tag => (
-                    <label
-                      key={tag.name}
-                      className='flex items-center p-2 hover:bg-gray-100 dark:hover:bg-white/[0.09] rounded-md cursor-pointer transition-colors'
-                    >
-                      <input
-                        type="checkbox"
-                        checked={config.SiteConfig.DefaultUserTags?.includes(tag.name) || false}
-                        onChange={async (e) => {
-                          const isChecked = e.target.checked;
+                <div className='flex flex-wrap gap-2'>
+                  {config.UserConfig.Tags.map((tag) => {
+                    const checked = config.SiteConfig.DefaultUserTags?.includes(tag.name) || false;
+                    return (
+                      <button
+                        key={tag.name}
+                        type='button'
+                        onClick={async () => {
+                          const isChecked = !checked;
                           const tagName = tag.name;
 
                           await withLoading('toggleDefaultTag', async () => {
@@ -1311,7 +1323,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               const currentTags = config.SiteConfig.DefaultUserTags || [];
                               const newTags = isChecked
                                 ? [...currentTags, tagName]
-                                : currentTags.filter(t => t !== tagName);
+                                : currentTags.filter((t) => t !== tagName);
 
                               const response = await fetch('/api/admin/config', {
                                 method: 'POST',
@@ -1320,9 +1332,9 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                                   ...config,
                                   SiteConfig: {
                                     ...config.SiteConfig,
-                                    DefaultUserTags: newTags.length > 0 ? newTags : undefined
-                                  }
-                                })
+                                    DefaultUserTags: newTags.length > 0 ? newTags : undefined,
+                                  },
+                                }),
                               });
 
                               if (response.ok) {
@@ -1333,7 +1345,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                                   message: isChecked
                                     ? `已添加默认分组：${tagName}`
                                     : `已移除默认分组：${tagName}`,
-                                  timer: 2000
+                                  timer: 2000,
                                 });
                               } else {
                                 throw new Error('更新失败');
@@ -1342,34 +1354,28 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                               showAlert({
                                 type: 'error',
                                 title: '更新失败',
-                                message: err instanceof Error ? err.message : '未知错误'
+                                message: err instanceof Error ? err.message : '未知错误',
                               });
                             }
                           });
                         }}
-                        className='h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
-                      />
-                      <span className='ml-3 text-sm font-medium text-gray-900 dark:text-gray-100'>
-                        {tag.name}
-                      </span>
-                      <span className='ml-2 text-xs text-gray-500 dark:text-gray-400'>
-                        ({tag.enabledApis.length} 个源
-                        {tag.showAdultContent !== undefined && (tag.showAdultContent ? ', 包含成人内容' : ', 过滤成人内容')})
-                      </span>
-                    </label>
-                  ))}
+                        className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors inline-flex items-center gap-1.5 ${
+                          checked
+                            ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-950'
+                            : 'bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/75 border border-black/[0.06] dark:border-white/[0.07] hover:bg-black/[0.08] dark:hover:bg-white/[0.1]'
+                        }`}
+                      >
+                        <span>{tag.name}</span>
+                        <span className={checked ? 'opacity-70' : 'text-gray-400 dark:text-white/40'}>
+                          {tag.enabledApis.length} 源
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               ) : (
-                <div className='text-sm text-gray-500 dark:text-gray-400 italic'>
-                  暂无可用的用户组，请先在下方"用户组管理"中创建用户组
-                </div>
-              )}
-
-              {config.SiteConfig.DefaultUserTags && config.SiteConfig.DefaultUserTags.length > 0 && (
-                <div className='mt-3 p-2 bg-blue-50 dark:bg-white/[0.03] rounded-md border border-blue-200 dark:border-white/[0.08]'>
-                  <div className='text-xs text-blue-700 dark:text-white/75'>
-                    已选择 {config.SiteConfig.DefaultUserTags.length} 个默认分组，新用户将获得这些分组的权限并集
-                  </div>
+                <div className='text-xs text-gray-400 dark:text-white/40'>
+                  暂无用户组，可在下方「用户组管理」中创建
                 </div>
               )}
             </div>
@@ -1377,30 +1383,14 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
         </div>
       )}
 
-      {/* 用户统计 */}
-      <div>
-        <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
-          用户统计
-        </h4>
-        <div className='p-4 bg-black/[0.02] dark:bg-white/[0.03] rounded-xl border border-black/[0.06] dark:border-white/[0.08]'>
-          <div className='text-2xl font-bold text-green-800 dark:text-green-300'>
-            {config.UserConfig.Users.length}
-          </div>
-          <div className='text-sm text-green-600 dark:text-green-400'>
-            总用户数
-          </div>
-        </div>
-      </div>
-
-
-
       {/* 用户组管理 */}
-      <div>
-        <div className='flex items-center justify-between mb-3'>
-          <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300'>
+      <div className='space-y-2.5'>
+        <div className='flex items-center justify-between px-1'>
+          <h4 className='text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-white/45'>
             用户组管理
           </h4>
           <button
+            type='button'
             onClick={() => {
               setShowAddUserGroupForm(!showAddUserGroupForm);
               if (showEditUserGroupForm) {
@@ -1408,48 +1398,43 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 setEditingUserGroup(null);
               }
             }}
-            className={showAddUserGroupForm ? buttonStyles.secondary : buttonStyles.primary}
+            className={buttonStyles.secondary}
           >
             {showAddUserGroupForm ? '取消' : '添加用户组'}
           </button>
         </div>
 
-        {/* 用户组列表 */}
-        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[20rem] overflow-y-auto overflow-x-auto relative'>
-          <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
-            <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
+        <div className='rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] max-h-[20rem] overflow-y-auto overflow-x-auto'>
+          <table className='min-w-full divide-y divide-black/[0.05] dark:divide-white/[0.06]'>
+            <thead className='bg-black/[0.02] dark:bg-[#111216] sticky top-0 z-10'>
               <tr>
-                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+                <th className='px-4 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   用户组名称
                 </th>
-                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+                <th className='px-4 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   可用视频源
                 </th>
-                <th className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+                <th className='px-4 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   操作
                 </th>
               </tr>
             </thead>
-            <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
+            <tbody className='divide-y divide-black/[0.05] dark:divide-white/[0.06]'>
               {userGroups.map((group) => (
-                <tr key={group.name} className='hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors'>
-                  <td className='px-3 py-2.5 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100'>
+                <tr key={group.name} className='hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors'>
+                  <td className='px-4 py-2.5 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white'>
                     {group.name}
                   </td>
-                  <td className='px-3 py-2.5 whitespace-nowrap'>
-                    <div className='flex items-center space-x-2'>
-                      <span className='text-sm text-gray-900 dark:text-gray-100'>
-                        {group.enabledApis && group.enabledApis.length > 0
-                          ? `${group.enabledApis.length} 个源`
-                          : '无限制'}
-                      </span>
-                    </div>
+                  <td className='px-4 py-2.5 whitespace-nowrap text-xs text-gray-600 dark:text-white/65'>
+                    {group.enabledApis && group.enabledApis.length > 0
+                      ? `${group.enabledApis.length} 个源`
+                      : '无限制'}
                   </td>
-                  <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
+                  <td className='px-4 py-2.5 whitespace-nowrap text-right space-x-1.5'>
                     <button
                       onClick={() => handleStartEditUserGroup(group)}
                       disabled={isLoading(`userGroup_edit_${group.name}`)}
-                      className={`${buttonStyles.roundedPrimary} ${isLoading(`userGroup_edit_${group.name}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
+                      className={`${buttonStyles.roundedSecondary} ${isLoading(`userGroup_edit_${group.name}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       编辑
                     </button>
@@ -1464,19 +1449,8 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               ))}
               {userGroups.length === 0 && (
                 <tr>
-                  <td colSpan={3} className='px-6 py-12'>
-                    <div className='flex flex-col items-center justify-center'>
-                      <div className='relative mb-4'>
-                        <div className='w-16 h-16 bg-linear-to-br from-blue-100 to-indigo-200 dark:from-blue-900/40 dark:to-indigo-900/40 rounded-2xl flex items-center justify-center shadow-lg'>
-                          <svg className='w-8 h-8 text-blue-500 dark:text-sky-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'></path>
-                          </svg>
-                        </div>
-                        <div className='absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-ping'></div>
-                      </div>
-                      <p className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'>暂无用户组</p>
-                      <p className='text-xs text-gray-500 dark:text-gray-400'>请添加用户组来管理用户权限</p>
-                    </div>
+                  <td colSpan={3} className='px-4 py-8 text-center text-xs sm:text-sm text-gray-400 dark:text-white/40'>
+                    暂无用户组，点击右上角「添加用户组」创建
                   </td>
                 </tr>
               )}
@@ -1486,17 +1460,16 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
       </div>
 
       {/* 用户列表 */}
-      <div>
-        <div className='flex items-center justify-between mb-3'>
-          <div className='flex items-center space-x-3'>
-            <h4 className='text-sm font-medium text-gray-700 dark:text-gray-300'>
+      <div className='space-y-3'>
+        <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1'>
+          <div className='flex flex-wrap items-center gap-2'>
+            <h4 className='text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-white/45 mr-1'>
               用户列表
             </h4>
-            {/* 用户组筛选下拉框 */}
             <select
               value={filterUserGroup}
               onChange={(e) => setFilterUserGroup(e.target.value)}
-              className='px-3 py-1.5 text-sm border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+              className='px-3 py-1.5 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#16181e] text-gray-800 dark:text-white/85 focus:outline-none focus:border-sky-400/70'
             >
               <option value='all'>全部用户</option>
               <option value='none'>无用户组</option>
@@ -1506,32 +1479,27 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 </option>
               ))}
             </select>
-            {/* 用户名搜索框 */}
             <input
               type='search'
               aria-label='搜索用户名'
               value={filterUsername}
               onChange={(e) => setFilterUsername(e.target.value)}
               placeholder='搜索用户名...'
-              className='px-3 py-1.5 text-sm border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent w-44'
+              className='px-3 py-1.5 text-xs rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/35 focus:outline-none focus:border-sky-400/70 w-40 sm:w-48'
             />
           </div>
-          <div className='flex items-center space-x-2'>
-            {/* 批量操作按钮 */}
+          <div className='flex items-center gap-2'>
             {selectedUsers.size > 0 && (
               <>
-                <div className='flex items-center space-x-3'>
-                  <span className='text-sm text-gray-600 dark:text-gray-400'>
-                    已选择 {selectedUsers.size} 个用户
-                  </span>
-                  <button
-                    onClick={() => setShowBatchUserGroupModal(true)}
-                    className={buttonStyles.primary}
-                  >
-                    批量设置用户组
-                  </button>
-                </div>
-                <div className='w-px h-6 bg-gray-300 dark:bg-gray-600'></div>
+                <span className='text-xs text-gray-500 dark:text-white/50 tabular-nums'>
+                  已选 {selectedUsers.size} 人
+                </span>
+                <button
+                  onClick={() => setShowBatchUserGroupModal(true)}
+                  className={buttonStyles.secondary}
+                >
+                  批量设组
+                </button>
               </>
             )}
             <button
@@ -1542,7 +1510,7 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   setChangePasswordUser({ username: '', password: '' });
                 }
               }}
-              className={showAddUserForm ? buttonStyles.secondary : buttonStyles.success}
+              className={showAddUserForm ? buttonStyles.secondary : buttonStyles.primary}
             >
               {showAddUserForm ? '取消' : '添加用户'}
             </button>
@@ -1551,77 +1519,63 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
 
         {/* 添加用户表单 */}
         {showAddUserForm && (
-          <div className='mb-4 p-4 bg-gray-50 dark:bg-[#0b0c10] rounded-lg border border-gray-200 dark:border-white/[0.08]'>
-            <div className='space-y-4'>
-              <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-                <input
-                  type='text'
-                  placeholder='用户名'
-                  value={newUser.username}
-                  onChange={(e) =>
-                    setNewUser((prev) => ({ ...prev, username: e.target.value }))
-                  }
-                  className='px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
-                />
-                <input
-                  type='password'
-                  placeholder='密码'
-                  value={newUser.password}
-                  onChange={(e) =>
-                    setNewUser((prev) => ({ ...prev, password: e.target.value }))
-                  }
-                  className='px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
-                />
-              </div>
-              <div>
-                <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
-                  用户组（可选）
-                </label>
-                <select
-                  value={newUser.userGroup}
-                  onChange={(e) =>
-                    setNewUser((prev) => ({ ...prev, userGroup: e.target.value }))
-                  }
-                  className='w-full px-3 py-2 border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.05] text-gray-900 dark:text-white focus:ring-2 focus:ring-sky-500/40 focus:outline-none'
-                >
-                  <option value=''>无用户组（无限制）</option>
-                  {userGroups.map((group) => (
-                    <option key={group.name} value={group.name}>
-                      {group.name} ({group.enabledApis && group.enabledApis.length > 0 ? `${group.enabledApis.length} 个源` : '无限制'})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className='flex justify-end'>
-                <button
-                  onClick={handleAddUser}
-                  disabled={!newUser.username || !newUser.password || isLoading('addUser')}
-                  className={!newUser.username || !newUser.password || isLoading('addUser') ? buttonStyles.disabled : buttonStyles.success}
-                >
-                  {isLoading('addUser') ? '添加中...' : '添加'}
-                </button>
-              </div>
+          <div className='p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] space-y-3'>
+            <div className='grid grid-cols-1 sm:grid-cols-3 gap-3'>
+              <input
+                type='text'
+                placeholder='用户名'
+                value={newUser.username}
+                onChange={(e) =>
+                  setNewUser((prev) => ({ ...prev, username: e.target.value }))
+                }
+                className='px-3.5 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
+              />
+              <input
+                type='password'
+                placeholder='密码'
+                value={newUser.password}
+                onChange={(e) =>
+                  setNewUser((prev) => ({ ...prev, password: e.target.value }))
+                }
+                className='px-3.5 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
+              />
+              <select
+                value={newUser.userGroup}
+                onChange={(e) =>
+                  setNewUser((prev) => ({ ...prev, userGroup: e.target.value }))
+                }
+                className='px-3.5 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-[#16181e] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
+              >
+                <option value=''>无用户组（无限制）</option>
+                {userGroups.map((group) => (
+                  <option key={group.name} value={group.name}>
+                    {group.name} ({group.enabledApis && group.enabledApis.length > 0 ? `${group.enabledApis.length} 个源` : '无限制'})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className='flex justify-end'>
+              <button
+                onClick={handleAddUser}
+                disabled={!newUser.username || !newUser.password || isLoading('addUser')}
+                className={!newUser.username || !newUser.password || isLoading('addUser') ? buttonStyles.disabled : buttonStyles.primary}
+              >
+                {isLoading('addUser') ? '添加中...' : '确认添加'}
+              </button>
             </div>
           </div>
         )}
 
         {/* 修改密码表单 */}
         {showChangePasswordForm && (
-          <div className='mb-4 p-4 bg-blue-50 dark:bg-white/[0.03] rounded-lg border border-blue-200 dark:border-blue-700'>
-            <h5 className='text-sm font-medium text-blue-800 dark:text-white/75 mb-3'>
-              修改用户密码
-            </h5>
-            <div className='flex flex-col sm:flex-row gap-4 sm:gap-3'>
-              <input
-                type='text'
-                placeholder='用户名'
-                value={changePasswordUser.username}
-                disabled
-                className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-gray-100 dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 cursor-not-allowed'
-              />
+          <div className='p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] space-y-3'>
+            <div className='text-xs font-medium text-gray-700 dark:text-white/75'>
+              修改用户密码 · {changePasswordUser.username}
+            </div>
+            <div className='flex flex-col sm:flex-row gap-2.5'>
               <input
                 type='password'
-                placeholder='新密码'
+                placeholder='输入新密码'
                 value={changePasswordUser.password}
                 onChange={(e) =>
                   setChangePasswordUser((prev) => ({
@@ -1629,21 +1583,21 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                     password: e.target.value,
                   }))
                 }
-                className='flex-1 px-3 py-2 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
+                className='flex-1 px-3.5 py-2 text-sm border border-black/[0.08] dark:border-white/[0.1] rounded-xl bg-white dark:bg-white/[0.04] text-gray-900 dark:text-white focus:outline-none focus:border-sky-400/70'
               />
               <button
                 onClick={handleChangePassword}
                 disabled={!changePasswordUser.password || isLoading(`changePassword_${changePasswordUser.username}`)}
-                className={`w-full sm:w-auto ${!changePasswordUser.password || isLoading(`changePassword_${changePasswordUser.username}`) ? buttonStyles.disabled : buttonStyles.primary}`}
+                className={!changePasswordUser.password || isLoading(`changePassword_${changePasswordUser.username}`) ? buttonStyles.disabled : buttonStyles.primary}
               >
-                {isLoading(`changePassword_${changePasswordUser.username}`) ? '修改中...' : '修改密码'}
+                {isLoading(`changePassword_${changePasswordUser.username}`) ? '修改中...' : '保存密码'}
               </button>
               <button
                 onClick={() => {
                   setShowChangePasswordForm(false);
                   setChangePasswordUser({ username: '', password: '' });
                 }}
-                className={`w-full sm:w-auto ${buttonStyles.secondary}`}
+                className={buttonStyles.secondary}
               >
                 取消
               </button>
@@ -1651,20 +1605,18 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
           </div>
         )}
 
-        {/* 用户列表 */}
-        <div className='border border-gray-200 dark:border-white/[0.08] rounded-lg max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table="user-list">
-          <table className='min-w-full divide-y divide-gray-200 dark:divide-white/[0.06]'>
-            <thead className='bg-gray-50 dark:bg-[#0b0c10] sticky top-0 z-10'>
+        {/* 用户列表表格 */}
+        <div className='rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] max-h-[28rem] overflow-y-auto overflow-x-auto relative' data-table='user-list'>
+          <table className='min-w-full divide-y divide-black/[0.05] dark:divide-white/[0.06]'>
+            <thead className='bg-black/[0.02] dark:bg-[#111216] sticky top-0 z-10'>
               <tr>
-                <th className='w-4' />
-                <th className='w-10 px-1 py-3 text-center'>
+                <th className='w-10 px-3 py-2.5 text-center'>
                   {(() => {
-                    // 检查是否有权限操作任何用户
-                    const hasAnyPermission = config?.UserConfig?.Users?.some(user =>
-                    (role === 'owner' ||
-                      (role === 'admin' &&
-                        (user.role === 'user' ||
-                          user.username === currentUsername)))
+                    const hasAnyPermission = config?.UserConfig?.Users?.some(
+                      (user) =>
+                        role === 'owner' ||
+                        (role === 'admin' &&
+                          (user.role === 'user' || user.username === currentUsername))
                     );
 
                     return hasAnyPermission ? (
@@ -1672,58 +1624,36 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                         type='checkbox'
                         checked={selectAllUsers}
                         onChange={(e) => handleSelectAllUsers(e.target.checked)}
-                        className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
+                        className='w-4 h-4 accent-sky-500 rounded border-black/20 dark:border-white/20'
                       />
                     ) : (
                       <div className='w-4 h-4' />
                     );
                   })()}
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   用户名
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   角色
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   状态
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   用户组
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   采集源权限
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-left text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   TVBox Token
                 </th>
-                <th
-                  scope='col'
-                  className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider'
-                >
+                <th className='px-3 py-2.5 text-right text-xs whitespace-nowrap font-medium text-gray-500 dark:text-white/50'>
                   操作
                 </th>
               </tr>
             </thead>
-            {/* 按规则排序用户：自己 -> 站长(若非自己) -> 管理员 -> 其他 */}
             {(() => {
               const sortedUsers = [...config.UserConfig.Users]
                 .sort((a, b) => {
@@ -1737,76 +1667,72 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   return priority(a) - priority(b);
                 })
                 .filter((user) => {
-                  // 用户名搜索过滤
                   if (filterUsername.trim()) {
                     if (!user.username.toLowerCase().includes(filterUsername.trim().toLowerCase())) {
                       return false;
                     }
                   }
-                  // 根据选择的用户组筛选用户
                   if (filterUserGroup === 'all') {
-                    return true; // 显示所有用户
+                    return true;
                   } else if (filterUserGroup === 'none') {
-                    return !user.tags || user.tags.length === 0; // 显示无用户组的用户
+                    return !user.tags || user.tags.length === 0;
                   } else {
-                    return user.tags && user.tags.includes(filterUserGroup); // 显示包含指定用户组的用户
+                    return user.tags && user.tags.includes(filterUserGroup);
                   }
                 });
               return (
-                <tbody className='divide-y divide-gray-200 dark:divide-white/[0.06]'>
+                <tbody className='divide-y divide-black/[0.05] dark:divide-white/[0.06]'>
                   {sortedUsers.map((user) => {
-                    // 修改密码权限：站长可修改管理员和普通用户密码，管理员可修改普通用户和自己的密码，但任何人都不能修改站长密码
                     const canChangePassword =
-                      user.role !== 'owner' && // 不能修改站长密码
-                      (role === 'owner' || // 站长可以修改管理员和普通用户密码
+                      user.role !== 'owner' &&
+                      (role === 'owner' ||
                         (role === 'admin' &&
-                          (user.role === 'user' ||
-                            user.username === currentUsername))); // 管理员可以修改普通用户和自己的密码
+                          (user.role === 'user' || user.username === currentUsername)));
 
-                    // 删除用户权限：站长可删除除自己外的所有用户，管理员仅可删除普通用户
                     const canDeleteUser =
                       user.username !== currentUsername &&
-                      (role === 'owner' || // 站长可以删除除自己外的所有用户
-                        (role === 'admin' && user.role === 'user')); // 管理员仅可删除普通用户
+                      (role === 'owner' || (role === 'admin' && user.role === 'user'));
 
-                    // 其他操作权限：不能操作自己，站长可操作所有用户，管理员可操作普通用户
                     const canOperate =
                       user.username !== currentUsername &&
-                      (role === 'owner' ||
-                        (role === 'admin' && user.role === 'user'));
+                      (role === 'owner' || (role === 'admin' && user.role === 'user'));
+
+                    const canConfigure =
+                      role === 'owner' ||
+                      (role === 'admin' &&
+                        (user.role === 'user' || user.username === currentUsername));
+
                     return (
                       <tr
                         key={user.username}
-                        className='hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors'
+                        className='hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors'
                       >
-                        <td className='w-4' />
-                        <td className='w-10 px-1 py-3 text-center'>
-                          {(role === 'owner' ||
-                            (role === 'admin' &&
-                              (user.role === 'user' ||
-                                user.username === currentUsername))) ? (
+                        <td className='w-10 px-3 py-2.5 text-center'>
+                          {canConfigure ? (
                             <input
                               type='checkbox'
                               checked={selectedUsers.has(user.username)}
                               onChange={(e) => handleSelectUser(user.username, e.target.checked)}
-                              className='w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-white/[0.06] dark:border-white/[0.1]'
+                              className='w-4 h-4 accent-sky-500 rounded border-black/20 dark:border-white/20'
                             />
                           ) : (
                             <div className='w-4 h-4' />
                           )}
                         </td>
-                        <td className='px-3 py-2.5 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100'>
+                        <td className='px-3 py-2.5 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white'>
                           {user.username}
                         </td>
                         <td className='px-3 py-2.5 whitespace-nowrap'>
-                          <span
-                            className={`px-2 py-1 text-xs rounded-full ${user.role === 'owner'
-                              ? 'bg-yellow-100 dark:bg-white/[0.03] text-yellow-800 dark:text-white/70'
-                              : user.role === 'admin'
-                                ? 'bg-purple-100 dark:bg-white/[0.03] text-purple-800 dark:text-white/75'
-                                : 'bg-gray-100 dark:bg-white/[0.06] text-gray-700 dark:text-gray-300'
+                          <span className='inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/75'>
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                user.role === 'owner'
+                                  ? 'bg-amber-500'
+                                  : user.role === 'admin'
+                                    ? 'bg-sky-500'
+                                    : 'bg-gray-400 dark:bg-white/35'
                               }`}
-                          >
+                            />
                             {user.role === 'owner'
                               ? '站长'
                               : user.role === 'admin'
@@ -1815,132 +1741,102 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                           </span>
                         </td>
                         <td className='px-3 py-2.5 whitespace-nowrap'>
-                          <span
-                            className={`px-2 py-1 text-xs rounded-full ${!user.banned
-                              ? 'bg-green-100 dark:bg-white/[0.03] text-green-800 dark:text-green-300'
-                              : 'bg-red-100 dark:bg-red-900/20 text-red-800 dark:text-red-300'
+                          <span className='inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-gray-700 dark:text-white/75'>
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                !user.banned ? 'bg-emerald-500' : 'bg-rose-500'
                               }`}
-                          >
+                            />
                             {!user.banned ? '正常' : '已封禁'}
                           </span>
                         </td>
                         <td className='px-3 py-2.5 whitespace-nowrap'>
-                          <div className='flex items-center space-x-2'>
-                            <span className='text-sm text-gray-900 dark:text-gray-100'>
-                              {user.tags && user.tags.length > 0
-                                ? user.tags.join(', ')
-                                : '无用户组'}
+                          <div className='flex items-center gap-2'>
+                            <span className='text-xs text-gray-600 dark:text-white/70'>
+                              {user.tags && user.tags.length > 0 ? user.tags.join(', ') : '无'}
                             </span>
-                            {/* 配置用户组按钮 */}
-                            {(role === 'owner' ||
-                              (role === 'admin' &&
-                                (user.role === 'user' ||
-                                  user.username === currentUsername))) && (
-                                <button
-                                  onClick={() => handleConfigureUserGroup(user)}
-                                  className={buttonStyles.roundedPrimary}
-                                >
-                                  配置
-                                </button>
-                              )}
+                            {canConfigure && (
+                              <button
+                                onClick={() => handleConfigureUserGroup(user)}
+                                className={buttonStyles.roundedSecondary}
+                              >
+                                配置
+                              </button>
+                            )}
                           </div>
                         </td>
                         <td className='px-3 py-2.5 whitespace-nowrap'>
-                          <div className='flex items-center space-x-2'>
-                            <span className='text-sm text-gray-900 dark:text-gray-100'>
+                          <div className='flex items-center gap-2'>
+                            <span className='text-xs text-gray-600 dark:text-white/70'>
                               {(() => {
-                                // 计算用户的有效 API 权限
                                 const userApis = user.enabledApis || [];
                                 const tagApis: string[] = [];
-
-                                // 从用户组获取 API 权限
                                 if (user.tags && user.tags.length > 0) {
-                                  user.tags.forEach(tagName => {
-                                    const tag = config.UserConfig.Tags?.find(t => t.name === tagName);
+                                  user.tags.forEach((tagName) => {
+                                    const tag = config.UserConfig.Tags?.find((t) => t.name === tagName);
                                     if (tag && tag.enabledApis) {
                                       tagApis.push(...tag.enabledApis);
                                     }
                                   });
                                 }
-
-                                // 合并去重
                                 const allApis = [...new Set([...userApis, ...tagApis])];
-
-                                if (allApis.length > 0) {
-                                  return `${allApis.length} 个源`;
-                                }
-                                return '无限制';
+                                return allApis.length > 0 ? `${allApis.length} 个源` : '无限制';
                               })()}
                             </span>
-                            {/* 配置采集源权限按钮 */}
-                            {(role === 'owner' ||
-                              (role === 'admin' &&
-                                (user.role === 'user' ||
-                                  user.username === currentUsername))) && (
-                                <button
-                                  onClick={() => handleConfigureUserApis(user)}
-                                  className={buttonStyles.roundedPrimary}
-                                >
-                                  配置
-                                </button>
-                              )}
+                            {canConfigure && (
+                              <button
+                                onClick={() => handleConfigureUserApis(user)}
+                                className={buttonStyles.roundedSecondary}
+                              >
+                                配置
+                              </button>
+                            )}
                           </div>
                         </td>
-                        {/* TVBox Token 列 */}
                         <td className='px-3 py-2.5 whitespace-nowrap'>
-                          <div className='flex items-center space-x-2'>
+                          <div className='flex items-center gap-2'>
                             <TVBoxTokenCell tvboxToken={user.tvboxToken} />
-                            {/* 配置 TVBox Token 按钮 */}
-                            {(role === 'owner' ||
-                              (role === 'admin' &&
-                                (user.role === 'user' ||
-                                  user.username === currentUsername))) && (
-                                <button
-                                  onClick={() => {
-                                    setTVBoxTokenUser({
-                                      username: user.username,
-                                      tvboxToken: user.tvboxToken,
-                                      tvboxEnabledSources: user.tvboxEnabledSources
-                                    });
-                                    setSelectedTVBoxSources(user.tvboxEnabledSources || []);
-                                    setShowTVBoxTokenModal(true);
-                                  }}
-                                  className={buttonStyles.roundedPrimary}
-                                >
-                                  配置
-                                </button>
-                              )}
+                            {canConfigure && (
+                              <button
+                                onClick={() => {
+                                  setTVBoxTokenUser({
+                                    username: user.username,
+                                    tvboxToken: user.tvboxToken,
+                                    tvboxEnabledSources: user.tvboxEnabledSources,
+                                  });
+                                  setSelectedTVBoxSources(user.tvboxEnabledSources || []);
+                                  setShowTVBoxTokenModal(true);
+                                }}
+                                className={buttonStyles.roundedSecondary}
+                              >
+                                配置
+                              </button>
+                            )}
                           </div>
                         </td>
-                        <td className='px-3 py-2.5 whitespace-nowrap text-right text-sm font-medium space-x-2'>
-                          {/* 修改密码按钮 */}
+                        <td className='px-3 py-2.5 whitespace-nowrap text-right space-x-1.5'>
                           {canChangePassword && (
                             <button
-                              onClick={() =>
-                                handleShowChangePasswordForm(user.username)
-                              }
-                              className={buttonStyles.roundedPrimary}
+                              onClick={() => handleShowChangePasswordForm(user.username)}
+                              className={buttonStyles.roundedSecondary}
                             >
-                              修改密码
+                              改密
                             </button>
                           )}
                           {canOperate && (
                             <>
-                              {/* 其他操作按钮 */}
                               {user.role === 'user' && (
                                 <button
                                   onClick={() => handleSetAdmin(user.username)}
                                   disabled={isLoading(`setAdmin_${user.username}`)}
-                                  className={`${buttonStyles.roundedPurple} ${isLoading(`setAdmin_${user.username}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                  className={`${buttonStyles.roundedSecondary} ${isLoading(`setAdmin_${user.username}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
                                   设为管理
                                 </button>
                               )}
                               {user.role === 'admin' && (
                                 <button
-                                  onClick={() =>
-                                    handleRemoveAdmin(user.username)
-                                  }
+                                  onClick={() => handleRemoveAdmin(user.username)}
                                   disabled={isLoading(`removeAdmin_${user.username}`)}
                                   className={`${buttonStyles.roundedSecondary} ${isLoading(`removeAdmin_${user.username}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
                                 >
@@ -1958,24 +1854,21 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                                   </button>
                                 ) : (
                                   <button
-                                    onClick={() =>
-                                      handleUnbanUser(user.username)
-                                    }
+                                    onClick={() => handleUnbanUser(user.username)}
                                     disabled={isLoading(`unbanUser_${user.username}`)}
-                                    className={`${buttonStyles.roundedSuccess} ${isLoading(`unbanUser_${user.username}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
+                                    className={`${buttonStyles.roundedSecondary} ${isLoading(`unbanUser_${user.username}`) ? 'opacity-50 cursor-not-allowed' : ''}`}
                                   >
                                     解封
                                   </button>
                                 ))}
                             </>
                           )}
-                          {/* 删除用户按钮 - 放在最后，使用更明显的红色样式 */}
                           {canDeleteUser && (
                             <button
                               onClick={() => handleDeleteUser(user.username)}
                               className={buttonStyles.roundedDanger}
                             >
-                              删除用户
+                              删除
                             </button>
                           )}
                         </td>
@@ -2096,29 +1989,32 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
               </div>
 
               {/* 成人内容控制 */}
-              <div className='mb-6 p-4 bg-linear-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 rounded-lg border border-red-200 dark:border-red-800'>
-                <label className='flex items-center justify-between cursor-pointer'>
+              <div className='mb-6 p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+                <div className='flex items-center justify-between gap-4'>
                   <div className='flex-1'>
-                    <div className='flex items-center space-x-2'>
-                      <span className='text-base font-medium text-gray-900 dark:text-gray-100'>
-                        显示成人内容
-                      </span>
-                      <span className='text-lg'>🔞</span>
+                    <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                      显示成人内容
                     </div>
-                    <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
-                      允许此用户查看被标记为成人资源的视频源（需要同时启用站点级别和用户组级别的成人内容开关，优先级：用户 &gt; 用户组 &gt; 全局）
+                    <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                      允许此用户查看被标记为成人资源的视频源（需同时启用站点与用户组开关，优先级：用户 &gt; 用户组 &gt; 全局）
                     </p>
                   </div>
-                  <div className='relative inline-block ml-4'>
-                    <input
-                      type='checkbox'
-                      checked={selectedShowAdultContent}
-                      onChange={(e) => setSelectedShowAdultContent(e.target.checked)}
-                      className='sr-only peer'
+                  <button
+                    type='button'
+                    role='switch'
+                    aria-checked={selectedShowAdultContent}
+                    onClick={() => setSelectedShowAdultContent(!selectedShowAdultContent)}
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                      selectedShowAdultContent ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                        selectedShowAdultContent ? 'translate-x-5' : 'translate-x-0.5'
+                      }`}
                     />
-                    <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-white/[0.06] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-white/[0.1] peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
-                  </div>
-                </label>
+                  </button>
+                </div>
               </div>
 
               {/* 操作按钮 */}
@@ -2231,42 +2127,38 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </div>
 
                   {/* 特殊功能权限 */}
-                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-white/[0.08]">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <div className='mt-6 pt-5 border-t border-black/[0.06] dark:border-white/[0.07]'>
+                    <label className='block text-xs font-medium text-gray-600 dark:text-white/60 mb-2.5'>
                       特殊功能权限
                     </label>
-                    <div className="space-y-3">
-                      {/* AI推荐功能 */}
-                      <label className="flex items-center space-x-3 p-3 border border-orange-200 dark:border-orange-700 rounded-lg bg-orange-50 dark:bg-orange-900/10 hover:bg-orange-100 dark:hover:bg-orange-900/20 cursor-pointer transition-colors">
-                        <input
-                          type="checkbox"
-                          checked={newUserGroup.enabledApis.includes('ai-recommend')}
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setNewUserGroup(prev => ({
-                                ...prev,
-                                enabledApis: [...prev.enabledApis, 'ai-recommend']
-                              }));
-                            } else {
-                              setNewUserGroup(prev => ({
-                                ...prev,
-                                enabledApis: prev.enabledApis.filter(api => api !== 'ai-recommend')
-                              }));
-                            }
-                          }}
-                          className="rounded border-orange-300 text-orange-600 focus:ring-orange-500 dark:border-orange-600 dark:bg-orange-700"
-                        />
-                        <div className="flex-1">
-                          <div className="text-sm font-medium text-orange-900 dark:text-orange-100">
-                            🤖 AI推荐功能
-                          </div>
-                          <div className="text-xs text-orange-700 dark:text-orange-300">
-                            智能推荐影视内容 (消耗OpenAI API费用)
-                          </div>
+                    <label className='flex items-center space-x-3 p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] cursor-pointer transition-colors'>
+                      <input
+                        type='checkbox'
+                        checked={newUserGroup.enabledApis.includes('ai-recommend')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setNewUserGroup((prev) => ({
+                              ...prev,
+                              enabledApis: [...prev.enabledApis, 'ai-recommend'],
+                            }));
+                          } else {
+                            setNewUserGroup((prev) => ({
+                              ...prev,
+                              enabledApis: prev.enabledApis.filter((api) => api !== 'ai-recommend'),
+                            }));
+                          }
+                        }}
+                        className='w-4 h-4 accent-sky-500 rounded border-black/20 dark:border-white/20'
+                      />
+                      <div className='flex-1'>
+                        <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                          AI 推荐功能
                         </div>
-                      </label>
-
-                    </div>
+                        <div className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                          智能推荐影视内容（消耗 OpenAI 兼容 API 额度）
+                        </div>
+                      </div>
+                    </label>
                   </div>
 
                   {/* 快速操作按钮 */}
@@ -2291,34 +2183,37 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 </div>
 
                 {/* 成人内容控制 */}
-                <div className='p-4 bg-linear-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 rounded-lg border border-red-200 dark:border-red-800'>
-                  <label className='flex items-center justify-between cursor-pointer'>
+                <div className='p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+                  <div className='flex items-center justify-between gap-4'>
                     <div className='flex-1'>
-                      <div className='flex items-center space-x-2'>
-                        <span className='text-base font-medium text-gray-900 dark:text-gray-100'>
-                          显示成人内容
-                        </span>
-                        <span className='text-lg'>🔞</span>
+                      <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                        显示成人内容
                       </div>
-                      <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
-                        允许此用户组查看被标记为成人资源的视频源（需要同时启用站点级别的成人内容开关）
+                      <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                        允许此用户组查看被标记为成人资源的视频源（需同时启用站点级别的成人内容开关）
                       </p>
                     </div>
-                    <div className='relative inline-block ml-4'>
-                      <input
-                        type='checkbox'
-                        checked={newUserGroup.showAdultContent}
-                        onChange={(e) =>
-                          setNewUserGroup((prev) => ({
-                            ...prev,
-                            showAdultContent: e.target.checked,
-                          }))
-                        }
-                        className='sr-only peer'
+                    <button
+                      type='button'
+                      role='switch'
+                      aria-checked={newUserGroup.showAdultContent}
+                      onClick={() =>
+                        setNewUserGroup((prev) => ({
+                          ...prev,
+                          showAdultContent: !prev.showAdultContent,
+                        }))
+                      }
+                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                        newUserGroup.showAdultContent ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                      }`}
+                    >
+                      <span
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                          newUserGroup.showAdultContent ? 'translate-x-5' : 'translate-x-0.5'
+                        }`}
                       />
-                      <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-white/[0.06] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-white/[0.1] peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
-                    </div>
-                  </label>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 操作按钮 */}
@@ -2414,42 +2309,43 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                   </div>
 
                   {/* 特殊功能权限 */}
-                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-white/[0.08]">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <div className='mt-6 pt-5 border-t border-black/[0.06] dark:border-white/[0.07]'>
+                    <label className='block text-xs font-medium text-gray-600 dark:text-white/60 mb-2.5'>
                       特殊功能权限
                     </label>
-                    <div className="space-y-3">
-                      {/* AI推荐功能 */}
-                      <label className="flex items-center space-x-3 p-3 border border-orange-200 dark:border-orange-700 rounded-lg bg-orange-50 dark:bg-orange-900/10 hover:bg-orange-100 dark:hover:bg-orange-900/20 cursor-pointer transition-colors">
-                        <input
-                          type="checkbox"
-                          checked={editingUserGroup.enabledApis.includes('ai-recommend')}
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setEditingUserGroup(prev => prev ? {
-                                ...prev,
-                                enabledApis: [...prev.enabledApis, 'ai-recommend']
-                              } : null);
-                            } else {
-                              setEditingUserGroup(prev => prev ? {
-                                ...prev,
-                                enabledApis: prev.enabledApis.filter(api => api !== 'ai-recommend')
-                              } : null);
-                            }
-                          }}
-                          className="rounded border-orange-300 text-orange-600 focus:ring-orange-500 dark:border-orange-600 dark:bg-orange-700"
-                        />
-                        <div className="flex-1">
-                          <div className="text-sm font-medium text-orange-900 dark:text-orange-100">
-                            🤖 AI推荐功能
-                          </div>
-                          <div className="text-xs text-orange-700 dark:text-orange-300">
-                            智能推荐影视内容 (消耗OpenAI API费用)
-                          </div>
+                    <label className='flex items-center space-x-3 p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] cursor-pointer transition-colors'>
+                      <input
+                        type='checkbox'
+                        checked={editingUserGroup.enabledApis.includes('ai-recommend')}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setEditingUserGroup((prev) =>
+                              prev
+                                ? { ...prev, enabledApis: [...prev.enabledApis, 'ai-recommend'] }
+                                : null
+                            );
+                          } else {
+                            setEditingUserGroup((prev) =>
+                              prev
+                                ? {
+                                    ...prev,
+                                    enabledApis: prev.enabledApis.filter((api) => api !== 'ai-recommend'),
+                                  }
+                                : null
+                            );
+                          }
+                        }}
+                        className='w-4 h-4 accent-sky-500 rounded border-black/20 dark:border-white/20'
+                      />
+                      <div className='flex-1'>
+                        <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                          AI 推荐功能
                         </div>
-                      </label>
-
-                    </div>
+                        <div className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                          智能推荐影视内容（消耗 OpenAI 兼容 API 额度）
+                        </div>
+                      </div>
+                    </label>
                   </div>
 
                   {/* 快速操作按钮 */}
@@ -2474,34 +2370,38 @@ const UserConfig = ({ config, role, refreshConfig }: UserConfigProps) => {
                 </div>
 
                 {/* 成人内容控制 */}
-                <div className='p-4 bg-linear-to-r from-red-50 to-pink-50 dark:from-red-900/20 dark:to-pink-900/20 rounded-lg border border-red-200 dark:border-red-800'>
-                  <label className='flex items-center justify-between cursor-pointer'>
+                <div className='p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
+                  <div className='flex items-center justify-between gap-4'>
                     <div className='flex-1'>
-                      <div className='flex items-center space-x-2'>
-                        <span className='text-base font-medium text-gray-900 dark:text-gray-100'>
-                          显示成人内容
-                        </span>
-                        <span className='text-lg'>🔞</span>
+                      <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                        显示成人内容
                       </div>
-                      <p className='text-sm text-gray-600 dark:text-gray-400 mt-1'>
-                        允许此用户组查看被标记为成人资源的视频源（需要同时启用站点级别的成人内容开关）
+                      <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                        允许此用户组查看被标记为成人资源的视频源（需同时启用站点级别的成人内容开关）
                       </p>
                     </div>
-                    <div className='relative inline-block ml-4'>
-                      <input
-                        type='checkbox'
-                        checked={editingUserGroup?.showAdultContent || false}
-                        onChange={(e) =>
-                          setEditingUserGroup((prev) => prev ? ({
-                            ...prev,
-                            showAdultContent: e.target.checked,
-                          }) : null)
-                        }
-                        className='sr-only peer'
+                    <button
+                      type='button'
+                      role='switch'
+                      aria-checked={editingUserGroup?.showAdultContent || false}
+                      onClick={() =>
+                        setEditingUserGroup((prev) =>
+                          prev ? { ...prev, showAdultContent: !prev.showAdultContent } : null
+                        )
+                      }
+                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                        editingUserGroup?.showAdultContent
+                          ? 'bg-sky-500'
+                          : 'bg-black/15 dark:bg-white/15'
+                      }`}
+                    >
+                      <span
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                          editingUserGroup?.showAdultContent ? 'translate-x-5' : 'translate-x-0.5'
+                        }`}
                       />
-                      <div className='w-14 h-7 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 dark:peer-focus:ring-red-800 rounded-full peer dark:bg-white/[0.06] peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[""] after:absolute after:top-0.5 after:start-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all dark:border-white/[0.1] peer-checked:bg-linear-to-r peer-checked:from-red-600 peer-checked:to-pink-600'></div>
-                    </div>
-                  </label>
+                    </button>
+                  </div>
                 </div>
 
                 {/* 操作按钮 */}
@@ -5113,119 +5013,107 @@ const ConfigFileComponent = ({ config, refreshConfig }: { config: AdminConfig | 
   }
 
   return (
-    <div className='space-y-4'>
-      {/* 配置订阅区域 */}
-      <div className='rounded-xl p-5 bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07]'>
-        <div className='flex items-center justify-between mb-6'>
-          <h3 className='text-xl font-semibold text-gray-900 dark:text-gray-100'>
-            配置订阅
-          </h3>
-          <div className='text-sm text-gray-500 dark:text-gray-400 px-3 py-1.5 rounded-full'>
-            最后更新: {lastCheckTime ? new Date(lastCheckTime).toLocaleString('zh-CN') : '从未更新'}
+    <div className='space-y-5'>
+      {/* 订阅与自动更新扁平分组（零套娃） */}
+      <div className='rounded-xl bg-black/[0.02] dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] divide-y divide-black/[0.06] dark:divide-white/[0.06]'>
+        {/* 订阅 URL + 同行拉取按钮 */}
+        <div className='p-4 sm:p-5 space-y-3'>
+          <div className='flex flex-wrap items-center justify-between gap-2'>
+            <div>
+              <div className='text-sm font-medium text-gray-900 dark:text-white'>
+                订阅地址
+              </div>
+              <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+                支持 Base58 编码的 JSON 订阅配置
+              </p>
+            </div>
+            <span className='text-xs px-2.5 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.06] text-gray-500 dark:text-white/50 tabular-nums'>
+              上次更新：{lastCheckTime ? new Date(lastCheckTime).toLocaleString('zh-CN') : '从未更新'}
+            </span>
           </div>
-        </div>
 
-        <div className='space-y-6'>
-          {/* 订阅URL输入 */}
-          <div>
-            <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
-              订阅URL
-            </label>
+          <div className='flex flex-col sm:flex-row gap-2'>
             <input
               type='url'
               value={subscriptionUrl}
               onChange={(e) => setSubscriptionUrl(e.target.value)}
               placeholder='https://example.com/config.json'
-              disabled={false}
-              className='w-full px-4 py-3 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-white/[0.06] text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 shadow-sm hover:border-gray-400 dark:hover:border-gray-500'
+              className='flex-1 px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.04] text-sm text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-white/35 focus:outline-none focus:border-sky-400/70 transition-colors'
             />
-            <p className='mt-2 text-xs text-gray-500 dark:text-gray-400'>
-              输入配置文件的订阅地址，要求 JSON 格式，且使用 Base58 编码
-            </p>
-          </div>
-
-          {/* 拉取配置按钮 */}
-          <div className='pt-2'>
-            <button
-              onClick={handleFetchConfig}
-              disabled={isLoading('fetchConfig') || !subscriptionUrl.trim()}
-              className={`w-full px-6 py-3 rounded-lg font-medium transition-all duration-200 ${isLoading('fetchConfig') || !subscriptionUrl.trim()
-                ? buttonStyles.disabled
-                : buttonStyles.success
-                }`}
-            >
-              {isLoading('fetchConfig') ? (
-                <div className='flex items-center justify-center gap-2'>
-                  <div className='w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin'></div>
-                  拉取中…
-                </div>
-              ) : (
-                '拉取配置'
-              )}
-            </button>
-          </div>
-
-          {/* 自动更新开关 */}
-          <div className='flex items-center justify-between'>
-            <div>
-              <label className='text-sm font-medium text-gray-700 dark:text-gray-300'>
-                自动更新
-              </label>
-              <p className='text-xs text-gray-500 dark:text-gray-400 mt-1'>
-                启用后系统将定期自动拉取最新配置
-              </p>
-            </div>
             <button
               type='button'
-              onClick={() => setAutoUpdate(!autoUpdate)}
-              disabled={false}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 ${autoUpdate
-                ? buttonStyles.toggleOn
-                : buttonStyles.toggleOff
-                }`}
+              onClick={handleFetchConfig}
+              disabled={isLoading('fetchConfig') || !subscriptionUrl.trim()}
+              className='px-4 py-2 text-xs font-medium rounded-full bg-black/[0.05] hover:bg-black/[0.09] dark:bg-white/[0.07] dark:hover:bg-white/[0.12] border border-black/[0.06] dark:border-white/[0.08] text-gray-700 dark:text-white/85 disabled:opacity-40 disabled:cursor-not-allowed transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap'
             >
-              <span
-                className={`inline-block h-4 w-4 transform rounded-full ${buttonStyles.toggleThumb} transition-transform ${autoUpdate
-                  ? buttonStyles.toggleThumbOn
-                  : buttonStyles.toggleThumbOff
-                  }`}
-              />
+              {isLoading('fetchConfig') && (
+                <span className='w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin' />
+              )}
+              {isLoading('fetchConfig') ? '拉取中...' : '拉取配置'}
             </button>
           </div>
+        </div>
+
+        {/* 自动更新开关 */}
+        <div className='flex items-center justify-between gap-4 p-4 sm:p-5'>
+          <div>
+            <div className='text-sm font-medium text-gray-900 dark:text-white'>
+              自动更新
+            </div>
+            <p className='text-xs text-gray-500 dark:text-white/45 mt-0.5'>
+              启用后系统将定期从订阅地址拉取最新配置
+            </p>
+          </div>
+          <button
+            type='button'
+            role='switch'
+            aria-checked={autoUpdate}
+            onClick={() => setAutoUpdate(!autoUpdate)}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+              autoUpdate ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                autoUpdate ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
+            />
+          </button>
         </div>
       </div>
 
-      {/* 配置文件编辑区域 */}
-      <div className='space-y-4'>
-        <div className='relative'>
-          <textarea
-            value={configContent}
-            onChange={(e) => setConfigContent(e.target.value)}
-            rows={20}
-            placeholder='请输入配置文件内容（JSON 格式）...'
-            disabled={false}
-            className='w-full px-4 py-3 border border-gray-300 dark:border-white/[0.1] rounded-lg bg-white dark:bg-[#14161c] text-gray-900 dark:text-gray-100 font-mono text-sm leading-relaxed resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 hover:border-gray-400 dark:hover:border-gray-500'
-            style={{
-              fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
-            }}
-            spellCheck={false}
-            data-gramm={false}
-          />
+      {/* 配置文件 JSON 编辑器 */}
+      <div className='space-y-3'>
+        <div className='flex items-center justify-between'>
+          <span className='text-sm font-medium text-gray-900 dark:text-white'>
+            配置文件内容（JSON）
+          </span>
+          <span className='text-xs text-gray-400 dark:text-white/40'>
+            用于配置视频源与自定义分类
+          </span>
         </div>
 
-        <div className='flex items-center justify-between'>
-          <div className='text-xs text-gray-500 dark:text-gray-400'>
-            支持 JSON 格式，用于配置视频源和自定义分类
-          </div>
+        <textarea
+          value={configContent}
+          onChange={(e) => setConfigContent(e.target.value)}
+          rows={18}
+          placeholder='请输入配置文件内容（JSON 格式）...'
+          className='w-full px-4 py-3 rounded-xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-white/[0.03] text-gray-900 dark:text-white/90 font-mono text-xs sm:text-sm leading-relaxed resize-y focus:outline-none focus:border-sky-400/70 transition-colors'
+          style={{
+            fontFamily: 'ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace'
+          }}
+          spellCheck={false}
+          data-gramm={false}
+        />
+
+        <div className='flex justify-end pt-1'>
           <button
+            type='button'
             onClick={handleSave}
             disabled={isLoading('saveConfig')}
-            className={`px-4 py-2 rounded-lg transition-colors ${isLoading('saveConfig')
-              ? buttonStyles.disabled
-              : buttonStyles.success
-              }`}
+            className='px-6 py-2 rounded-full text-sm font-semibold bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-white/90 text-white dark:text-gray-950 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'
           >
-            {isLoading('saveConfig') ? '保存中…' : '保存'}
+            {isLoading('saveConfig') ? '保存中...' : '保存配置'}
           </button>
         </div>
       </div>
