@@ -427,70 +427,60 @@ function DoubanPageClient() {
         <div className='mb-6 sm:mb-8 space-y-4 sm:space-y-6'>
           {/* 页面标题 */}
           <div>
-            <h1 className='text-2xl sm:text-3xl font-bold text-gray-800 mb-1 sm:mb-2 dark:text-gray-200'>
+            <h1 className='text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
               {getPageTitle()}
             </h1>
-            <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400'>
+            <p className='mt-1.5 text-sm text-gray-500 dark:text-white/50'>
               {getPageDescription()}
             </p>
           </div>
 
           {/* 选择器组件 */}
           {type !== 'custom' ? (
-            <div className='relative bg-linear-to-br from-white/80 via-blue-50/30 to-purple-50/30 dark:from-gray-800/60 dark:via-blue-900/20 dark:to-purple-900/20 rounded-2xl p-4 sm:p-6 border border-blue-200/40 dark:border-blue-700/40 backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-300'>
-              <div className='absolute -top-20 -right-20 w-40 h-40 bg-linear-to-br from-blue-300/20 to-purple-300/20 rounded-full blur-3xl pointer-events-none'></div>
-              <div className='absolute -bottom-20 -left-20 w-40 h-40 bg-linear-to-br from-green-300/20 to-teal-300/20 rounded-full blur-3xl pointer-events-none'></div>
-
-              <div className='relative'>
-                <DoubanSelector
-                  type={type as 'movie' | 'tv' | 'show' | 'anime'}
-                  primarySelection={primarySelection}
-                  secondarySelection={secondarySelection}
-                  onPrimaryChange={handlePrimaryChange}
-                  onSecondaryChange={handleSecondaryChange}
-                  onMultiLevelChange={handleMultiLevelChange}
-                  onWeekdayChange={handleWeekdayChange}
-                />
-              </div>
+            <div className='rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.07] backdrop-blur-xl'>
+              <DoubanSelector
+                type={type as 'movie' | 'tv' | 'show' | 'anime'}
+                primarySelection={primarySelection}
+                secondarySelection={secondarySelection}
+                onPrimaryChange={handlePrimaryChange}
+                onSecondaryChange={handleSecondaryChange}
+                onMultiLevelChange={handleMultiLevelChange}
+                onWeekdayChange={handleWeekdayChange}
+              />
             </div>
           ) : (
-            <div className='relative bg-linear-to-br from-white/80 via-blue-50/30 to-purple-50/30 dark:from-gray-800/60 dark:via-blue-900/20 dark:to-purple-900/20 rounded-2xl p-4 sm:p-6 border border-blue-200/40 dark:border-blue-700/40 backdrop-blur-md shadow-lg hover:shadow-xl transition-all duration-300'>
-              <div className='absolute -top-20 -right-20 w-40 h-40 bg-linear-to-br from-blue-300/20 to-purple-300/20 rounded-full blur-3xl pointer-events-none'></div>
-              <div className='absolute -bottom-20 -left-20 w-40 h-40 bg-linear-to-br from-green-300/20 to-teal-300/20 rounded-full blur-3xl pointer-events-none'></div>
-
-              <div className='relative'>
-                <DoubanCustomSelector
-                  customCategories={customCategories}
-                  primarySelection={primarySelection}
-                  secondarySelection={secondarySelection}
-                  onPrimaryChange={handlePrimaryChange}
-                  onSecondaryChange={handleSecondaryChange}
-                />
-              </div>
+            <div className='rounded-2xl p-4 sm:p-5 bg-white/80 dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.07] backdrop-blur-xl'>
+              <DoubanCustomSelector
+                customCategories={customCategories}
+                primarySelection={primarySelection}
+                secondarySelection={secondarySelection}
+                onPrimaryChange={handlePrimaryChange}
+                onSecondaryChange={handleSecondaryChange}
+              />
             </div>
           )}
 
           {/* 虚拟化开关 */}
-          <div className='flex items-center justify-end gap-3 px-2'>
-            <label className='flex items-center gap-2 cursor-pointer group'>
-              <span className='text-sm font-medium text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'>
-                ⚡ 虚拟滑动
+          <div className='flex items-center justify-end gap-3 px-1'>
+            <label className='flex items-center gap-2.5 cursor-pointer select-none group'>
+              <span className='text-xs font-medium text-gray-500 dark:text-white/50 group-hover:text-gray-900 dark:group-hover:text-white/85 transition-colors'>
+                虚拟滑动
               </span>
-              <div className='relative'>
-                <input
-                  type='checkbox'
-                  className='sr-only peer'
-                  checked={useVirtualization}
-                  onChange={toggleVirtualization}
+              <button
+                type='button'
+                role='switch'
+                aria-checked={useVirtualization}
+                onClick={toggleVirtualization}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                  useVirtualization ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                    useVirtualization ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
                 />
-                <div className='w-11 h-6 bg-linear-to-r from-gray-200 to-gray-300 rounded-full peer-checked:from-blue-400 peer-checked:to-purple-500 transition-all duration-300 dark:from-gray-600 dark:to-gray-700 dark:peer-checked:from-blue-500 dark:peer-checked:to-purple-600 shadow-inner'></div>
-                <div className='absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5 shadow-lg peer-checked:shadow-blue-300 dark:peer-checked:shadow-blue-500/50 peer-checked:scale-105'></div>
-                <div className='absolute top-1.5 left-1.5 w-3 h-3 flex items-center justify-center pointer-events-none transition-all duration-300 peer-checked:translate-x-5'>
-                  <span className='text-[10px] peer-checked:text-white text-gray-500'>
-                    {useVirtualization ? '✨' : '○'}
-                  </span>
-                </div>
-              </div>
+              </button>
             </label>
           </div>
         </div>
@@ -546,25 +536,12 @@ function DoubanPageClient() {
                       (loadingRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
                     }
                   }}
-                  className='flex justify-center mt-12 py-8'
+                  className='flex justify-center mt-10 py-6'
                 >
                   {isFetchingNextPage && (
-                    <div className='relative px-8 py-4 rounded-2xl bg-linear-to-r from-green-50 via-emerald-50 to-teal-50 dark:from-green-900/20 dark:via-emerald-900/20 dark:to-teal-900/20 border border-green-200/50 dark:border-green-700/50 shadow-lg backdrop-blur-sm overflow-hidden'>
-                      <div className='absolute inset-0 bg-linear-to-r from-green-400/10 via-emerald-400/10 to-teal-400/10 animate-pulse'></div>
-                      <div className='relative flex items-center gap-3'>
-                        <div className='relative'>
-                          <div className='animate-spin rounded-full h-8 w-8 border-[3px] border-green-200 dark:border-green-800'></div>
-                          <div className='absolute inset-0 animate-spin rounded-full h-8 w-8 border-[3px] border-transparent border-t-green-500 dark:border-t-green-400'></div>
-                        </div>
-                        <div className='flex items-center gap-1'>
-                          <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载中</span>
-                          <span className='flex gap-0.5'>
-                            <span className='animate-bounce' style={{ animationDelay: '0ms' }}>.</span>
-                            <span className='animate-bounce' style={{ animationDelay: '150ms' }}>.</span>
-                            <span className='animate-bounce' style={{ animationDelay: '300ms' }}>.</span>
-                          </span>
-                        </div>
-                      </div>
+                    <div className='inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08]'>
+                      <div className='animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-900 dark:border-white/20 dark:border-t-white' />
+                      <span className='text-xs text-gray-600 dark:text-white/70'>加载中...</span>
                     </div>
                   )}
                 </div>
@@ -572,50 +549,21 @@ function DoubanPageClient() {
 
               {/* 没有更多数据提示 */}
               {!hasNextPage && allItems.length > 0 && (
-                <div className='flex justify-center mt-8 py-8'>
-                  <div className='relative px-8 py-5 rounded-2xl bg-linear-to-r from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 border border-blue-200/50 dark:border-blue-700/50 shadow-lg backdrop-blur-sm overflow-hidden'>
-                    <div className='absolute inset-0 bg-linear-to-br from-blue-100/20 to-purple-100/20 dark:from-blue-800/10 dark:to-purple-800/10'></div>
-                    <div className='absolute inset-0 bg-linear-to-br from-blue-100/20 to-purple-100/20 dark:from-blue-800/10 dark:to-purple-800/10'></div>
-                    <div className='relative flex flex-col items-center gap-2'>
-                      <div className='relative'>
-                        <div className='w-12 h-12 rounded-full bg-linear-to-br from-blue-500 to-purple-500 flex items-center justify-center shadow-lg'>
-                          <svg className='w-7 h-7 text-white' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2.5' d='M5 13l4 4L19 7'></path>
-                          </svg>
-                        </div>
-                        <div className='absolute inset-0 rounded-full bg-blue-400/30 animate-ping'></div>
-                      </div>
-                      <div className='text-center'>
-                        <p className='text-base font-semibold text-gray-800 dark:text-gray-200 mb-1'>已加载全部内容</p>
-                        <p className='text-xs text-gray-600 dark:text-gray-400'>共 {allItems.length} 项</p>
-                      </div>
-                    </div>
-                  </div>
+                <div className='flex justify-center mt-10 py-6'>
+                  <p className='text-xs text-gray-400 dark:text-white/40 tabular-nums'>
+                    已加载全部 {allItems.length} 项内容
+                  </p>
                 </div>
               )}
 
               {/* 空状态 */}
               {!isLoading && selectorsReady && allItems.length === 0 && (
                 <div className='flex justify-center py-16'>
-                  <div className='relative px-12 py-10 rounded-3xl bg-linear-to-br from-gray-50 via-slate-50 to-gray-100 dark:from-gray-800/40 dark:via-slate-800/40 dark:to-gray-800/50 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
-                    <div className='absolute top-0 left-0 w-32 h-32 bg-linear-to-br from-blue-200/20 to-purple-200/20 rounded-full blur-3xl'></div>
-                    <div className='absolute bottom-0 right-0 w-32 h-32 bg-linear-to-br from-pink-200/20 to-orange-200/20 rounded-full blur-3xl'></div>
-                    <div className='relative flex flex-col items-center gap-4'>
-                      <div className='relative'>
-                        <div className='w-24 h-24 rounded-full bg-linear-to-br from-gray-100 to-slate-200 dark:from-gray-700 dark:to-slate-700 flex items-center justify-center shadow-lg'>
-                          <svg className='w-12 h-12 text-gray-400 dark:text-gray-500' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' d='M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4'></path>
-                          </svg>
-                        </div>
-                        <div className='absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-ping'></div>
-                        <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-purple-400 rounded-full animate-pulse'></div>
-                      </div>
-                      <div className='text-center space-y-2'>
-                        <h3 className='text-xl font-bold text-gray-800 dark:text-gray-200'>暂无相关内容</h3>
-                        <p className='text-sm text-gray-600 dark:text-gray-400 max-w-xs'>尝试调整筛选条件或切换其他分类查看更多内容</p>
-                      </div>
-                      <div className='w-16 h-1 bg-linear-to-r from-transparent via-gray-300 to-transparent dark:via-gray-600 rounded-full'></div>
-                    </div>
+                  <div className='px-8 py-10 rounded-2xl bg-white/70 dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] max-w-md text-center space-y-2'>
+                    <h3 className='text-base font-semibold text-gray-900 dark:text-white'>暂无相关内容</h3>
+                    <p className='text-xs sm:text-sm text-gray-500 dark:text-white/45'>
+                      尝试调整筛选条件或切换其他分类查看更多内容
+                    </p>
                   </div>
                 </div>
               )}
@@ -658,31 +606,12 @@ function DoubanPageClient() {
                       (loadingRef as React.MutableRefObject<HTMLDivElement | null>).current = el;
                     }
                   }}
-                  className='flex justify-center mt-12 py-8'
+                  className='flex justify-center mt-10 py-6'
                 >
                   {isFetchingNextPage && (
-                    <div className='relative px-8 py-4 rounded-2xl bg-linear-to-r from-green-50 via-emerald-50 to-teal-50 dark:from-green-900/20 dark:via-emerald-900/20 dark:to-teal-900/20 border border-green-200/50 dark:border-green-700/50 shadow-lg backdrop-blur-sm overflow-hidden'>
-                      {/* 动画背景 */}
-                      <div className='absolute inset-0 bg-linear-to-r from-green-400/10 via-emerald-400/10 to-teal-400/10 animate-pulse'></div>
-
-                      {/* 内容 */}
-                      <div className='relative flex items-center gap-3'>
-                        {/* 旋转圈 */}
-                        <div className='relative'>
-                          <div className='animate-spin rounded-full h-8 w-8 border-[3px] border-green-200 dark:border-green-800'></div>
-                          <div className='absolute inset-0 animate-spin rounded-full h-8 w-8 border-[3px] border-transparent border-t-green-500 dark:border-t-green-400'></div>
-                        </div>
-
-                        {/* 文字和点动画 */}
-                        <div className='flex items-center gap-1'>
-                          <span className='text-sm font-medium text-gray-700 dark:text-gray-300'>加载中</span>
-                          <span className='flex gap-0.5'>
-                            <span className='animate-bounce' style={{ animationDelay: '0ms' }}>.</span>
-                            <span className='animate-bounce' style={{ animationDelay: '150ms' }}>.</span>
-                            <span className='animate-bounce' style={{ animationDelay: '300ms' }}>.</span>
-                          </span>
-                        </div>
-                      </div>
+                    <div className='inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08]'>
+                      <div className='animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-900 dark:border-white/20 dark:border-t-white' />
+                      <span className='text-xs text-gray-600 dark:text-white/70'>加载中...</span>
                     </div>
                   )}
                 </div>
@@ -690,66 +619,23 @@ function DoubanPageClient() {
 
               {/* 没有更多数据提示 */}
               {!hasNextPage && allItems.length > 0 && (
-                <div className='flex justify-center mt-12 py-8'>
-                  <div className='relative px-8 py-5 rounded-2xl bg-linear-to-r from-blue-50 via-indigo-50 to-purple-50 dark:from-blue-900/20 dark:via-indigo-900/20 dark:to-purple-900/20 border border-blue-200/50 dark:border-blue-700/50 shadow-lg backdrop-blur-sm overflow-hidden'>
-                    <div className='absolute inset-0 bg-linear-to-br from-blue-100/20 to-purple-100/20 dark:from-blue-800/10 dark:to-purple-800/10'></div>
-                    <div className='relative flex flex-col items-center gap-2'>
-                      <div className='relative'>
-                        <div className='w-12 h-12 rounded-full bg-linear-to-br from-blue-500 to-purple-500 flex items-center justify-center shadow-lg'>
-                          <svg className='w-7 h-7 text-white' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2.5' d='M5 13l4 4L19 7'></path>
-                          </svg>
-                        </div>
-                        <div className='absolute inset-0 rounded-full bg-blue-400/30 animate-ping'></div>
-                      </div>
-                      <div className='text-center'>
-                        <p className='text-base font-semibold text-gray-800 dark:text-gray-200 mb-1'>
-                          已加载全部内容
-                        </p>
-                        <p className='text-xs text-gray-600 dark:text-gray-400'>
-                          共 {allItems.length} 项
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                <div className='flex justify-center mt-10 py-6'>
+                  <p className='text-xs text-gray-400 dark:text-white/40 tabular-nums'>
+                    已加载全部 {allItems.length} 项内容
+                  </p>
                 </div>
               )}
 
               {/* 空状态 */}
               {!isLoading && allItems.length === 0 && (
                 <div className='flex justify-center py-16'>
-                  <div className='relative px-12 py-10 rounded-3xl bg-linear-to-br from-gray-50 via-slate-50 to-gray-100 dark:from-gray-800/40 dark:via-slate-800/40 dark:to-gray-800/50 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
-                    {/* 装饰性元素 */}
-                    <div className='absolute top-0 left-0 w-32 h-32 bg-linear-to-br from-blue-200/20 to-purple-200/20 rounded-full blur-3xl'></div>
-                    <div className='absolute bottom-0 right-0 w-32 h-32 bg-linear-to-br from-pink-200/20 to-orange-200/20 rounded-full blur-3xl'></div>
-
-                    {/* 内容 */}
-                    <div className='relative flex flex-col items-center gap-4'>
-                      {/* 插图图标 */}
-                      <div className='relative'>
-                        <div className='w-24 h-24 rounded-full bg-linear-to-br from-gray-100 to-slate-200 dark:from-gray-700 dark:to-slate-700 flex items-center justify-center shadow-lg'>
-                          <svg className='w-12 h-12 text-gray-400 dark:text-gray-500' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-                            <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='1.5' d='M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4'></path>
-                          </svg>
-                        </div>
-                        {/* 浮动小点装饰 */}
-                        <div className='absolute -top-1 -right-1 w-3 h-3 bg-blue-400 rounded-full animate-ping'></div>
-                        <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-purple-400 rounded-full animate-pulse'></div>
-                      </div>
-
-                      {/* 文字内容 */}
-                      <div className='text-center space-y-2'>
-                        <h3 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
-                          暂无相关内容
-                        </h3>
-                        <p className='text-sm text-gray-600 dark:text-gray-400 max-w-xs'>
-                          尝试调整筛选条件或切换其他分类查看更多内容
-                        </p>
-                      </div>
-
-                      {/* 装饰线 */}
-                      <div className='w-16 h-1 bg-linear-to-r from-transparent via-gray-300 to-transparent dark:via-gray-600 rounded-full'></div>
-                    </div>
+                  <div className='px-8 py-10 rounded-2xl bg-white/70 dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] max-w-md text-center space-y-2'>
+                    <h3 className='text-base font-semibold text-gray-900 dark:text-white'>
+                      暂无相关内容
+                    </h3>
+                    <p className='text-xs sm:text-sm text-gray-500 dark:text-white/45'>
+                      尝试调整筛选条件或切换其他分类查看更多内容
+                    </p>
                   </div>
                 </div>
               )}
@@ -761,13 +647,14 @@ function DoubanPageClient() {
       {/* 返回顶部悬浮按钮 */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-20 md:bottom-6 right-6 z-500 w-12 h-12 bg-green-500/90 hover:bg-green-500 text-white rounded-full shadow-lg backdrop-blur-sm transition-all duration-300 ease-in-out flex items-center justify-center group ${showBackToTop
-          ? 'opacity-100 translate-y-0 pointer-events-auto'
-          : 'opacity-0 translate-y-4 pointer-events-none'
-          }`}
+        className={`fixed bottom-20 md:bottom-6 right-6 z-500 w-10 h-10 bg-black/70 dark:bg-white/15 hover:bg-black/85 dark:hover:bg-white/25 text-white rounded-full backdrop-blur-md border border-white/15 transition-all duration-200 flex items-center justify-center ${
+          showBackToTop
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-3 pointer-events-none'
+        }`}
         aria-label='返回顶部'
       >
-        <ChevronUp className='w-6 h-6 transition-transform group-hover:scale-110' />
+        <ChevronUp className='w-5 h-5' />
       </button>
     </PageLayout>
   );

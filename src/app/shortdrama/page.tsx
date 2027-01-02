@@ -255,19 +255,24 @@ export default function ShortDramaPage() {
           {/* 虚拟化开关 */}
           <div className='flex justify-end mb-4'>
             <label className='flex items-center gap-2.5 cursor-pointer select-none group'>
-              <span className='text-xs font-medium text-gray-500 dark:text-white/50 group-hover:text-gray-900 dark:group-hover:text-white/80 transition-colors'>
+              <span className='text-xs font-medium text-gray-500 dark:text-white/50 group-hover:text-gray-900 dark:group-hover:text-white/85 transition-colors'>
                 虚拟滑动
               </span>
-              <div className='relative'>
-                <input
-                  type='checkbox'
-                  className='sr-only peer'
-                  checked={useVirtualization}
-                  onChange={toggleVirtualization}
+              <button
+                type='button'
+                role='switch'
+                aria-checked={useVirtualization}
+                onClick={toggleVirtualization}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none ${
+                  useVirtualization ? 'bg-sky-500' : 'bg-black/15 dark:bg-white/15'
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                    useVirtualization ? 'translate-x-5' : 'translate-x-0.5'
+                  }`}
                 />
-                <div className='w-9 h-5 bg-black/15 rounded-full peer-checked:bg-gray-900 transition-colors duration-200 dark:bg-white/15 dark:peer-checked:bg-white'></div>
-                <div className='absolute top-0.5 left-0.5 w-4 h-4 bg-white dark:bg-gray-950 rounded-full transition-transform duration-200 peer-checked:translate-x-4 shadow-sm'></div>
-              </div>
+              </button>
             </label>
           </div>
 
@@ -365,57 +370,22 @@ export default function ShortDramaPage() {
           {/* 无搜索结果 */}
           {!isLoading && filteredDramas.length === 0 && isSearchMode && (
             <div className='flex justify-center py-16'>
-              <div className='relative px-12 py-10 rounded-3xl bg-linear-to-br from-gray-50 via-slate-50 to-gray-100 dark:from-gray-800/40 dark:via-slate-800/40 dark:to-gray-800/50 border border-gray-200/50 dark:border-gray-700/50 shadow-xl backdrop-blur-sm overflow-hidden max-w-md'>
-                {/* 装饰性元素 */}
-                <div className='absolute top-0 left-0 w-32 h-32 bg-linear-to-br from-purple-200/20 to-pink-200/20 rounded-full blur-3xl'></div>
-                <div className='absolute bottom-0 right-0 w-32 h-32 bg-linear-to-br from-blue-200/20 to-teal-200/20 rounded-full blur-3xl'></div>
-
-                {/* 内容 */}
-                <div className='relative flex flex-col items-center gap-4'>
-                  {/* 搜索图标 */}
-                  <div className='relative'>
-                    <div className='w-24 h-24 rounded-full bg-linear-to-br from-gray-100 to-slate-200 dark:from-gray-700 dark:to-slate-700 flex items-center justify-center shadow-lg'>
-                      <svg
-                        className='w-12 h-12 text-gray-400 dark:text-gray-500'
-                        fill='none'
-                        stroke='currentColor'
-                        viewBox='0 0 24 24'
-                      >
-                        <path
-                          strokeLinecap='round'
-                          strokeLinejoin='round'
-                          strokeWidth='1.5'
-                          d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'
-                        ></path>
-                      </svg>
-                    </div>
-                    {/* 浮动小点装饰 */}
-                    <div className='absolute -top-1 -right-1 w-3 h-3 bg-purple-400 rounded-full animate-ping'></div>
-                    <div className='absolute -bottom-1 -left-1 w-2 h-2 bg-pink-400 rounded-full animate-pulse'></div>
-                  </div>
-
-                  {/* 文字内容 */}
-                  <div className='text-center space-y-2'>
-                    <h3 className='text-xl font-bold text-gray-800 dark:text-gray-200'>
-                      没有找到相关短剧
-                    </h3>
-                    <p className='text-sm text-gray-600 dark:text-gray-400 max-w-xs'>
-                      {hasNextPage
-                        ? '当前分类已加载的内容里没有匹配项，可以加载更多、换个关键词或切换分类'
-                        : '换个关键词试试，或者切换其他分类'}
-                    </p>
-                  </div>
-
-                  {/* 按钮 */}
+              <div className='px-8 py-10 rounded-2xl bg-white/70 dark:bg-white/[0.025] border border-black/[0.06] dark:border-white/[0.07] max-w-md text-center space-y-3'>
+                <h3 className='text-base font-semibold text-gray-900 dark:text-white'>
+                  没有找到相关短剧
+                </h3>
+                <p className='text-xs sm:text-sm text-gray-500 dark:text-white/45'>
+                  {hasNextPage
+                    ? '当前分类已加载的内容里没有匹配项，可以加载更多、换个关键词或切换分类'
+                    : '换个关键词试试，或者切换其他分类'}
+                </p>
+                <div className='pt-1'>
                   <button
                     onClick={() => handleSearch('')}
-                    className='mt-2 px-5 py-2 bg-gray-900 text-white dark:bg-white dark:text-gray-950 rounded-full text-sm font-medium hover:opacity-90 transition-opacity'
+                    className='px-5 py-2 bg-gray-900 text-white dark:bg-white dark:text-gray-950 rounded-full text-xs font-semibold hover:opacity-90 transition-opacity'
                   >
                     清除搜索条件
                   </button>
-
-                  {/* 装饰线 */}
-                  <div className='w-16 h-1 bg-linear-to-r from-transparent via-gray-300 to-transparent dark:via-gray-600 rounded-full'></div>
                 </div>
               </div>
             </div>

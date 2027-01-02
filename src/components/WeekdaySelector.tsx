@@ -42,7 +42,7 @@ const WeekdaySelector: React.FC<WeekdaySelectorProps> = ({
 
   return (
     <div
-      className={`relative inline-flex rounded-full p-0.5 sm:p-1 ${className}`}
+      className={`relative inline-flex bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.06] rounded-full p-0.5 sm:p-1 ${className}`}
     >
       {weekdays.map((weekday) => {
         const isActive = selectedWeekday === weekday.value;
@@ -54,11 +54,11 @@ const WeekdaySelector: React.FC<WeekdaySelectorProps> = ({
               onWeekdayChange(weekday.value);
             }}
             className={`
-              relative z-10 px-2 py-1 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap
+              relative z-10 px-2.5 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 whitespace-nowrap
               ${
                 isActive
-                  ? 'text-green-600 dark:text-green-400 font-semibold'
-                  : 'text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 cursor-pointer'
+                  ? 'bg-white dark:bg-white/[0.14] text-gray-900 dark:text-white shadow-sm cursor-default'
+                  : 'text-gray-600 hover:text-gray-900 dark:text-white/55 dark:hover:text-white cursor-pointer'
               }
             `}
             title={weekday.label}
