@@ -438,7 +438,7 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
   );
 
   return (
-    <div className='p-3.5 sm:p-4 h-full bg-white/90 dark:bg-[#0e1015]/80 backdrop-blur-xl flex flex-col border-t lg:border-t-0 lg:border-l border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
+    <div className='p-3.5 sm:p-4 h-full bg-white/72 dark:bg-[#0e1015]/80 backdrop-blur-2xl dark:backdrop-blur-xl flex flex-col border-t lg:border-t-0 lg:border-l border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
       {/* 顶部 Apple Segmented Control（选集 | 换源） */}
       <div className='flex items-center p-1 mb-3 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] shrink-0'>
         {totalEpisodes > 1 && (

@@ -5870,7 +5870,7 @@ function PlayPageClient() {
   return (
     <>
       <PageLayout activePath='/play'>
-      {/* Apple TV+ / Infuse 风格四周通透、中心与底部柔暗的影院剧照背景 */}
+      {/* 浅色：Apple Music 风格「一片一色」高饱和柔焦氛围光晕；深色：Apple TV+/Infuse 四周通透剧照 */}
       {(tmdbData?.backdrop || videoCover) && (
         <div
           aria-hidden='true'
@@ -5880,10 +5880,10 @@ function PlayPageClient() {
           <img
             src={tmdbData?.backdrop || videoCover}
             alt=''
-            className='w-full h-full object-cover object-[50%_22%] blur-[3px] scale-[1.03] saturate-115 opacity-[0.14] dark:opacity-[0.42] transition-opacity duration-700'
+            className='w-full h-full object-cover object-[50%_22%] blur-2xl scale-110 saturate-[1.6] brightness-[1.08] opacity-[0.34] dark:blur-[3px] dark:scale-[1.03] dark:saturate-115 dark:brightness-100 dark:opacity-[0.42] transition-opacity duration-700'
           />
-          {/* 四周与上方保留自然剧照透景，底部详情文字区平滑加深至 #09090b 保证文字锐利 */}
-          <div className='absolute inset-0 bg-gradient-to-b from-white/55 via-white/80 to-white dark:from-[#09090b]/25 dark:via-[#09090b]/58 dark:to-[#09090b]/94' />
+          {/* 浅色顶部透出柔和电影色温、下方平滑融回 #f5f5f7；深色四周通透、底部平滑融回 #09090b */}
+          <div className='absolute inset-0 bg-gradient-to-b from-[#f5f5f7]/30 via-[#f5f5f7]/70 to-[#f5f5f7] dark:from-[#09090b]/25 dark:via-[#09090b]/58 dark:to-[#09090b]/94' />
         </div>
       )}
       <div className='relative z-10 flex flex-col gap-3 pt-1.5 sm:pt-2.5 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
@@ -5938,9 +5938,9 @@ function PlayPageClient() {
           </div>
         </div>
 
-        {/* 一体化 16:9 影院舞台（浅色模式柔和轻影、深色模式悬浮深影立于剧照之上） */}
+        {/* 一体化 16:9 影院舞台（浅色模式柔和立体环境影、深色模式悬浮深影立于剧照之上） */}
         <div
-          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-[#0b0c10]/90 border border-black/[0.08] dark:border-white/[0.1] shadow-lg shadow-black/10 dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-white/60 dark:bg-[#0b0c10]/90 border border-black/[0.07] dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isEpisodeSelectorCollapsed
               ? 'grid-cols-1'
               : 'grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px]'
