@@ -471,49 +471,51 @@ export default function ModernNav({
         </div>
       )}
 
-      {/* 移动端底部导航 */}
-      <nav
-        className='md:hidden fixed left-0 right-0 z-40 bg-white/85 dark:bg-[#0d0e11]/95 backdrop-blur-xl border-t border-gray-200/60 dark:border-white/[0.08]'
-        style={{
-          bottom: 0,
-          paddingBottom: 'env(safe-area-inset-bottom)',
-        }}
-      >
-        <div className='flex items-center justify-around h-14 px-2'>
-          {[
-            { icon: Home, label: '首页', href: '/' },
-            { icon: Search, label: '搜索', href: '/search' },
-            { icon: Film, label: '电影', href: '/douban?type=movie' },
-            { icon: Tv, label: '剧集', href: '/douban?type=tv' },
-          ].map((item) => {
-            const Icon = item.icon;
-            const activeItem = item.href === '/' ? pathname === '/' : isActive(item.href);
-            return (
-              <FastLink
-                key={item.href}
-                href={item.href}
-                useTransitionNav
-                onClick={() => setActive(item.href)}
-                className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors ${
-                  activeItem
-                    ? 'text-gray-900 dark:text-white'
-                    : 'text-gray-400 dark:text-gray-500'
-                }`}
-              >
-                <Icon className='w-5 h-5' strokeWidth={activeItem ? 2.1 : 1.7} />
-                <span className='text-[10px] font-medium'>{item.label}</span>
-              </FastLink>
-            );
-          })}
-          <button
-            onClick={() => setShowMoreMenu(true)}
-            className='flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-gray-400 dark:text-gray-500'
-          >
-            <MoreHorizontal className='w-5 h-5' strokeWidth={1.7} />
-            <span className='text-[10px] font-medium'>更多</span>
-          </button>
-        </div>
-      </nav>
+      {/* 移动端底部导航（播放页隐藏以释放观影沉浸空间） */}
+      {pathname !== '/play' && (
+        <nav
+          className='md:hidden fixed left-0 right-0 z-40 bg-[#f5f5f7]/88 dark:bg-[#0d0e11]/92 backdrop-blur-xl border-t border-black/[0.06] dark:border-white/[0.08]'
+          style={{
+            bottom: 0,
+            paddingBottom: 'env(safe-area-inset-bottom)',
+          }}
+        >
+          <div className='flex items-center justify-around h-14 px-2'>
+            {[
+              { icon: Home, label: '首页', href: '/' },
+              { icon: Search, label: '搜索', href: '/search' },
+              { icon: Film, label: '电影', href: '/douban?type=movie' },
+              { icon: Tv, label: '剧集', href: '/douban?type=tv' },
+            ].map((item) => {
+              const Icon = item.icon;
+              const activeItem = item.href === '/' ? pathname === '/' : isActive(item.href);
+              return (
+                <FastLink
+                  key={item.href}
+                  href={item.href}
+                  useTransitionNav
+                  onClick={() => setActive(item.href)}
+                  className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-colors ${
+                    activeItem
+                      ? 'text-gray-900 dark:text-white'
+                      : 'text-gray-400 dark:text-gray-500'
+                  }`}
+                >
+                  <Icon className='w-5 h-5' strokeWidth={activeItem ? 2.1 : 1.7} />
+                  <span className='text-[10px] font-medium'>{item.label}</span>
+                </FastLink>
+              );
+            })}
+            <button
+              onClick={() => setShowMoreMenu(true)}
+              className='flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-gray-400 dark:text-gray-500'
+            >
+              <MoreHorizontal className='w-5 h-5' strokeWidth={1.7} />
+              <span className='text-[10px] font-medium'>更多</span>
+            </button>
+          </div>
+        </nav>
+      )}
     </>
   );
 }

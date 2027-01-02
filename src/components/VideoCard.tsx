@@ -1297,7 +1297,7 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
           {/* 评分徽章 - 动态颜色 - 🎯 使用容器查询替代媒体查询 */}
           {config.showRating && rate && ratingBadgeStyle && (
               <div
-                className={`absolute top-2 right-2 ${ratingBadgeStyle.bgColor} ${ratingBadgeStyle.ringColor} ${ratingBadgeStyle.shadowColor} ${ratingBadgeStyle.textColor} ${ratingBadgeStyle.glowClass} text-xs font-bold rounded-full flex flex-col items-center justify-center transition-all duration-300 ease-out group-hover:scale-110 backdrop-blur-sm w-9 h-9 @[180px]:w-10 @[180px]:h-10`}
+                className={`absolute top-1.5 right-1.5 sm:top-2 sm:right-2 ${ratingBadgeStyle.bgColor} ${ratingBadgeStyle.ringColor} ${ratingBadgeStyle.shadowColor} ${ratingBadgeStyle.textColor} ${ratingBadgeStyle.glowClass} text-xs font-bold rounded-full flex flex-col items-center justify-center transition-all duration-300 ease-out group-hover:scale-110 backdrop-blur-sm w-7 h-7 sm:w-8 sm:h-8 @[180px]:w-9 @[180px]:h-9`}
                 style={{
                   WebkitUserSelect: 'none',
                   userSelect: 'none',
@@ -1308,8 +1308,8 @@ const VideoCard = forwardRef<VideoCardHandle, VideoCardProps>(function VideoCard
                   return false;
                 }}
               >
-                <Star size={10} className="fill-current mb-0.5" />
-                <span className="text-[10px] @[180px]:text-xs font-extrabold leading-none">{rate}</span>
+                <Star size={8} className="fill-current mb-0.5 sm:w-2.5 sm:h-2.5" />
+                <span className="text-[9px] sm:text-[10px] @[180px]:text-xs font-extrabold leading-none">{rate}</span>
               </div>
           )}
 

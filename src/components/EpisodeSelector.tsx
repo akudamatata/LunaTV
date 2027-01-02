@@ -438,10 +438,10 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
   );
 
   return (
-    <div className='p-3.5 sm:p-4 h-full bg-white/72 dark:bg-[#0e1015]/80 backdrop-blur-2xl dark:backdrop-blur-xl flex flex-col border-t lg:border-t-0 lg:border-l border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
-      {/* 顶部 Apple Segmented Control（选集 | 换源） */}
-      <div className='flex items-center p-1 mb-3 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] shrink-0'>
-        {totalEpisodes > 1 && (
+    <div className='p-3.5 sm:p-4 h-auto max-h-[240px] lg:h-full lg:max-h-none bg-white/72 dark:bg-[#0e1015]/80 backdrop-blur-2xl dark:backdrop-blur-xl flex flex-col border-t lg:border-t-0 lg:border-l border-black/[0.06] dark:border-white/[0.08] overflow-hidden'>
+      {/* 顶部 Apple Segmented Control（多集显示「选集 | 换源」，单集/电影改为紧凑左对齐标题避免笨重全宽灰条） */}
+      {totalEpisodes > 1 ? (
+        <div className='flex items-center p-1 mb-3 rounded-full bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.05] dark:border-white/[0.08] shrink-0'>
           <button
             type='button'
             onClick={() => setActiveTab('episodes')}
@@ -453,19 +453,25 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
           >
             选集
           </button>
-        )}
-        <button
-          type='button'
-          onClick={handleSourceTabClick}
-          className={`flex-1 py-1.5 px-3 text-center text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
-            activeTab === 'sources'
-              ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
-              : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
-          }`}
-        >
-          换源
-        </button>
-      </div>
+          <button
+            type='button'
+            onClick={handleSourceTabClick}
+            className={`flex-1 py-1.5 px-3 text-center text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 ${
+              activeTab === 'sources'
+                ? 'bg-white dark:bg-white/15 text-gray-900 dark:text-white shadow-sm'
+                : 'text-gray-500 dark:text-white/50 hover:text-gray-900 dark:hover:text-white'
+            }`}
+          >
+            换源
+          </button>
+        </div>
+      ) : (
+        <div className='flex items-center justify-between mb-2.5 shrink-0'>
+          <span className='text-xs font-semibold tracking-wide text-gray-600 dark:text-white/65'>
+            播放源列表
+          </span>
+        </div>
+      )}
 
       {/* 选集 Tab 内容 */}
       {activeTab === 'episodes' && (

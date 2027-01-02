@@ -5886,7 +5886,7 @@ function PlayPageClient() {
           <div className='absolute inset-0 bg-gradient-to-b from-[#f5f5f7]/30 via-[#f5f5f7]/70 to-[#f5f5f7] dark:from-[#09090b]/25 dark:via-[#09090b]/58 dark:to-[#09090b]/94' />
         </div>
       )}
-      <div className='relative z-10 flex flex-col gap-3 pt-1.5 sm:pt-2.5 px-4 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-40 md:pb-safe-bottom'>
+      <div className='relative z-10 flex flex-col gap-3 pt-1 sm:pt-2.5 px-0 sm:px-6 lg:px-[3rem] 2xl:px-20 pb-16 md:pb-safe-bottom'>
         {/* 顶部紧凑影院信息条（左：片名/集数/来源，右：磁力/收起选集 — 消除上方 37px 死黑空带） */}
         <div className='flex items-center justify-between gap-3'>
           <div className='flex items-center gap-2 min-w-0'>
@@ -5938,9 +5938,9 @@ function PlayPageClient() {
           </div>
         </div>
 
-        {/* 一体化 16:9 影院舞台（浅色模式柔和立体环境影、深色模式悬浮深影立于剧照之上） */}
+        {/* 一体化 16:9 影院舞台（移动端 Edge-to-Edge 全宽贴边 16:9，桌面端悬浮圆角影院舞台） */}
         <div
-          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] rounded-2xl overflow-hidden bg-white/60 dark:bg-[#0b0c10]/90 border border-black/[0.07] dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`grid lg:h-[520px] xl:h-[600px] 2xl:h-[672px] -mx-4 sm:mx-0 rounded-none sm:rounded-2xl overflow-hidden bg-white/60 dark:bg-[#0b0c10]/90 border-y sm:border border-black/[0.07] dark:border-white/[0.1] shadow-[0_12px_36px_rgba(0,0,0,0.08)] sm:shadow-[0_20px_50px_rgba(0,0,0,0.12)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isEpisodeSelectorCollapsed
               ? 'grid-cols-1'
               : 'grid-cols-1 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_360px]'
@@ -6028,9 +6028,9 @@ function PlayPageClient() {
               </div>
             </div>
 
-            {/* 选集和换源 - 在移动端始终显示，在 lg 及以上可折叠 */}
+            {/* 选集和换源 - 移动端自适应高度（上限 240px，避免少源/电影出现 300px 空洞），lg 及以上可折叠 */}
             <div
-              className={`h-[300px] lg:h-full md:overflow-hidden transition-all duration-300 ease-in-out ${isEpisodeSelectorCollapsed
+              className={`h-auto max-h-[240px] lg:h-full lg:max-h-none overflow-hidden transition-all duration-300 ease-in-out ${isEpisodeSelectorCollapsed
                 ? 'md:col-span-1 lg:hidden lg:opacity-0 lg:scale-95'
                 : 'md:col-span-1 lg:opacity-100 lg:scale-100'
                 }`}

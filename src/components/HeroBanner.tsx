@@ -158,8 +158,8 @@ function HeroBanner({
         <div className='absolute inset-0 bg-gradient-to-r from-black/65 via-black/18 to-black/20' />
       </div>
 
-      {/* 左下角信息区（Emby 最新版风格） */}
-      <div className='absolute inset-x-0 bottom-0 z-10 max-w-[2560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-8 sm:pb-10 lg:pb-12'>
+      {/* 左下角信息区（Emby 最新版风格，移动端额外留足底部间距避免按钮与指示点拥挤） */}
+      <div className='absolute inset-x-0 bottom-0 z-10 max-w-[2560px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-11 sm:pb-10 lg:pb-12'>
         <div className='max-w-xl space-y-3 sm:space-y-4'>
           {currentItem.tmdbLogo ? (
             <div className='max-w-[70%] sm:max-w-[60%]'>
@@ -239,9 +239,9 @@ function HeroBanner({
         </>
       )}
 
-      {/* 底部居中圆点指示器（留足底部间距避免被浅色微弧承接层遮挡） */}
+      {/* 底部居中圆点指示器 */}
       {showIndicators && items.length > 1 && (
-        <div className='absolute bottom-7 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
+        <div className='absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5'>
           {items.map((_, index) => (
             <button
               key={index}
